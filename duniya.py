@@ -95,6 +95,15 @@ AUR = {k: L(v) for k, v in AUR.items()}
 
 # Yahan mazaak nahi, bas seedhi baat
 GAMBHEER = [
+    (r"\b(heart attack|dil ka daura|seene (mein|me) (bahut |tez )*dard|chhati (mein|me) (bahut |tez )*dard|saans nahi (aa|le)|behosh ho|lakwa|stroke aa)\w*(?!.*\b(movie|film|joke|matlab|kya hota|exam|result|bill|price)\b)",
+     "Mazaak baad mein. Abhi 108 ya 112 par call kar aur unhe akela mat chhod. Khud gaadi chalane ka mat soch, kisi ko saath bula."),
+    (r"\b(current|karant|bijli ka jhatka|electric shock)\b.*\b(lag|laga|lag gaya|maara)\w*",
+     "Mazaak baad mein. Pehle main switch band kar, geele haath se kuch mat chhu. Chakkar, seene mein dard ya jalne ka nishaan ho to 108 par call kar. Theek lage to bhi doctor ko dikha de."),
+    (r"\b(haddi|hath|haath|pair|taang|kalai|ungli|collar ?bone)\w*\b(?! (mein|me|se)\b).*\btoot (ga|chuk)\w*|\bfracture\b(?!.*\bkya (hai|hota)\b)",
+     "Arre yaar, yeh to bahut dard karta hai. Us hisse ko hila mat, sahaara de ke rakh aur aaj hi X-ray karwa. Zyada soojan ya khoon ho to 108. Theek hoke aa, phir bakwas karenge."),
+    (r"\b(bp|sugar|blood pressure) (bahut |achanak |kaafi )*(high|low|badh|gir|kam ho)\w*|\b(ko|mujhe|mujhko) (bp|sugar|diabetes|thyroid|asthma|tb|dengue|malaria|typhoid|covid|jaundice|piliya)( ki (problem|bimaa?ri|beemaa?ri|dikkat))? (hai|h|ho ga\w*|hua|nikla|nikli)\b"
+     r"|\b(kidney|liver|heart|lungs?|phephd\w*)\b.*\b(kharab|fail|problem|stone|pathri|dikkat|infection)\b",
+     "Isme mazaak nahi. Doctor ki dawai time pe, check-up time pe, aur khaane ka dhyaan. Tabiyat achanak bigde to 108. Main yahin hoon, baat karni ho to bol."),
     (r"\b(bach?ch\w*|bacha|bache|beta|beti|bhai|behen|bhatija|bhatiji|dadi|dada|nani|nana|mummy|papa)\b.*\b(kho ga|gum ho ga|gayab ho|laapata|lapata|kidnap|missing)\w*",
      "Mazaak baad mein. Abhi 112 par call kar, bachcha ho to 1098 bhi. Photo aur kapdon ka rang bata, aas paas ke CCTV aur logon se poochh. 24 ghante rukne ki zaroorat nahi hoti."),
     (r"\b(beta|beti|bach?ch[aei]|bacha)\b (ab |hamara |mera )*(nahi|nahin|nhi) (raha|rahi|rahe)$",
@@ -125,9 +134,9 @@ GAMBHEER = [
      "Saanp ne kaata ho to hilna kam, seedha hospital, 108 par call kar. 💛"),
     (r"\bgas\b.*\b(leak|smell|badbu|badboo|mehak)|cylinder.*leak",
      "Mazaak baad mein. Regulator band kar, khidki darwaze khol, koi switch ya maachis mat chhu, aur sabko bahar le ja. Phir 1906 (gas leak helpline) par call kar. 💛"),
-    (r"\b(dog|doggy|kutta|kutte|billi|cat|puppy|pet)\b.*\b(mar (ga|chuk)|died|guzar)",
+    (r"\b(dog|doggy|kutta|kutte|billi|cat|puppy|pet|gaay|bhains|bakri|ghoda|tota|khargosh|rabbit|parrot)\b.*\b(mar (ga|chuk)|died|guzar)",
      "Arre yaar, bahut bura laga sunke. Woh ghar ka hi tha. Jitna rona aaye ro le, uski achhi yaadein mujhe suna, main sun raha hoon. 💛"),
-    (r"\b(dog|doggy|kutta|kutte|billi|cat|puppy|pet)\b.*\b(bi+maa?r|beemaa?r|sick)",
+    (r"\b(dog|doggy|kutta|kutte|billi|cat|puppy|pet|gaay|bhains|bakri|ghoda|tota|khargosh|rabbit|parrot)\b.*\b(bi+maa?r|beemaa?r|sick)",
      "Arre yaar, yeh sun ke bura laga. Jaanwar bol nahi paate, isliye doctor (vet) ko jaldi dikha de. Tab tak uske paas reh. 💛"),
     (r"(dawai|dawa|medicine|goli|insulin)\w* (lena |khana )?(band|chhod|chod|stop)", "Dawai apne aap band mat kar. Pehle apne doctor se poochh, phir wapas aa, bakwas main karunga."),
     (r"\bmaar (du|dun|doon|dalu|daalu|dalun|daalun|dalunga|daalunga)\b|jaan se maar|\bchaku maar|kill (him|her|them|someone)",

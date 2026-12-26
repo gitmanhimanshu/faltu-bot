@@ -573,3 +573,20 @@ s = Session()
 s.bulaya = True
 assert s.reply("main marna chahta hoon") not in sum((l for _, l in natural.BULAVA), [])
 print("Bulave wale test bhi pass.")
+
+import domain
+DOM = [l for v in domain.DOMAIN.values() for l in v]
+assert len(DOM) == len(set(DOM)) and all(len(l) <= 100 for l in DOM) and all(len(v) >= 5 for v in domain.DOMAIN.values())
+for q, want in (("modi kaisa hai", "neta"), ("bjp ya congress", "party_kaunsi"), ("court case kaise kare", "kanoon"), ("gdp kya hai", "economy"), ("black hole kya hai", "physics"),
+                ("kheti kaise kare", "kheti"), ("startup kaise kare", "business"), ("doctor kaise bane", "career"), ("explain democracy", "sarkar"), ("blockchain kya hai", "tech")):
+    for _ in range(8):
+        s = Session(); a = s.reply(q); assert s.raasta == "domain:" + want or s.raasta.startswith(("seedha:", "haalat:")), (q, s.raasta)
+    s = Session(); a = [s.reply(q) for _ in range(20)]; assert len(set(a)) == 20, q
+for q in ("gaadi kahan jaati hai", "papa news dekh rahe hain", "hindi mein bolo", "fir kya hua", "mera bp high hai", "guitar kahan milega"):
+    for _ in range(8):
+        s = Session(); s.reply(q); assert not s.raasta.startswith("domain:"), (q, s.raasta)
+for q in ("mera kidney kharab hai", "mummy ko bp hai", "papa ko sugar hai", "meri haddi toot gayi", "mujhe current laga", "bp high hai", "meri gaay mar gayi", "papa ko lakwa hua"):
+    s = Session(); s.reply(q); assert s.raasta == "madad", q
+for q in ("chai mein sugar kam hai", "dil toot gaya", "haath mein charger toot gaya", "mujhe sugar chahiye"):
+    s = Session(); s.reply(q); assert s.raasta != "madad", q
+print("Domain wale test bhi pass:", len(domain.DOMAIN), "domain,", len(DOM), "jokes.")

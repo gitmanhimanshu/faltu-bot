@@ -15,6 +15,8 @@ import ulta
 from palat import AUR_EK, find_palat
 from seedhe import NARMI, ZAROORI, find_seedha
 import seedhe
+import domain
+from domain import find_domain
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
@@ -430,7 +432,7 @@ STRONG = {"chuno", "khoya", "kharab", "sabse", "matlab", "chahiye", "karke_do", 
 ASLI = Counter(w for ps in SAWAAL.values() for p in ps for w in normalize(p).split())
 # haalat.py ke shabd sahi likhe hain, unhe mat badlo ("cancel" -> "cancer")
 SAHI = {k.lstrip("=") for groups, _ in HAALAT for g in groups for k in g}
-ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"} | SHABD | seedhe.SHABD)
+ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"} | SHABD | seedhe.SHABD | domain.SHABD)
 
 
 def ek_galti(w):
@@ -605,7 +607,7 @@ class Session:
         plain = " ".join(normalize(sudhar(text[:500])).split())
         if "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
             return out
-        if r == "palat" or r.startswith("seedha:") or r.rstrip("-").endswith(":khoya"):
+        if r == "palat" or r.startswith(("seedha:", "domain:")) or r.rstrip("-").endswith(":khoya"):
             return out
         line = self.ulta(text, plain, r)
         if line:
@@ -783,9 +785,12 @@ class Session:
             self.raasta = "palat"
             return line
 
-        line = self.seedha(text, plain, person)
-        if line:
-            return line
+        kshetra = self.kshetra(text, plain, person)
+        # dono jagah joke hai to baari baari: ek hi 4 line na ghoomein
+        for kaam in (kshetra, None) if random.random() < 0.5 else (None, kshetra):
+            line = self.domain(kaam) if kaam else self.seedha(text, plain, person)
+            if line:
+                return line
 
         line = re.search(PADHAO, plain) and self.start(CLASS)
         if line:
@@ -803,6 +808,25 @@ class Session:
                 return line
             self.yaad.forget(line)
         return self.jawaab(text, plain, person)
+
+    def kshetra(self, text, plain, person):
+        """Politics, kanoon, business, vigyaan... (domain.py) ka sawaal hai to (domain, lines, n), warna None."""
+        found = find_domain(plain)
+        if not found or self.sad(text) or NARAM.search(plain) and not (found[0] == "career" and found[2] > 1) or re.search(PADHAO, plain) or solve_math(text) or find_name(text):
+            return None
+        if person and person[0] != "koi" and found[2] < 2 or bool(set(tokens(text)) & TUM) and find_dhang(plain):
+            return None  # "papa news dekh rahe hain": papa ka joke; "tumhe cricket pasand hai": bot ki pasand
+        haal = find_haalat(plain)
+        if haal and not KRIYA[haal[0]] and any(l not in self.yaad for l in haal[1]) and (question_type(text) == "other" and len(HAALAT[haal[0]][0]) > 1 or random.random() < 0.4):
+            return None  # poori situation par likha joke zyada sahi, jab tak woh khatam na ho
+        return found
+
+    def domain(self, found):
+        khaas, sahi, sab = found[1]
+        line = random.random() < 0.6 and self.fresh(khaas) or self.fresh(sahi) or self.fresh(sab)
+        if line:
+            self.raasta = "domain:" + found[0]
+        return line
 
     def seedha(self, text, plain, person):
         """Roz ka seedha sawaal ("exam kab hai"): usi par likha ulta jawaab, ya None."""
