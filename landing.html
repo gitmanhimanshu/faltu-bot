@@ -4,11 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3ecdc">
-<title>Faltu Bot: mazaak wala chatbot, jo har sawaal par chidhta hai</title>
-<meta name="description" content="Ek funny Hinglish chatbot. Kuch bhi poochho, seedha jawaab nahi, chidh ke mazaakiya jawaab milega. Free, bina login.">
-<meta property="og:title" content="Faltu Bot: mazaak wala chatbot">
-<meta property="og:description" content="Kuch bhi poochho. 'Tera naukar hoon kya?' se shuru hoga. Free, bina login.">
-<meta property="og:url" content="https://faltu.mimanasa.online/">
+<title>Faltu Bot: time nahi hai? Aao, barbaad kar doon.</title>
+<meta name="description" content="Kuch bhi poochho. Jawaab milega. Kaam ka nahi, par milega.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
@@ -30,53 +27,26 @@
 
   /* Truck ka peecha */
   .hero { padding-block:clamp(18px, 4vw, 40px) 0; overflow:hidden; }
-  .top { display:grid; gap:26px; }
-  .truck { position:relative; width:100%; max-width:640px; margin:0 auto; }
+  .truck { position:relative; max-width:860px; margin:0 auto; }
   .brow { width:86%; margin:0 auto; padding:10px 12px 8px; border-radius:26px 26px 0 0; background:var(--red); color:#fff; font:400 clamp(14px, 3.4vw, 22px)/1.2 var(--sign); text-align:center; }
   .body { position:relative; z-index:1; border:6px solid var(--haldi); border-radius:14px 14px 4px 4px; background:var(--green); color:#fff; text-align:center; }
   .trim { height:18px; background:conic-gradient(from 135deg at 50% 0, var(--red) 90deg, #0000 0) 0 0/24px 14px repeat-x, var(--cream); }
   .panel { padding:clamp(22px, 4.5vw, 44px) clamp(14px, 4vw, 48px) clamp(20px, 3.4vw, 32px); }
-  h1 { font-size:clamp(30px, 8vw, 46px); color:var(--haldi); }
+  h1 { font-size:clamp(33px, 8.4vw, 70px); color:var(--haldi); }
   h1 span { display:block; color:#fff; font-size:.52em; line-height:1.2; margin-top:.4em; text-wrap:balance; }
-  .panel p { max-width:30em; margin:16px auto 0; font-size:18px; line-height:1.45; } .panel p b { color:var(--haldi); font-weight:700; }
-  .horn { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px clamp(12px, 3vw, 28px) 20px; background:var(--deep); font:400 clamp(17px, 3vw, 22px)/1 var(--sign); }
+  .panel p { max-width:32em; margin:16px auto 0; font-size:clamp(17px, 2.4vw, 20px); }
+  .horn { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px clamp(12px, 3vw, 28px) 20px; background:var(--deep); font:400 clamp(20px, 3.8vw, 32px)/1 var(--sign); }
   .horn > :first-child { text-align:right; } .horn > :last-child { text-align:left; }
   .bumper { display:flex; align-items:center; justify-content:space-between; gap:12px; width:104%; margin-left:-2%; padding:12px clamp(16px, 5vw, 40px); background:#2a2f2d; border-radius:6px; position:relative; z-index:1; }
   .bumper i { width:34px; height:20px; border-radius:4px; background:#e2452f; flex:none; }
   .plate { padding:3px 14px; border:2px solid #1d1d1d; border-radius:5px; background:#fff; color:#1d1d1d; font:700 clamp(16px, 4vw, 22px)/1.35 "Baloo 2", system-ui, sans-serif; letter-spacing:.06em; white-space:nowrap; }
-  .wheels { display:none; justify-content:space-between; padding-inline:7%; height:52px; }
+  .wheels { display:flex; justify-content:space-between; padding-inline:7%; height:52px; }
   .wheels b { width:20%; background:#1b1f1d; border-radius:0 0 12px 12px; display:grid; place-items:center; color:var(--haldi); font:400 clamp(11px, 2.2vw, 16px)/1.1 var(--sign); text-align:center; }
   .road { background:#39403d; color:#fff; border-top:4px solid #1b1f1d; margin-top:-4px; }
   .slogan { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px; padding-block:18px 20px; text-align:center; }
   .slogan q { quotes:none; font-size:clamp(18px, 2.6vw, 22px); font-weight:700; }
   .slogan button { min-height:44px; padding:4px 16px; border:2px solid #fff; border-radius:8px; background:none; color:#fff; font:inherit; font-size:16px; cursor:pointer; }
   .slogan button:hover { background:#fff; color:#1b1f1d; } .road :focus-visible, .end :focus-visible, .horn :focus-visible { outline-color:#fff; }
-
-  /* Chalti hui chat: dekhte hi samajh aaye ki yeh kya hai */
-  .demo { width:100%; max-width:420px; margin:0 auto 22px; display:flex; flex-direction:column; border:3px solid var(--ink); border-radius:22px; overflow:hidden; background:#e9dfc8; }
-  .demo header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--green); color:#fff; line-height:1.25; }
-  .demo header i { width:42px; height:42px; flex:none; border-radius:50%; background:var(--haldi); display:grid; place-items:center; font:26px/1 system-ui; }
-  .demo header b { display:block; font-size:18px; } .demo header span { font-size:15px; color:#d3e6e0; }
-  .screen { height:300px; padding:12px; display:flex; flex-direction:column; justify-content:flex-end; gap:7px; overflow:hidden; font-size:17px; line-height:1.35; }
-  .screen p { flex:none; max-width:86%; padding:8px 13px; border-radius:16px; }
-  .screen .me { align-self:flex-end; border-top-right-radius:4px; background:#ffd45c; color:#2b2204; }
-  .screen .bot { align-self:flex-start; border-top-left-radius:4px; background:#fff; }
-  .screen .wait { color:var(--mute); }
-  .demo form { display:flex; gap:8px; padding:10px; background:var(--paper); }
-  .demo input { flex:1; min-width:0; min-height:48px; padding:6px 16px; border:2px solid var(--ink); border-radius:24px; background:#fff; color:var(--ink); font:inherit; font-size:17px; }
-  .demo input::placeholder { color:var(--mute); }
-  .demo form button { min-height:48px; padding:0 18px; border:0; border-radius:24px; background:var(--green); color:#fff; font:inherit; font-weight:700; cursor:pointer; } .demo form button:hover { background:var(--deep); }
-
-  /* 10 second mein samjho */
-  .kya { padding-bottom:0; }
-  .kya ol { list-style:none; padding:0; margin-top:26px; display:grid; gap:14px 34px; }
-  .kya ol li { display:grid; grid-template-columns:auto 1fr; gap:2px 14px; align-items:start; }
-  .kya ol b { grid-row:span 2; font:400 44px/1 var(--sign); color:var(--red); min-width:36px; }
-  .kya ol strong { font-size:21px; line-height:1.3; }
-  .haina { display:grid; margin-top:36px; border:3px solid var(--ink); border-radius:14px; overflow:hidden; background:var(--paper); }
-  .haina div { padding:20px clamp(16px, 3vw, 28px); } .haina div + div { border-top:3px solid var(--ink); }
-  .haina h3 { font:400 20px/1.2 var(--sign); } .haina div:first-child h3 { color:var(--green); } .haina div:last-child h3 { color:var(--red); }
-  .haina ul { padding-left:20px; margin-top:10px; } .haina li { padding:3px 0; }
 
   /* Time slider */
   .time { display:grid; gap:26px; }
@@ -95,7 +65,9 @@
   .chats a { justify-self:end; border-top-right-radius:5px; background:#ffd45c; color:#2b2204; text-decoration:none; font-weight:700; }
   .chats a:hover { text-decoration:underline; }
   .chats span { border-top-left-radius:5px; background:#fff; color:var(--ink); }
-  .talk :focus-visible { outline-color:var(--haldi); }
+  .ask { display:flex; gap:12px; margin-top:12px; }
+  .ask input { flex:1; min-width:0; min-height:54px; padding:8px 18px; border:0; border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
+  .ask input::placeholder { color:var(--mute); } .talk :focus-visible { outline-color:var(--haldi); }
 
   /* Muqabla */
   table { width:100%; margin-top:26px; border-collapse:collapse; }
@@ -118,14 +90,12 @@
   .links a:hover { background:var(--ink); color:#fff; } .links svg { width:20px; height:20px; fill:currentColor; }
   footer small { font-size:16px; color:var(--mute); }
 
-  @media (min-width:700px) { .kya ol { grid-template-columns:repeat(3, 1fr); } .haina { grid-template-columns:1fr 1fr; } .haina div + div { border-top:0; border-left:3px solid var(--ink); } }
-  @media (min-width:920px) { .top { grid-template-columns:minmax(0, 1fr) 380px; gap:48px; align-items:end; } .wheels { display:flex; } .hero .wrap { max-width:1100px; } }
   @media (min-width:800px) { .time { grid-template-columns:4fr 6fr; align-items:center; gap:52px; } }
   @media (max-width:700px) { .chats { columns:1; } }
   @media (max-width:560px) {
     .horn { grid-template-columns:1fr 1fr; gap:12px; } .horn a { grid-column:1/-1; grid-row:2; }
     .horn > :first-child { text-align:left; } .horn > :last-child { text-align:right; }
-    .bumper { width:100%; margin-left:0; }
+    .ask { flex-direction:column; } .bumper { width:100%; margin-left:0; } .wheels { height:40px; } .wheels b { width:26%; }
     th, td { padding-right:10px; font-size:16px; }
   }
   @media (prefers-reduced-motion:no-preference) {
@@ -140,39 +110,21 @@
 <body>
 <main>
   <div class="hero">
-    <div class="wrap top"><div class="truck">
-      <div class="brow">Faltu Bot: mazaak wala chatbot</div>
+    <div class="wrap"><div class="truck">
+      <div class="brow">Faltu Bot Transport Co.</div>
       <div class="body">
         <div class="trim"></div>
         <div class="panel">
           <h1>Time nahi hai? <span>Aao, jo bacha hai woh bhi barbaad kar doon.</span></h1>
-          <p>Yeh ek <b>chatbot</b> hai. Aap kuch bhi poochho, yeh pehle chidhega, phir <b>mazaakiya jawaab</b> dega. Kaam ka jawaab? Woh galti se bhi nahi.</p>
+          <p>Mere paas time hi time hai, kaam ek bhi nahi. Kuch bhi poochho, jawaab zaroor milega. Kaam ka nahi hoga, par milega.</p>
         </div>
-        <div class="horn"><span>Horn</span><a class="btn" href="/chat">Chat shuru karo</a><span>Please</span></div>
+        <div class="horn"><span>Horn</span><a class="btn" href="/chat">OK, chat kholo</a><span>Please</span></div>
       </div>
       <div class="bumper"><i></i><span class="plate">KAL 05 E 0420</span><i></i></div>
       <div class="wheels" aria-hidden="true"><b>Use<br>dimaag</b><b>At<br>night</b></div>
-    </div>
-    <div class="demo">
-      <header><i aria-hidden="true">🤪</i><div><b>Faltu Bot</b><span>online, majboori mein</span></div></header>
-      <div class="screen" id="screen" role="img" aria-label="Namoona chat. Aap: Kya kar rahe ho? Bot: Tera naukar hoon jo hisaab dun?"></div>
-      <form action="/chat" method="get"><input name="q" maxlength="500" required autocomplete="off" placeholder="Kuch bhi poochho" aria-label="Apna sawaal likho" enterkeyhint="go"><button>Bhejo</button></form>
     </div></div>
     <div class="road"><div class="wrap slogan"><q id="slogan" aria-live="polite">Buri nazar wale, tera wifi slow.</q><button id="next" type="button">Agla truck</button></div></div>
   </div>
-
-  <section class="kya"><div class="wrap">
-    <h2>10 second mein samjho</h2>
-    <ol>
-      <li><b>1</b><strong>Aap message likhte ho</strong><span>Hindi, English, galat spelling, sab chalega. Teacher nahi hai yeh.</span></li>
-      <li><b>2</b><strong>Bot chidh jaata hai</strong><span>'Tera naukar hoon kya?' Ghabrao mat, sabse aise hi bolta hai.</span></li>
-      <li><b>3</b><strong>Aap haste ho</strong><span>Phir ek aur sawaal. Phir ek aur. Phir pata chalta hai shaam ho gayi.</span></li>
-    </ol>
-    <div class="haina">
-      <div><h3>Yeh milega</h3><ul><li>Taane, bahane aur bekaar shayari</li><li>Har baar naya jawaab, wahi purana joke nahi</li><li>Ek dost jo raat 3 baje bhi reply karta hai</li><li>Sab free, na login, na OTP, na app</li></ul></div>
-      <div><h3>Yeh nahi milega</h3><ul><li>Homework, salary, ya shaadi ke liye rishta</li><li>Sahi raasta. Do baar poochhoge, do jagah bhejega</li><li>Izzat (stock khatam hai)</li><li>Seedha jawaab. Bas hisaab sahi karta hai, galti se</li></ul></div>
-    </div>
-  </div></section>
 
   <section><div class="wrap time">
     <div><h2>Kitna time barbaad karna hai?</h2><p style="margin-top:10px">Slider ghumao. Hum aapka plan bana denge. Plan ek hi hai, par bana denge.</p></div>
@@ -188,6 +140,10 @@
     <h2>Yeh jawaab sach mein milte hain</h2>
     <p>Kisi sawaal par click karo, wahi chat mein pahunch jayega.</p>
     <ul class="chats" id="chats"></ul>
+    <form class="ask" action="/chat" method="get">
+      <input name="q" maxlength="500" required autocomplete="off" placeholder="Ya apna sawaal yahan likho" aria-label="Apna sawaal likho" enterkeyhint="go">
+      <button class="btn">Poochh ke pachtao</button>
+    </form>
   </div></section>
 
   <section><div class="wrap">
@@ -233,23 +189,6 @@
 const $ = id => document.getElementById(id);
 const SLOGANS = ["Buri nazar wale, tera wifi slow.", "Dekho magar pyaar se. Type karo magar aaram se.", "Dheere chaloge to baar baar miloge. Tez chaloge to bhi yahin miloge.", "13 mera 7, baaki sab ka udhaar.",
   "Jagah milne par reply diya jayega.", "Papa ki pari, chat mein adi.", "Overtake mat kar, main khud kahin nahi ja raha.", "Hum do, hamare do sau unread message.", "Maalik ki gaadi, driver ka paseena, bot ka bakwas.", "Sone se pehle ek reel. Subah ho gayi."];
-// Namoona chat: asli jawaab, baari baari
-const DEMO = [["Kya kar rahe ho?", "Tera naukar hoon jo hisaab dun?"], ["Biryani kaise banti hai?", "Dhaba khol rakha hai kya maine?"], ["12 * 8 kitna hota hai?", "Itna bhi nahi aata? 96. Class 2 mein so raha tha kya?"],
-  ["Exam kab hai?", "Fees di thi tune mujhe? Kitaab khol."], ["Khana khaya?", "Khaaya ya nahi, tujhe kya? Tu khilane wala tha?"], ["Aasman neela kyun hai?", "Raat ko kaala hai, tab nahi poochhta tu. Nikal ab."]];
-const line = (text, who) => { const p = document.createElement("p"); p.className = who; p.textContent = text; $("screen").append(p); while ($("screen").children.length > 8) $("screen").firstChild.remove(); return p; };
-const ruk = ms => new Promise(r => setTimeout(r, ms));
-DEMO.slice(0, 2).forEach(([q, a]) => { line(q, "me"); line(a, "bot"); });
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) (async () => {
-  for (let i = 2; ; i++) {
-    await ruk(2600);
-    if (document.hidden) { i--; continue; }
-    const [q, a] = DEMO[i % DEMO.length];
-    line(q, "me"); await ruk(700);
-    const p = line("chidh raha hai...", "bot wait"); await ruk(1100);
-    p.textContent = a; p.className = "bot";
-  }
-})();
-
 let s = 0;
 $("next").onclick = () => { s = (s + 1) % SLOGANS.length; $("slogan").textContent = SLOGANS[s]; };
 
