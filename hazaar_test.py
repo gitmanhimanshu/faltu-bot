@@ -118,7 +118,7 @@ def poochho(batch):
             err = "khaali ya adhoora jawaab"
         if hissa == "Hisaab" and not err and str(eval(q)) not in a.replace(',', ''):  # q humne khud banaya hai
             err = "galat nateeja"
-        if (s.raasta or "").startswith("haalat"):
+        if (s.raasta or "").startswith(("haalat", "seedha")):
             got.add(want)  # us situation ke saare shabd mile hain
         if want in got or want in GHAR and any(g.split(':')[0] in GHAR[want] for g in got):
             mark = "sahi"

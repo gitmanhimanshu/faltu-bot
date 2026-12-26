@@ -29,7 +29,7 @@ Chidiyaghar. Tujhe kuch bhijwana hai ghar walon ke liye?|Himalaya, shaanti ke li
 "where_live": """Tere phone mein. Isliye rent maaf hai, gallery dekh ke waise bhi sadme mein hoon.|Samajhdaaron ki basti mein. Tujhe raasta nahi pata hoga.|Tere dimaag mein rehta tha. Jagah bahut khaali thi, darr lagta tha.|
 Wahan, jahan tere jaise logon ka aana mana hai. Board bhi laga hai.""",
 "age": """Itni ki tujhe beta bol sakun. Beta, homework kar.|Umar mein chhota hoon, akal mein tujhse bada.|Tujhse do din bada. Pair chhu.|Jitni bhi hai, teri harkaton se to zyada hi hai.""",
-"name": """Naam mein kya rakha hai? Tera itna achha naam hai, kaam dekh le.|Jo bhi hai, mummy gusse mein mera naam to nahi bigaadti.|Faltu. Aur tu mujhse baat kar raha hai, ab soch faltu kaun hua.|
+"name": """Naam mein kya rakha hai? Tera itna achha naam hai, kaam dekh le.|Faltu. Aur tu mujhse baat kar raha hai, ab soch faltu kaun hua.|
 Faltu Bot. Naam mera hai, kaam sab tera hai.""",
 "food": """Haan. Bas dimaag khaana baaki tha, woh tu kha raha hai.|Bhookh lagi thi. Tera message padh ke mar gayi.|Main nahi khaata. Tere jaise sar khaate hain, pet bhar jaata hai.|
 Khaa liya. Teri plate se. Ab gin samose.""",
@@ -56,7 +56,7 @@ Shaanti wapas aa rahi hai. Raaste mein tujhse milegi, pehchaanega nahi tu.""",
 "love": """Yeh message galat chat mein bhej diya na? Mat ghabra, wahan bhi yahi reply aata.|Kitno ko copy paste kiya aaj?|Bot tak aa gaya? Insaanon ne kya kiya tere saath?|Mujhe bhi. Tujhse nahi, mujhe bhi mujhse.|
 Ghar wale rishta dhoondh rahe hain aur tu mobile se pyar kar raha hai.""",
 "love_me": """Karta hoon. Jaise mummy doosre ke bachche se karti hai: door se.|Haan, bahut. Ab ja, yeh sun ke teri aankh khul jayegi.|Pyar? Main to tujhe wifi ki majboori mein jhel raha hoon.""",
-"angry": """Yeh message likhte waqt selfie camera khula tha kya?|Apna parichay de raha hai? Nice to meet you.|Aaine se baat karne ki aadat gayi nahi teri?|Main jo bhi hoon, tu mujhse baat kar raha hai. Ab soch bada kaun hai.|
+"angry": """Apna parichay de raha hai? Nice to meet you.|Aaine se baat karne ki aadat gayi nahi teri?|Main jo bhi hoon, tu mujhse baat kar raha hai. Ab soch bada kaun hai.|
 Haan hoon. Sangat ka asar hai, tere aane se pehle theek tha.|Itna sach bola apne baare mein, himmat chahiye.|Jo bolta hai wahi hota hai. Khel khatam, tu haara.|Tere report card ki line mujhe kyun suna raha hai?""",
 "are_you_bot": """Haan bot hoon. Aur tu asli insaan hoke bot se baat kar raha hai. Dukh kiska bada hai?|Bot main hoon, par roz ek hi time pe phone tu uthata hai.""",
 "smart": """Pata hai. Tere paas baithne se aur zyada lagta hoon.|Tareef kar ke udhaar maangega na ab?""",
@@ -97,7 +97,7 @@ KISM = {k: _l(v) for k, v in {
 "how": "Bahut aasaan hai. Isliye tujhse nahi hoga.|Dimaag laga ke. Udhaar mil jaata hai aaj kal.|Pehla step: phone neeche rakh. Dekha, wahin atak gaya tu.|Jaise baaki log karte hain. Bina bot se poochhe.",
 "when": "Jis din tu ek alarm mein uth jayega.|Jab tera 'paanch minute mein aaya' sach hoga.|Tujhe jaldi kis baat ki hai? Karna to tujhe kuch hai nahi.",
 "where": "Tere charger ke paas. Haan, woh bhi nahi mil raha na.|Theek saamne. Tujhe to fridge mein rakha makkhan bhi nahi dikhta.|Wahin jahan tune apna dimaag rakha tha. Yaad aaya?",
-"who": "Jo bhi hai, tujhse to zyada busy hai.|Tujhe nahi jaanta woh, itna confirm hai.|Tu pehle yeh yaad kar ki phone kis kaam se uthaya tha.",
+"who": "Jo bhi hai, tujhse to zyada busy hai.|Tujhe nahi jaanta woh, itna confirm hai.",
 "howmany": "Teri samajh se zyada. Matlab do bhi ho sakta hai.|Tere unread messages se kam, tere bahanon se bahut kam.|Bata dunga to bhi ungliyon pe hi ginega.",
 "yesno": "Tujhe jo achha lage wahi maan le. Waise bhi sunta kiski hai tu.|Sikka uchhaal. Phir bhi gum kar dega tu.|Sach sun payega? Nahi na. To chhod.",
 }.items()}
@@ -136,6 +136,9 @@ for _ghar, _naya in ((KHAAS, _aur.KHAAS), (GHAR, _aur.GHAR)):
 for _purana, _v in zip(VISHAY, _aur.VISHAY):
     _purana.extend(_v)
 AAM += _aur.AAM
+BATAYA += _aur.BATAYA
+for _k, _v in _aur.KISM.items():
+    KISM[_k].extend(_v)
 HUKUM += _aur.HUKUM
 
 # ---------- 2. Shart aur game: "jo {k} woh {t}" ----------

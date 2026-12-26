@@ -13,6 +13,8 @@ from chidh import AAM, BATAYA, CHHODO, GHAR, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHA
 import natural
 import ulta
 from palat import AUR_EK, find_palat
+from seedhe import NARMI, ZAROORI, find_seedha
+import seedhe
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
@@ -428,7 +430,7 @@ STRONG = {"chuno", "khoya", "kharab", "sabse", "matlab", "chahiye", "karke_do", 
 ASLI = Counter(w for ps in SAWAAL.values() for p in ps for w in normalize(p).split())
 # haalat.py ke shabd sahi likhe hain, unhe mat badlo ("cancel" -> "cancer")
 SAHI = {k.lstrip("=") for groups, _ in HAALAT for g in groups for k in g}
-ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"} | SHABD)
+ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"} | SHABD | seedhe.SHABD)
 
 
 def ek_galti(w):
@@ -601,7 +603,7 @@ class Session:
         plain = " ".join(normalize(sudhar(text[:500])).split())
         if "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
             return out
-        if r == "palat":
+        if r == "palat" or r.startswith("seedha:") or r.rstrip("-").endswith(":khoya"):
             return out
         line = self.ulta(text, plain, r)
         if line:
@@ -625,7 +627,7 @@ class Session:
         elif r in CHIDH_KHAAS:
             pools = [CHIDH_KHAAS[r]] if random.random() < CHIDH_CHANCE else []
         elif r.startswith("log:"):
-            pools = [HUKUM if hukum else AAM] if random.random() < CHIDH_CHANCE * 0.25 else []  # ghar walon ke apne jokes behtar
+            pools = [HUKUM] if hukum and random.random() < CHIDH_CHANCE * 0.25 else []  # ghar walon ke apne jokes behtar
         else:
             vishay = next((v for p, v in CHIDH_VISHAY if p.search(plain)), [])
             pools = [vishay] if vishay and random.random() < CHIDH_CHANCE * 1.4 else []
@@ -774,6 +776,10 @@ class Session:
             self.raasta = "palat"
             return line
 
+        line = self.seedha(text, plain, person)
+        if line:
+            return line
+
         line = re.search(PADHAO, plain) and self.start(CLASS)
         if line:
             self.raasta = "study"
@@ -790,6 +796,22 @@ class Session:
                 return line
             self.yaad.forget(line)
         return self.jawaab(text, plain, person)
+
+    def seedha(self, text, plain, person):
+        """Roz ka seedha sawaal ("exam kab hai"): usi par likha ulta jawaab, ya None."""
+        found = find_seedha(plain)
+        if not found or self.sad(text) or re.search(PADHAO, plain) or solve_math(text) or find_name(text):
+            return None
+        if NARAM.search(plain) and found[0] not in NARMI:
+            return None
+        haal = find_haalat(plain)
+        # dono jagah joke hai: kabhi yeh, kabhi woh. "@!" wala sawaal hamesha yahin.
+        if haal and not KRIYA[haal[0]] and found[0] not in ZAROORI and random.random() < 0.5 or person and found[0] not in ZAROORI and not re.search(r"\b(bol|bolo|bolna|bana|banayeg[ai]|banaya|ban|bata do|keh do)\b", plain):
+            return None  # poori situation ka joke, ya ghar wale ka: woh zyada sahi
+        line = self.fresh(found[1])
+        if line:
+            self.raasta = f"seedha:{found[0]}"
+        return line
 
     def haalat(self, text, plain, person):
         """Usi situation ke liye likha joke ("phone paani mein gir gaya"), ya None."""
@@ -851,6 +873,8 @@ class Session:
                 key = None  # "computer kisne banaya" computer ke baare mein hai, bot ke nahi
             if key == "creator" and re.search(r"kaam kart[ai] (hai|h)$", plain):
                 key = None  # "guitar kaise kaam karta hai"
+            if key == "how_are_you" and re.search(r"chal rah[aie]", plain) and not re.search(r"\b(kais[aei]|kya|sab|kuch)\b", plain):
+                key = None  # "training chal rahi hai" haal chaal nahi hai
             if key == "naya_liya" and find_shape(text) == "karun":
                 key = None  # "naya phone kharid lu kya": abhi liya nahi hai
             if not key:

@@ -156,3 +156,17 @@ KAAM = {k: _l(v) for k, v in {
 "bot_sleep": "sote hue ko utha ke poochhega ki so rahe ho|bot ki neend ginega",
 "been": "mujhe dhoondhta hua aayega|bot ki attendance lega",
 }.items()}
+
+# Anjaan sawaal, sawaal ke dhang ke hisaab se
+KISM = {k: _l(v) for k, v in {
+"why": """Kyunki kisi ne tujhe rokna zaroori nahi samjha.|Itne 'kyun' to paanch saal ke bachche poochhte hain. Woh chocolate se maan jaate hain.|Wajah hai. Par tu usme bhi 'kyun' lagayega.|Yeh 'kyun' apne report card ke liye bacha ke rakh.""",
+"how": """Pehle sofe se uth. Aadha kaam wahi hai.|Waise hi jaise tu nahi karta: dhyaan se.|YouTube pe das minute ka video hai. Tu nau minute ka ad dekh ke bhaag jayega.|Bata dunga. Phir tu bolega 'kal karta hoon'.""",
+"when": """Jab tu poochhna band karega. Matlab kabhi nahi.|Tere 'kal pakka' se ek din pehle.|Tujhe time bata bhi dun to tu late hi aayega.""",
+"where": """Jahan tune aakhri baar dimaag lagaya tha. Purani jagah hai.|Peeche mud. Nahi hai na? To aage dekh.|Mummy se poochh. Do second mein nikaal dengi, saath mein daant free.""",
+"who": """Tu nahi hai, itna pakka. Baaki tu dhoondh.|Naam bata dun to tu 'achha achha' bolega, jaanta phir bhi nahi hoga.|Itna busy aadmi hai ki bot se chat nahi karta. Seekh kuch.""",
+"howmany": """Ek number soch. Galat hai. Jaise har exam mein.|Itne ki tu ginte ginte so jayega. Koshish kar, sabko aaram milega.|Tere doston se zyada. Matlab teen.""",
+"yesno": """Haan bolun to bahas karega, nahi bolun to bhi. To chai pi.|Haan. Ab bata, kya badal gaya teri life mein?|Nahi. Aur ab tu wahi karega jo pehle se soch ke aaya tha.|Jawaab tujhe pata hai. Bas mujhse sunke mujhpe ilzaam daalna hai.""",
+}.items()}
+BATAYA = _l("""Yeh sun ke main chup hoon. Tu bhi try kar.|Aur isme hero tu hi hoga, hamesha ki tarah.|Achha hua mujhe bataya. Koi aur sunta to number badal leta.""")
+AAM += _l("""Google ne tujhe block kiya hai ya sharam aati hai usse poochhne mein?|Yeh sawaal tune shower mein socha tha? Matlab teen din purana hai.|Jawaab lambi baat hai. Tera dhyaan do reel jitna hai.|
+Itna sannata ho gaya tere sawaal ke baad, sun.|Poochh to aise raha hai jaise note karega.|Maine Google se poochha, usne tera naam sun ke tab band kar diya.""")

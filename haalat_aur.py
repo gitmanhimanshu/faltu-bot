@@ -3,6 +3,8 @@ NAYE: wahi likhne ka tareeka jo haalat.py mein upar likha hai.
 BADHAO: "aisa message aaye to yeh jokes bhi": jis situation mein woh message jaata hai usi mein jud jaate hain."""
 
 NAYE = """
+upsc/ias/ips : Newspaper lagwaya? Ab padhna bhi padega. | Mohalle ko mat bata. Paanch saal tak poochhenge. | Notes ka pahaad banega, padhega sirf cover.
+screen/display toot/tut/phat/crack : Ab jo bhi dekhega, thoda thoda dikhega. Artistic hai. | Ungli sambhal ke, warna swipe pe khoon ka rishta ban jayega. | Tempered glass kal lagwane wala tha na? Hamesha kal.
 nahane ja/jaa/jaunga/chala : Aaj? Kaunsa tyohaar hai? | Sabun ko bol dena main yaad kar raha tha. | Geyser on kiya? Nahi? Chal, cheekh yahan tak sunai degi. | Finally. Ghar walon ko mithai baant dun? | Aadha ghanta lagega, paanch minute nahane mein, baaki sochne mein.
 naha =liya/li/lia/kar/ke : Sach mein ya bas baal geele kiye? | Shabaash. Agla snaan Diwali pe. | Paani ne complain nahi ki? | Isliye aaj hawa saaf lag rahi thi.
 nahaya/nahana/nahaaya =nahi : Pata hai. Phone se bhi pata chal raha hai. | Kitne din hue? Rehne de, mat bata. | Deo laga le, desh chal raha hai usi pe. | Paani bachana achhi baat hai. Par itna bhi nahi.
@@ -86,7 +88,7 @@ usse/ussi/uski =se/shaadi/shadi shaadi/shadi/karni/karna/karunga : Usko pata hai
 bachcha/baccha/beta/beti =nahi/padhta/padhti : Usko dekh ke apne report card yaad aaye? Chhupa ke rakhna. | Phone tu chhod, woh kitaab pakdega. Dono jhooth hai. | Khaandaani hai. Kis taraf se, yeh ghar mein mat poochhna.
 saas/sasural pareshan/tang/ladai/taana/taane : Unke serial ke time pe baat kar. Aadha gussa TV kha jaata hai. | Bol 'mummy ji aap jaisa koi nahi bana sakta'. Do din shaanti. | Pati ko beech mein mat la. Woh waise bhi 'dono sahi ho' bolega.
 geyser kharab/band/nahi =hai/ho/chal/kaam : Thande paani se naha, sur apne aap nikal aayega. | Nahane ka bahana khud chal ke aaya hai. Enjoy. | Patile mein garam kar. Dadi wali technology.
-chuha/chuhe/chooha/rat ghus/aa/dikha/hai/hain : Kiraya le usse. Kitchen to waise bhi woh hi chalata hai. | Pinjra laga, roti rakh. Subah roti gayab, chuha mota. | Table pe chadh gaya na tu? Woh bhi tujhse darr raha hai. Thoda.
+chuha/chuhe/chooha ghus/aa/dikha/hai/hain : Kiraya le usse. Kitchen to waise bhi woh hi chalata hai. | Pinjra laga, roti rakh. Subah roti gayab, chuha mota. | Table pe chadh gaya na tu? Woh bhi tujhse darr raha hai. Thoda.
 zoom/meet/teams/video call/meeting : Upar shirt, neeche pajama. Khada mat hona. | 'Am I audible?' Haan. Bas samajh nahi aa raha. | Camera off rakh, muh chalta dikh raha hai.
 office/meeting/class =mein/=me =so gaya/gayi/raha : Aankh khuli rakh ke sona seekh. Senior log wahi karte hain. | Kharrate to nahi liye? Bas phir promotion pakka. | Kisi ne dekha? Bol 'soch raha tha gehraai se'.
 colleague/colleagues/office chugli/chugali/burai/politics : Usko ek jhoothi khabar de. Do ghante mein poore office mein ghoomegi. | Chai pe bula, woh teri chhod ke sabki batayega. | Uska asli kaam wahi hai. Baaki to side business hai.
@@ -118,11 +120,9 @@ BADHAO = {
 "client pagal hai": "'Thoda aur pop chahiye.' Pop kya hai, yeh use bhi nahi pata. | 'Final_final_2_asli_final' tak pahuncha ya nahi abhi?",
 "work from home hai": "Bistar se desk tak ka traffic kaisa tha? | Lunch break 1 se 4. Mouse hilate rehna.",
 "interview mein reject ho gaya": "Unka nuksaan. Tera bhi, par unka zyada. | Unko paanch saal ka experience aur bees saal ka ladka chahiye tha.",
-"upsc karna hai": "Newspaper lagwaya? Ab padhna bhi padega. | Mohalle ko mat bata. Paanch saal tak poochhenge.",
 "gas khatam ho gayi": "Aadhi daal pe khatam hui na? Hamesha aadhi daal pe. | Cylinder hila ke dekh. Do roti ki jaan baaki hoti hai.",
 "train late hai": "Station ki chai pi, aur us bench wale uncle ki poori life story sun. | Announcement samajh aaya? Kisi ko nahi aata.",
 "battery khatam ho rahi hai": "Ek percent pe insaan apna asli roop dikhata hai. Bhaag! | Jaldi bol jo bolna hai, phir tu bhi shaant, main bhi.",
-"screen toot gayi": "Ab jo bhi dekhega, thoda thoda dikhega. Artistic hai. | Ungli sambhal ke, warna swipe pe khoon ka rishta ban jayega.",
 "paise bacha raha hoon": "Kitne hue? 'Abhi shuru kiya hai' matlab zero na? | Bachat chal rahi thi, phir sale aa gayi. Yahi hoga dekhna.",
 "delivery nahi aayi": "App mein woh do minute door hai. Kal se. | Bhaiya kisi aur ke ghar baith ke tera pizza kha rahe hain.",
 "gym jana hai": "Shoes khareed liye? Bas, aadha gym ho gaya. | Jaana hai ya bas status daalna hai?",

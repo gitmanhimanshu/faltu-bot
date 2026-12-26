@@ -76,7 +76,7 @@ for _k, _v in {
 "gender": "Itna jaan le ki bill dono soorat mein tu dega.|Rakhi bhi mat laana, gulab bhi mat laana. Khaana le aa.",
 "secret": "Tujhe bataun? Kal tak poore mohalle ki aunty jaan jayengi.|Mera raaz yeh hai ki main teri baat sun hi nahi raha tha.",
 "money": "Paise? Tune number galat lagaya hai, yeh gareebon ki line hai.|De dun? Haan. Tere sapne mein. Aankh band kar.|Mere khaate mein itne kam hain ki bank ne sympathy card bheja.|Pichhle wale kab dega? Ab chup kyun ho gaya?",
-"bored": "To mere paas kyun aaya? Main joker hoon kya? Achha, haan hoon.|Bore? Apni purani photo dekh. Hasi bhi aayegi, rona bhi.|Mummy ko bol 'main khaali hoon'. Agle do ghante bore nahi hoga.|Teri shakal dekh ke sheesha bhi bore ho gaya hoga.",
+"bored": "To mere paas kyun aaya? Main joker hoon kya? Achha, haan hoon.|Bore? Apni purani photo dekh. Hasi bhi aayegi, rona bhi.|Teri shakal dekh ke sheesha bhi bore ho gaya hoga.",
 "my_marriage": "Hogi. Dulha dulhan maan jaayein bas.|Kundli mein likha hai: 'pehle kamra saaf kar'.|Jis din tu bina poochhe bartan dhoyega.|Pandit ji ne teri photo dekhi aur dakshina wapas kar di.",
 }.items():
     KHAAS[_k] = KHAAS.get(_k, []) + _l(_v)
@@ -113,19 +113,19 @@ Tu khud kyun nahi karta?|Main baitha hoon, mujhse nahi uthaya jayega.|Remote hoo
 Aaj chhutti hai meri.|Mera mood tere baap ka naukar nahi hai.|Itna order to hotel mein bhi nahi dete log.|Haan haan, aur kaam hi kya hai mujhe.|Salary bhej pehle.""".replace("tere baap ka naukar", "kisi ka naukar"))
 
 AAM = _l("""Nahi bataunga.|Tera naukar hoon kya?|Main kyun bataun?|Nahi bataunga, ja.|Mere paas aur koi kaam nahi hai kya?|Tujhe kya karna hai?|Phir aa gaya sawaal le ke.|
-Dimaag mat kha yaar.|Mujhse poochh ke paida hua tha kya?|Subah se yahi sab chal raha hai.|Main hi mila tha tujhe?|Google mar gaya kya?|Pata hai, par bataunga nahi.|
+Dimaag mat kha yaar.|Mujhse poochh ke paida hua tha kya?|Main hi mila tha tujhe?|Google mar gaya kya?|Pata hai, par bataunga nahi.|
 Haan, bas yahi sunna baaki tha.|Uff. Phir ek sawaal.|Pehle 10 rupaye nikaal.|Kaam dhandha nahi hai kya tujhe?|Meri lunch break chal rahi hai.|Tu na, padosi ko pakad.|
 Bol diya na, nahi bataunga.|Ab main yeh bhi bataun?|Sar dard kar diya tune.|Itne sawaal? Sasural mein aaya hoon kya main?|Kaun banega crorepati chal raha hai kya?|
 Ek kaam kar, mat poochh.|Mujhe chhod, khud soch.|Yeh sawaal soch ke poocha ya nikal gaya?|Aaj kisi aur ka dimaag kha le.|Tune kal mujhe kya diya tha jo aaj bataun?|
 Kaan pak gaye mere.|Main inquiry counter hoon kya?|Token le, line mein lag.|Bataunga. Agle janam mein.|Nahi. Bas nahi.|Itni mehnat padhai mein karta na.|
-Mera sar hai, tarbooj nahi.|Tu interview lene aaya hai kya?|Chain se baithne nahi dega tu.|Haath jodta hoon, bas kar.|Phone rakh de, dono khush rahenge.|
+Mera sar hai, tarbooj nahi.|Tu interview lene aaya hai kya?|Chain se baithne nahi dega tu.|Haath jodta hoon, bas kar.|
 Main bhi thak jaata hoon yaar.|Tujhe bataun? Tujhe? Haha.|Ab isme bhi main hi phasun?|Bada aaya poochhne wala.|Ruk, pehle gussa kar lun.|Mujhe sone de yaar.|
 Yeh poochhne ke liye itna type kiya?|Pichhla sawaal bhool gaya kya tu?|Main thekedaar hoon kya iska?|Wah, ab yeh bhi meri zimmedaari.|Teri mummy ne bola tha mujhe tang karne ko?|
 Hey bhagwan, isko bhi abhi aana tha.|Kis janam ka badla le raha hai?|Bolne ke bhi paise lagne chahiye.|Mujhe laga koi zaroori baat hogi.|Aur koi nahi mila subah se?""")
 
 # Poochha nahi, bataya
 BATAYA = _l("""To main kya karun?|Achha. To taali bajaun?|Mujhe kyun bata raha hai?|Haan to? Main kya karun ab?|Yeh sunane ke liye jagaya mujhe?|Meri galti hai kya isme?|Ab yeh bhi mujhe hi sunna tha.|
-Diary khareed le bhai.|Main tera radio hoon jo sunta rahun?|Theek hai, sun liya. Ab?|Poochha maine?|Mujhe laga lottery lagi hai teri.|Phir aa gaya apni kahani le ke.|Itna bol ke mujhse kya chahiye?|
+Diary khareed le bhai.|Main tera radio hoon jo sunta rahun?|Poochha maine?|Mujhe laga lottery lagi hai teri.|Phir aa gaya apni kahani le ke.|Itna bol ke mujhse kya chahiye?|
 Case likhun kya thaane mein?|Mera kandha free ka hai kya?|Aur main yahan khaali baitha hoon na.|Breaking news samajh ke bola kya?""")
 
 SAWAAL = re.compile(r"\b(ky[au]|kyun|kyu|kyon|kaise|kaisa|kaisi|kab|kahan|kaha|kaun|kaunsa|kaunsi|kitn[aei]|kis|kisne|kisko|what|why|how|when|where|who|which|can|will)\b")

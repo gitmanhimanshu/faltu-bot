@@ -660,7 +660,7 @@ boss/sir/manager/hr/company chhutti/chutti/leave =nahi/=nhi/mana/cancel/de : Dad
 ~ nahi aati/aata/aate : Mujhe bhi nahi aati. Hum log silent club hain. | Do YouTube video dekh, expert ban, logon ko sikha. | Nahi aati to bol 'busy hoon'. Sab yahi karte hain. | Aata sabko utna hi hai, bas confidence alag hai.
 ~ samajh nahi/ni : Sar hila aur 'achha achha' bol. Zindagi nikal jayegi. | Jisne samjhaya, usse bhi samajh nahi aaya tha. | Dobara padh. Phir so ja. Subah phir nahi aayega.
 ~ nahi ho/hota/hoti/hua raha/rahi/hai : Ek chai pi ke dobara try kar. Phir ek aur chai. | Nahi ho raha? To hone ka intezaar kar, main bhi yahi karta hoon. | Universe bol raha hai: so ja. | 'Kal dekhte hain' ek poori technology hai.
-~ nahi khul/chal/mil/lag/ban/rah raha/rahi/rahe : Ek thappad pyaar se, ek gusse se. Phir dekh. | Usko bol 'mechanic aa raha hai'. Turant sudhar jayega. | Do minute muh mod ke khada ho. Cheezein attention nahi milne pe theek ho jaati hain.
+~ nahi khul/chal/mil/lag/ban raha/rahi/rahe : Ek thappad pyaar se, ek gusse se. Phir dekh. | Usko bol 'mechanic aa raha hai'. Turant sudhar jayega. | Do minute muh mod ke khada ho. Cheezein attention nahi milne pe theek ho jaati hain.
 ~ nahi aaya/aayi/aaye/aya : 'Bas raaste mein hoon.' Kasam se, naha raha hoga. | Intezaar mein jo time gaya usme tu khud kar leta. Par nahi karega. | Aaj nahi, kal nahi, parson pakka nahi.
 ~ aa gaya/gayi/gaye : Aa gaya? Ab chai kaun banayega? | Itni jaldi? Taiyaari to dikhawe ki bhi nahi hui. | Swagat hai. Ab jaane kab wala hai yeh poochh. | Aane ki khushi do din, phir sab normal.
 ~ kam hai/ho/hain : Kam hai to share mat kar. Mujhe bhi nahi. | Kam nahi, 'limited edition' hai. | Zyada maangega to lalchi bolenge, chup reh.
@@ -689,7 +689,7 @@ boss/sir/manager/hr/company chhutti/chutti/leave =nahi/=nhi/mana/cancel/de : Dad
 ~ nahi aati/aata/aate : Sikhane wale bahut hain, seekhne ka mood nahi hai. Same yaar. | Shuru mein kisi ko nahi aata. Baad mein bhi kai logon ko nahi aata.
 ~ samajh nahi/ni : Samajh nahi aaya? Muskura de. Aadhi meeting aise hi nikalti hai. | Do baar suna, teen baar 'haan' bola, zero baar samjha. Yahi zindagi hai.
 ~ nahi ho/hota/hoti/hua raha/rahi/hai : Dus minute chhod de. Cheezon ko bhi 'space' chahiye hota hai. | Kisi expert ko bula. Woh aayega to apne aap ho jayega aur tu jhootha banega.
-~ nahi khul/chal/mil/lag/ban/rah raha/rahi/rahe : Zor mat laga, dimaag laga. Woh bhi nahi hai? Phir zor laga. | YouTube pe 'how to' dekh. 12 minute ke video mein 11 minute intro.
+~ nahi khul/chal/mil/lag/ban raha/rahi/rahe : Zor mat laga, dimaag laga. Woh bhi nahi hai? Phir zor laga. | YouTube pe 'how to' dekh. 12 minute ke video mein 11 minute intro.
 ~ nahi aaya/aayi/aaye/aya : Phone kar. Peeche TV ki awaaz aayegi aur bolega 'traffic mein hoon'. | Uska 'aa raha hoon' aur mera 'gym jaunga', dono ek hi dukaan ke hain.
 ~ aa gaya/gayi/gaye : Lo ji! Entry music kahan hai? | Chappal andar aayi ya bahar? Usse pata chalega kitna rukega. | Aa gaya to theek, par jaldi kisne bulaya tha?
 ~ mehang/mehng/mahang : Do din ruk, aur mehnga hoga. Tab sasta lagega. | 'Hamare zamane mein do rupaye ka aata tha.' Papa mode on.
@@ -748,9 +748,103 @@ HAALAT = _parse()
 NAYE_TAK = len([x for x in NAYE.strip().split("\n") if x.strip()])  # shuru ki itni haalat_aur.py se hain
 
 
+# Shuruaat ek jaisi, matlab alag: "papa" se "papad" na pakda jaye. "key: aise shuru hone wale shabd nahi"
+ALAG = {k: tuple(v.split()) for k, v in (x.split(": ") for x in """anda: andaa andaz andar
+acha: achaar achan
+achi: achieve
+baar: baari
+bacha: bachat
+bad: bada bade badi
+bada: badal
+badh: badhai badhiya
+band: bandar bandag bandook bandh
+bani: baniy
+bank: bankar
+bas: base basti basa
+becha: bechar bechai
+bech: bechar bechai
+beh: behen behan
+bhai: bhain
+bhar: bharat bharos bharw
+car: care
+chai: chain chair
+chal: chalak chalis
+chala: chalak
+chat: chatai chatg chatn
+dil: dila
+dog: doge
+du: due
+exam: exampl
+fat: fata
+gala: galat galax
+gay: gaya gaye gayi
+good: goodb
+hote: hotel
+hr: hru
+hara: haras haram
+jaan: jaanw jaanc jaank jaana
+jana: janam
+joke: joker
+kaam: kaamw
+kaan: kaand kaanp
+kaha: kahaan kahan kahav kahaw
+kal: kala kali
+kam: kama kami
+khat: khata khatr
+khata: khatam khatar
+khaya: khayal
+khush: khushb
+khud: khudk
+main: mains maint
+man: mana mano
+mana: manag manal
+mang: mangal
+manga: mangal
+mann: mannat
+meet: meeth
+mile: mileag milest
+moti: motiv
+nai: naiy
+nana: nanad
+net: neta
+on: one
+pan: pani
+pani: panic
+papa: papad papay
+part: partn party
+pass: passw passp passb passi
+pata: patan patak pataa patay
+plan: plane plant
+plane: planet
+post: poste postm
+press: pressu
+promo: promot
+pura: puras
+rona: ronal
+sar: sara
+save: saver
+se: see sea
+share: sharee sharek
+shor: short
+show: showe
+sir: siri
+star: start
+tala: talaa talaq talab
+tap: tape
+tax: taxi
+tota: total
+toot: tooth
+train: traine traini
+wall: walle
+watch: watchm
+work: worko""".split("\n"))}
+
+
 def _hai(key, words):
     if key.startswith("="):
         return key[1:] in words
+    if key in ALAG:
+        words = [w for w in words if not w.startswith(ALAG[key])]
     if len(key) <= 3:   # "aa" se "aaj" na pakda jaye
         return any(w == key or w in {key + e for e in ("a", "i", "e", "o", "ne", "na", "ti", "ta", "te", "un", "u", "ya", "yi", "ye")} for w in words)
     return any(w.startswith(key) for w in words)

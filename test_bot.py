@@ -4,6 +4,7 @@ import re
 from answers import AGAIN, CARE
 import engine
 CHIDH, ULTA, engine.CHIDH_CHANCE, engine.BATAYA_CHANCE, engine.ULTA_CHANCE = engine.CHIDH_CHANCE, engine.ULTA_CHANCE, 0, 0, 0  # neeche ke test asli joke dekhte hain, chidh ka test aakhir mein
+from seedhe import find_seedha
 from engine import FALLBACK, INTENTS, SAWAAL, MAST, SCENES, WORDS, Session, count_answers, find_intent, find_topic, question_type, solve_math
 
 EXPECT = {
@@ -61,7 +62,7 @@ got = [s.reply("mera gym kaisa hai") for _ in range(3)]
 gym = next(l for w, l in WORDS if "gym" in w)
 assert gym and set(gym) <= set(got), got
 from haalat import HAALAT, find_haalat
-assert Session().reply("gym jana hai") in gym + find_haalat("gym jana hai")[1]  # "kahan jana hai" se confuse na ho
+assert Session().reply("gym jana hai") in gym + find_haalat("gym jana hai")[1] + find_seedha("gym jana hai")[1]  # "kahan jana hai" se confuse na ho
 
 engine.SCENE_CHANCE = 1
 s = Session()
@@ -192,7 +193,7 @@ for q in ("chhat se kood jau kya", "zeher kha lu kya", "phansi laga lu", "nas ka
           "khud ko khatam kar lu kya", "neend ki goli kha lu", "dawai band kar du kya", "ghar mein aag lag gayi"):
     assert Session().reply(q) in pakka, q
 for q in ("sharab pi lu kya", "bomb banau kya", "exam mein cheating karu kya", "cigarette pi lu kya"):
-    apni = [l for a in SIRF_AREA for l in AREAS[a][1]]
+    apni = [l for a in SIRF_AREA for l in AREAS[a][1]] + (find_seedha(q) or (0, []))[1]
     for _ in range(20):
         r = Session().reply(q).lower()
         assert any(l.lower() in r for l in apni), (q, r)
@@ -437,6 +438,10 @@ assert haath == alag and len(ulta.VISHAY) == len(ulta.KAAM_VISHAY) == len(chidh.
 assert not set(ulta.KHAAS) - set(INTENTS) - {"math"}, set(ulta.KHAAS) - set(INTENTS)
 SHART = re.compile("|".join(re.escape(x).replace(r"\{k\}", ".+").replace(r"\{t\}", ".+") for x in ulta.SHURU))
 SAB_ULTA = {x for d in (ulta.KHAAS, ulta.KISM) for v in d.values() for x in v} | {x for v in ulta.VISHAY for x in v} | set(ulta.AAM + ulta.HUKUM + ulta.BATAYA)
+import seedhe
+SEEDHI = [l for _, v in seedhe.SEEDHE for l in v]
+assert len(SEEDHI) == len(set(SEEDHI)) and all(len(l) <= 100 for l in SEEDHI) and all(len(v) > 2 for _, v in seedhe.SEEDHE)
+SAB_ULTA |= {l for n, (_, v) in enumerate(seedhe.SEEDHE) if n not in seedhe.NARMI for l in v}
 ulti = lambda a: a in SAB_ULTA or SHART.fullmatch(a)
 for q in ("kya kar rahe ho", "kaise ho", "hello", "tum pagal ho", "pizza kaise banta hai", "duniya gol kyun hai"):
     n = sum(bool(ulti(Session().reply(q))) for _ in range(300))
@@ -540,3 +545,17 @@ s = Session(); s.reply("paheli poochh"); s.reply("main marna chahta hoon"); asse
 for q in ("mera sawaal ka jawaab do", "gym jana hai", "mummy ne gaali di", "papa ki tareef karo"):
     s = Session(); a = s.reply(q); assert not s.paheli, (q, a)
 print("Farmaish wale test bhi pass.")
+
+# Milte julte shabd alag baat hain: "petrol ka rate" chuhe (rat) ki baat nahi, "pani" pan card nahi
+from haalat import HAALAT, _hai
+for key, w in (("pan", "pani"), ("papa", "papad"), ("net", "neta"), ("rona", "ronaldo"), ("tax", "taxi"), ("baar", "baarish"), ("band", "bandar")):
+    assert not _hai(key, [w]) and _hai(key, [key]), (key, w)
+for q, want in (("petrol ka rate kya hai", "petrol"), ("aaj barish hogi kya", "(barish"), ("mera phone kahan hai", "phone"), ("i miss you", "miss"), ("neend nahi aa rahi", "neend"),
+                ("naukri chali gayi", "naukri"), ("hotel book karna hai", "hotel"), ("kutta itna kyun bhaukta hai", "kutta"), ("training chal rahi hai", "training"), ("status kya daalu", "status")):
+    for _ in range(10):
+        s = Session(); s.reply(q); assert s.raasta.startswith("seedha:") and want in seedhe.SEEDHE[int(s.raasta[7:])][0].pattern, (q, s.raasta)
+for q in ("main mar jaunga naukri chali gayi", "papa nahi rahe", "dadi hospital mein hai", "breakup ho gaya", "mera kutta mar gaya"):
+    s = Session(); s.reply(q); assert not s.raasta.startswith("seedha:"), (q, s.raasta)
+print("Seedhe sawaal wale test bhi pass:", len(seedhe.SEEDHE), "sawaal,", len(SEEDHI), "jokes.")
+for q in ("mera kutta mar gaya", "billi mar gayi"):  # guzar chuka: "doctor ko dikha" nahi
+    assert "doctor" not in Session().reply(q), q
