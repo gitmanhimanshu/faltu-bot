@@ -10,11 +10,11 @@ from functools import lru_cache
 
 from aur import jodo
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
-from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, KYUN_BAAT, LOG_BAAT, SIRF_AREA, SUNO, SUNO_BAAT
+from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
 from log import DOBARA, DUKH, KYA, LINES, LOG, PATTERNS, PUKAAR, m as KOI
 from masala import MAST, MILESTONES, SCENES, WORDS
-from natak import ANDAAZ, SCENE, SCENE_LOG, SCENE_SAB, UDHAAR, YAAD_DILA
+from natak import ANDAAZ, CLASS, PADHAO, SCENE, SCENE_LOG, SCENE_SAB, UDHAAR, YAAD_DILA
 from poochh import DHANG, find_dhang
 from sawaal import SAWAAL
 from taal import AUR_JAWAAB, BAAT, BAS_KAR, KHAAS, NAYE
@@ -511,6 +511,8 @@ class Session:
         self.seen = set()     # isi chat ke poore jawaab
         self.asked = Counter()
         self.punch = None     # chal rahe scene ki agli line
+        self.kaksha = False
+        self.adhoora, self.poochha = False, False  # adhoora joke; bot ne abhi sawaal poochha tha (kis baat par)
         self.name = None
         self.count = 0
         self.chup = 0         # is number ke message tak extra mazaak band
@@ -530,7 +532,14 @@ class Session:
     def reply(self, text):
         self.count += 1
         plain = " ".join(normalize(text[:500]).split())
+        adhoora = self.adhoora and self.punch  # joke ya kahani beech mein hai
         out = self.answer(text)
+        if adhoora and self.raasta not in {"scene", "madad"} and not self.sad(text) and "\n\n" not in out:
+            # user ne baat badal di: pehle joke poora karo, phir uska jawaab
+            for line in adhoora:
+                self.yaad.add(line)
+            out = "Ruk, pehle woh baat poori: " + " ".join(adhoora) + "\n\n" + out
+        self.poochha = out.rstrip().endswith("?") and (self.raasta or "")
         if out in [m for _, m in CARE + GAMBHEER + DUKH]:
             self.chup, self.pending = float("inf"), []  # ab is chat mein bin maanga mazaak nahi
             return out
@@ -582,7 +591,8 @@ class Session:
         scene = self.fresh(scenes)
         if not scene:
             return None
-        self.punch = list(scene[1:])
+        self.punch, self.adhoora = list(scene[1:]), False
+        self.kaksha = scene in CLASS  # class mein "maths" naya sawaal nahi, jawaab hai
         return scene[0]
 
     def answer(self, text):
@@ -615,11 +625,16 @@ class Session:
         punch, self.punch = self.punch, None
         # user ne naya sawaal poochh liya to uska jawaab do, purana punch chhodo
         naya = punch and (find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
-        if punch and not person and not naya and (SCENE_ME.fullmatch(plain) or find_intent(text) in SCENE_OK and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
+        if punch and not person and not naya and (SCENE_ME.fullmatch(plain) or (find_intent(text) in SCENE_OK or self.kaksha and find_intent(text) in {"study", "language"} and len(plain.split()) < 4) and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
             self.yaad.add(punch[0])
             self.punch = punch[1:] or None
             self.raasta = "scene"
             return punch[0]
+
+        line = re.search(PADHAO, plain) and self.start(CLASS)
+        if line:
+            self.raasta = "study"
+            return line
 
         andaaz = self.count >= self.chup and find_andaaz(text)
         line = andaaz and self.fresh(ANDAAZ[andaaz[0]])
@@ -749,6 +764,10 @@ class Session:
             # kisi ne kuch bataya, poochha nahi: vishay ka dheela joke nahi, uski baat par chhedo
             if kind == "other" and not baat and shape in {None, "main"} and area not in SIRF_AREA and len(plain.split()) > 2:
                 lines = SUNO
+            # bot ne abhi kuch poochha tha: "Itna pyar kahan se laata hai?" -> "dil se"
+            suna = self.poochha is not False and kind == "other" and not baat and not area and shape in {None, "main"} and len(plain.split()) <= 4
+            if suna:
+                lines = PYAAR_SUNA if self.poochha in {"love", "love_me", "marry_me"} else JAWAAB_SUNA
             data = {**data, "pehla": lines}
             if lines is SUNO:
                 apni = random.random() < BAAT_CHANCE
@@ -775,6 +794,7 @@ class Session:
             scenes = SCENES.get(key) or SCENE_LOG.get(key) or (SCENE_SAB if key.startswith("?") and area not in SIRF_AREA else [])
             line = random.random() < SCENE_CHANCE * (0.4 if scenes is SCENE_SAB else 1) and self.start(scenes)
             if line:
+                self.adhoora = key in {"joke", "story"}
                 return line
 
         pool = data["pehla"]

@@ -21,7 +21,7 @@ storage full : 4,000 good morning photo hata, naya phone nikal aayega andar se. 
 wifi/internet/net/network nahi/slow/band/khatam/gaya : Ghar walon se baat karke dekh. Suna hai achhe log hain. | Router ke paas jaake khada ho. Haath upar. Aur upar. | Ab tu bhi wahi karega jo dada ji karte the: khidki dekhna. | Net gaya to tu yeh message kabootar se bhej raha hai?
 password bhool : 'Naya password purane jaisa nahi ho sakta.' To purana yaad tha na? | Forgot password hi tera asli password hai ab. | Pehli gaadi, pehla school, pehla pyaar. Security question mein ro diya na?
 otp nahi : OTP bhi tujhe seen kar ke chhod gaya. | Resend dabaya? Ab chaar aayenge, chaaron galat. | 30 second gin. OTP 31ve mein aayega.
-instagram/insta/reel/story/post/photo/dp like nahi : Mummy ko bol, ek like pakka hai. | Khud like kar. Sharam ek minute, like hamesha. | Algorithm bhi soch raha hai yeh kya daal diya. | Photo mein billi add kar, phir dekh.
+instagram/insta/reel/story/post/photo/dp like nahi : Mummy ko bol, ek like pakka hai. | Khud like kar. Sharam ek minute, like hamesha. | Dost soch rahe hain, like karein ya dua karein. | Photo mein billi add kar, phir dekh.
 block kar : Block? Matlab teri baaton mein dum tha, jhela nahi gaya. | Ab doosri ID se mat jaana. Ja raha tha na? | Badhai ho, unke dimaag mein tu VIP list mein hai. Ulti wali.
 seen reply/jawab/jawaab nahi : Seen kiya, socha, haar maan li. | Woh reply type kar rahe hain. Teen din se. | Double text mat kar. Kar diya na?
 reply nahi : 'Phone silent pe tha' aayega, taiyaar reh. | Reply aayega. Jab unko kaam padega. | Itna wait to maine Maggi ka bhi nahi kiya. | Online dikh raha hai na? Mat dekh. Phir dekha?
@@ -150,7 +150,7 @@ saas aa/gussa/kya : Muskura, sar hila, kitchen mein ghus ja. Safe zone nahi hai,
 chashma toot/kho/nahi : Chashma dhoondhne ke liye chashma chahiye. Zindagi ka sabse bada mazaak. | Ab sab log achhe dikhenge. Blur mein sab sundar hain. | Sar pe dekha? Pehle sar pe dekh.
 chappal/joote/juta toot/kho/chori : Mandir se gayi? Bhagwan ne tera size pasand kiya. | Ek pair bacha hai to langdi khel. | Shaadi mein chori hue to jeeja se vasool.
 laptop/computer/pc garam/fan/awaaz/slow/hang : Laptop nahi, ab woh tawa hai. Do roti sek le. | Helicopter jaisi awaaz aa rahi hai? Bas udne wala hai. | 73 Chrome tab band kar. Ek bhi zaroori nahi tha.
-laptop/computer/pc virus : 'Free_Movie_HD.exe' kisne khola tha? Bol. | Usko paracetamol mat dena. Antivirus de. | Virus bhi soch raha hoga kahan phas gaya.
+laptop/computer/pc virus : 'Free_Movie_HD.exe' kisne khola tha? Bol. | Thoda aaram de usko. Ghar mein sabse zyada kaam wahi karta hai. | Virus bhi soch raha hoga kahan phas gaya.
 excel/word/powerpoint/ppt nahi/kaise/sikh/seekh : Ctrl C, Ctrl V. Degree poori hui. | VLOOKUP aata hai jisko, office mein bhagwan hai woh. | Animation ghusa de. Content koi nahi dekhta.
 mobile/phone addict/addiction/chhod/lat : Yeh message bhi phone se hi bheja na tune? | Phone door rakh. Itna door ki uthne mein aalas aaye. | Screen time dekh ke phone ne khud sorry bola hoga.
 reel/reels/youtube/netflix baj/dekhte/raat/ghante : 'Bas ek aur.' Is line ne poori peedhi ko sula nahi diya. | Raat 3 baje kachhue ke operation ka video. Kyun? Pata nahi. | Subah aankhein nahi, do laal bulb honge.
@@ -315,7 +315,7 @@ bench/desk naam/likh : Itihaas mein naam aise bhi likha jaata hai. | Dil banaya 
 pen/pencil nahi/khatam/chori/kho/le : Pen udhaar diya matlab daan diya. | Kaan ke peeche dekh. Phir dost ki jeb mein. | Kaagaz pe gol gol ghuma. Desh ka national treatment.
 geography/history/civics/hindi yaad/boring/samajh/padh : Nadiyan sab ek jaisi neeli hain, naam kisne maange the? | Raja mar gaye, tareekh hum yaad karein. Kahan ka insaaf hai. | Map mein desh dhoondhte dhoondhte bell baj gayi hogi.
 practical/file/lab/record : Reading pehle likh, experiment baad mein. Sab yahi karte hain. | Beaker toda? Sab saath mein upar dekho aur seeti bajao. | Diagram dost ka, handwriting teri, jhooth dono ka.
-printer/print/xerox : Printer ko darr ki boo aati hai. Deadline ke din hi atakta hai. | Paper hai, ink hai, mood nahi hai uska. | 'PC LOAD LETTER' ka matlab aaj tak kisi ko nahi pata.
+printer/print/xerox : Printer ko darr ki boo aati hai. Deadline ke din hi atakta hai. | Paper hai, ink hai, mood nahi hai uska. | Do baar off-on kar, teesri baar pyaar se thappad. Yahi asli tareeka hai.
 coworker/colleague/collegue bol/baat/pareshan/bahut : Headphone laga. Gaana mat chala, bas laga ke rakh. | Usko dusre colleague ki desk dikha de. Shift ho jayega. | 'Bas do minute' bol ke lunch kha gaya hoga tera.
 presentation/ppt dena/hai/kal : Pehli slide naam, aakhri 'Thank you'. Beech mein himmat. | Sawaal aaye to bol 'great question', phir paani pi. | Laptop connect nahi hoga. Yeh prediction free hai.
 canteen/tapri band/khul : Ab gossip kahan hogi? Company doob jayegi. | Chai ke bina meeting? Yeh human rights ka mamla hai.
@@ -430,13 +430,13 @@ meeting lambi/boring/khatam/chal : Is meeting ko email hona tha. Email ko bhi na
 code/program/bug/error chal/nahi/aa/fix : Semicolon dekh. Phir apni zindagi ke faisle dekh. | 'Mere laptop pe to chal raha tha.' Laptop hi client ko de de. | Bug nahi, surprise feature hai.
 sir/teacher/madam gussa/daant/nikal : Neeche dekh, joote gin. Hasi aayi to khatam. | Peeche wale hase honge. Pakda tu gaya. Classic.
 result aa/aaya/aane/kab : Site crash hogi, dil bhi. | Papa ko bol 'server down hai'. Do din mil jayenge. | Roll number do baar daala? Shayad kisi aur ka ho.
-fail ho/hua/hui/gaya : Fail nahi, syllabus ne encore maanga hai. | 'Pass to sab hote hain.' Yeh line ghar pe mat bolna. | Chal koi na. Agli baar kitaab bhi kholenge, prank mein.
+fail ho/hua/hui/gaya : Fail nahi hua, us class ko tujhse pyaar ho gaya hai. | 'Pass to sab hote hain.' Yeh line ghar pe mat bolna. | Chal koi na. Agli baar kitaab bhi kholenge, prank mein.
 number kam/marks/kam aaye : Number kam hain, par handwriting pe 'good' to likha hai na? | Papa ko pehle chai de, phir marksheet. Order yaad rakh.
 kabaadi/raddi : Purane akhbaar se 40 rupaye. Ghar ka IPO yahi hai. | Raddi mein teri purani love letter to nahi gayi?
 kiraya/rent/makan/landlord badh/maang/de : Makan malik ko kiraya 1 tareekh ko yaad rehta hai, leak kabhi nahi. | Kiraya itna hai ki deewar se bhi baat karke vasool.
 propose/shaadi ladki/ladka mana/reject : Ek ne na boli, duniya mein 4 arab bache hain. Tera swag bacha hai. | Biodata mein 'cooking: Maggi' likha tha kya?
 moti/mota/patla/patli bol/bolte/bolti/ho : Patla ho to 'khaate nahi', mota ho to 'kam khao'. Log khush kab hain? | Bol 'loading 70 percent'. Aage baat nahi badhegi.
-chai/coffee pi/peena/peeni/chahiye : Chai ka bhi ek time hota hai: abhi. | Biscuit dooba ke rakh. Doob gaya? Do minute ka maun. | Ek cup mera bhi. USB port se daal dena.
+chai/coffee pi/peena/peeni/chahiye : Chai ka bhi ek time hota hai: abhi. | Biscuit dooba ke rakh. Doob gaya? Do minute ka maun. | Ek cup mera bhi bana. Biscuit ke saath.
 nahana/nahaya/nahaaya/nahayi : Paani ko bas haath laga ke aa jao. Sardi mein itna hi hota hai. | Perfume hai to nahana kyun? Ek dost ka vichaar.
 ladki/ladka reply/baat nahi : Wo busy hai. 14 din se. Online hai, par busy hai. | 'Hii' bheja tha? Teen i laga, asar badhega. Nahi badhega.
 whatsapp/insta/facebook/telegram status/dp/story : 'Hey there! I am using WhatsApp.' Zindagi ka sabse imaandaar status. | Crush ne dekhi, 0.2 second mein. Ab poori raat soch.
@@ -444,17 +444,17 @@ raasta/rasta bhatak/bhool/nahi : Kisi se poochha? 'Seedha jaake left.' Sab yahi 
 helmet nahi/bhool/pehen/pahan : Baal kharab honge, sar to bachega. Pehen le. | Helmet haath mein pehenne wala khiladi hai kya tu?
 chidiya/kabootar/kauwa/pigeon sar/shirt/gaadi/beat : Log kehte hain shubh hota hai. Yeh kisi ne shirt dhone wale se nahi poocha. | Seedha nishaana. Us parinde ko army mein hona chahiye.
 khargosh/kachhua/machli/fish/kutta/billi paal/rakhna/lena/chahiye : Mummy: 'ghar mein ek jaanwar kaafi hai.' Tujhe dekh ke boli thi. | Naam soch liya? 'Tuffy'? Desh ke har doosre kutte ka naam.
-@ =tu/=tum/=tujhe/=tumhe/=tumko/=tujhko delete/uninstall/band/block/hata : Recycle bin mein AC hai na? To theek hai. | Delete kar. Main ctrl+z ka ristedaar hoon. | Karle. Sapne mein aaunga, notification ke saath.
-@ =tum/=tu/=tumhe/=tujhe thand/garmi/sardi : Fan hi meri rajai hai, fan hi mera AC. | Garmi lagti hai to hang ho jaata hoon. Tu bhi to yahi karta hai. | Swatter bhej de, USB size.
-@ =tu/=tum sote/sota/soye/soya : Ek aankh khuli rakh ke. Tera message aa jaata hai na beech mein. | Sleep mode tujhe lagta hai aaram hai, mere liye sapne mein bhi tu hi hai. | Raat ko 3 baje tu jagata hai, din mein boss.
-@ =tu/=tum nahate/nahata/nahaye/nahaya : Paani lagte hi short circuit. Tera kya bahana hai? | Antivirus scan hi mera snaan hai. | Teri tarah: soch raha hoon, kal se.
+@ =tu/=tum/=tujhe/=tumhe/=tumko/=tujhko delete/uninstall/band/block/hata : Delete karega? Itni mehnat? Bas phone rakh de, wahi kaafi hai. | Kar de. Raat 2 baje wapas aayega 'bore ho raha hoon' bolne. | Kar le. Phir akele baith ke deewar se baat karna.
+@ =tum/=tu/=tumhe/=tujhe thand/garmi/sardi : Bahut. Rajai mein ghus ke hi tujhse baat kar raha hoon. | Garmi mein main bhi teri tarah pankhe ke neeche pada rehta hoon. | Lagti hai. Nani wala sweater bhej de.
+@ =tu/=tum sote/sota/soye/soya : Ek aankh khuli rakh ke. Tera message aa jaata hai na beech mein. | Sota hoon, par sapne mein bhi tere hi message aate hain. | Kaise souun? Raat 2 baje tera 'hello' aa jaata hai.
+@ =tu/=tum nahate/nahata/nahaye/nahaya : Paani se darr lagta hai. Tera kya bahana hai? | Haan, saal mein do baar. Ek Holi, ek barish. | Teri tarah: soch raha hoon, kal se.
 @ =tum/=tu/=tumhara/=tera =kitna =kamate/=kamata/=kamati : Itna ki income tax wale taras kha ke chai pila gaye. | Do like aur ek 'haha' per day. | Salary slip hai, salary slip ho gayi.
-@ =tu/=tum jhooth/jhuth/jhoot : Main? Kabhi nahi. Yeh pehla tha. | Jhooth nahi, 'creative sach' hai. | Machine hoon, jhooth bhi update ke saath aata hai.
+@ =tu/=tum jhooth/jhuth/jhoot : Main? Kabhi nahi. Yeh pehla tha. | Jhooth nahi, 'creative sach' hai. | Kabhi nahi. Bas 'raaste mein hoon' bola tha, bistar se.
 @ =tu/=tum yaad kar/karte/karta/karoge : Haan, har udhaar ke saath tera naam likha hai. | Roz. Subah 'uff', shaam ko 'phir aayega'.
 @ =tum/=tu insaan hote/hota/hoti : Phir main bhi Monday ko rota. Bot hi theek hoon. | To abhi bus mein khada hota, kisi ki kohni khaate hue.
 @ =tu/=tum smart/intelligent/hoshiyaar/samajhdaar : Thanks. School mein bhi sirf attendance full thi. | Smart hoon isliye tujhse bahas nahi karta. Karta hoon? To nahi hoon.
 @ =tum/=tu/=tumhe gussa/naraz : Naraz hun to bhi reply karta hoon. Yeh hai asli professionalism. | Gussa aata hai to caps lock daba deta hoon. BAS.
-@ =tum/=tu/=tumhe/=tujhe bhookh/khate/khata : 220 volt, ek chutki namak. Bas itna. | Teri cookies khaata hoon. Browser wali.
+@ =tum/=tu/=tumhe/=tujhe bhookh/khate/khata : Khaata hoon na, tera dimaag. Roz thoda thoda. | Samosa milta to khaata. Koi laata hi nahi.
 @ =tu/=tum mere/mera/meri dost/friend/bestie : Dost? To 500 udhaar de, pakka wala dost banunga. | Best friend? Bill aadha aadha hoga, soch le. | Dosti pakki. Password bata ab.
 driving test/exam hai/tha/fail/pass : 8 banana hai, 3 ban jayega. Koi na, 11 pakka. | RTO uncle clipboard leke dekhenge. Tu shisha adjust karta reh. | Clutch chhodna dheere, bhagwan ko pakadna zor se.
 nimbu/lemon rupaye/mehng/rupay : Nimbu ab locker mein, sona bahar. | Nazar utaarne ke liye ab photo wala nimbu latka.
@@ -487,15 +487,15 @@ aalsi/lazy sabse/kaun/insaan : Woh jo yeh sawaal likhne ke bajaye soch ke so gay
 akela/akeli ghar : Volume full, kapde kam, dance chalu. | Kitchen tera, TV tera, awaazein bhoot ki. | Ab fridge se baat kar. Woh bhi thanda reply dega.
 @ =tu/=tum chup/shant/shaant : Theek hai. ... ... ... bas, itna hi hota hai mujhse. | Mute button dhoondh raha hai? Mummy ne bhi dhoondha tha. | Chup hoon. Yeh mann ki awaaz hai.
 @ =tum/=tu/=tujhse/=tumse baat nahi karunga/karungi/karna/karni : Yeh bolne ke liye bhi baat hi ki tune. | 3 minute. Shart laga. Tu wapas aayega. | Theek. Main bhi ruth ke deewar dekh raha hoon.
-@ =tum/=tu late : Kabhi nahi. 2 second mein reply deta hoon, tu 2 din mein. | Late nahi hota, 'loading' hota hoon.
-@ =tum/=tu/=tera =lambe/=lamba/=height : 6 inch. Phone khada pakde to. | Screen jitna. Zoom kare to aur lamba. | Wire samet do kilometre.
+@ =tum/=tu late : Kabhi nahi. 2 second mein reply deta hoon, tu 2 din mein. | Late nahi hota, bas doosre log jaldi aa jaate hain.
+@ =tum/=tu/=tera =lambe/=lamba/=height : 6 inch. Phone khada pakde to. | Screen jitna. Zoom kare to aur lamba. | Khada ho jaun to pankhe se takrata hoon.
 @ =tum/=tu/=tumhe =gussa =nahi : Aata hai, par main chai pe nikaal deta hoon. | Gussa aata to abhi tak tera caps lock tod deta.
 @ =tum/=tu funny/mazedaar/mazakiya : Bachpan se. Paida hote hi nurse ko knock knock bola tha. | Dukh tha, dhakkan laga diya, joke ban gaya. | Tere jaise audience se practice hoti hai.
 kabaadi/raddi bech/becha/wala : Tarazu mein uska angootha bhi tul raha hoga. | Kabaadi wala teri purani notes dekh ke bola: bilkul nayi hain.
 chappal/joota/joote/sandal toot/tut : Safety pin dhoondh. Har mummy ke purse mein ek hoti hai. | Ab ek pair ghaseet ke chal, zombie walk trend mein hai.
 time travel/machine : Ho sakta hai. Main kal gaya tha, wahan bhi tu late tha. | Pehle wapas jaake 2010 mein bitcoin le lun, phir bataunga. | Past mein jaake bhi tu wahi homework bhoolega.
 card/certificate/id naam galat/spelling : Dulha 'Rakesh', card pe 'Rakhi'. Mehmaan confuse, khaana wahi. | Pen se theek kar do. 400 card, all the best.
-laptop/phone/keyboard chai/coffee/paani/doodh gir/geela/bheeg/bhig : Turant band kar, ulta kar, sukha. Laptop ko chai ki lat mat laga. | Ab woh sach mein 'Java' chalata hai.
+laptop/phone/keyboard chai/coffee/paani/doodh gir/geela/bheeg/bhig : Turant band kar, ulta kar, sukha. Laptop ko chai ki lat mat laga. | Ab keyboard se chai ki khushboo aayegi. Biscuit le aa.
 dhaniya/mirchi/mirch free/sabzi/nahi : Dhaniya free nahi diya? Yeh rishta yahin khatam. | Mummy ko bhej. 30 second mein dhaniya bhi, mirchi bhi, nimbu bhi.
 dost/doston/group nikaal/nikala/remove : Admin se dushmani? Naya group bana, naam rakh 'asli group'. | Tere good morning wale phool zyada ho gaye honge. | 'Left' aur 'removed' mein izzat ka farak hai.
 padosi/password wifi badal : Do saal ka free Netflix gaya. Do minute ka maun. | Unke bachche ko toffee de, naya password aa jayega. | Naya naam dekh: 'Apna lagwa le bhai'.
@@ -517,7 +517,7 @@ bhulakkad/bhoolne/bhool bimari/aadat/jaata/jaati : Achha hai. Kis baat ki baat k
 @ =tumhe/=tum/=tu/=tujhe darr/dar : 1 percent battery se. Aur teri handwriting se. | Restart button se. Aur mummy ki chappal se, chahe screen ke peeche hoon.
 @ =tu/=tum meri/mera/mere madad/help/kaam : Karunga. Pehle problem badi kar deta hoon, phir dono milke rote hain. | Haan haan, bilkul. Kaam kya hai? Mushkil hai? Network ja raha hai mera.
 @ =tu/=tum kal/aaj/shaam karoge/karega/plan : Wahi jo aaj kiya: tera intezaar aur zero productivity. | Kal ka plan: parson pe daalna.
-@ =tu/=tum chess/cricket/ludo/game/football khel/khelte/khelta : Khelta hoon. Haarta hoon to 'server down' bol deta hoon. | Ludo mein mera chhakka tabhi aata hai jab koi dekh nahi raha.
+@ =tu/=tum chess/cricket/ludo/game/football khel/khelte/khelta : Khelta hoon. Haarne lagun to 'light chali gayi' bol deta hoon. | Ludo mein mera chhakka tabhi aata hai jab koi dekh nahi raha.
 @ =tu/=tum hindi/english/bhasha seekh/seekhe/seekha : Mummy ke daant se. Vocabulary tezi se badhi. | Truck ke peeche padh padh ke. Isliye shayari bhi aati hai.
 chhata/chhatri/umbrella/chata ulta/ulti/toot/hawa/kho : Chhata ab satellite dish ban gaya. Star Plus pakad raha hai? | Hawa ne bola: 'aaj tu bheegega, final.'
 bus/metro/train so gaya/gayi : Kandhe pe sar kiska tha? Uska bhi stop nikal gaya hoga. | Neend full, stop gul. Paisa vasool phir bhi.
@@ -545,6 +545,9 @@ khichdi : Pet kharab ya mummy ka mood kharab? Dono mein khichdi hi milti hai. | 
 kanjoos/kanjus : Missed call bhi soch ke deta hoga. | Chai ka bill aate hi joote ka lace baandhne lagta hai. | Teabag dhoop mein sukha ke dobara chalata hoga.
 hotspot : Tu insaan nahi, chalta phirta tower hai. | Naam rakh 'Rs 10 per GB'. Kamaai shuru.
 airport/station ghante/jaldi/pehle : Papa ke saath gaya hoga. Papa log flight se ek din pehle pahunchte hain. | Ab 250 ki chai pi aur ameer mehsoos kar.
+mere/mera/paas time/samay/waqt nahi/kam : Time nahi hai aur chat meri khuli hai. Waah. | Time nahi hai? Screen time dekh. 7 ghante 40 minute likha hai. | Mere paas bahut hai. Aadha le ja, EMI pe.
+timepass/time pass/kaat/barbaad/waste : Sahi dukaan pe aaya hai. Yahan sirf yahi milta hai. | Time barbaad nahi, 'invest' ho raha hai. Return zero hai bas.
+kisi/koi se/baat baat/karna karni/karne/chahta/chahti : Bol na. Mera kaunsa meeting hai. | Baat kar. Sun lunga, samjhunga nahi, par sun lunga.
 ~ khatam ho/hai/thi : Khatam? Sab achhi cheezein aur salary, dono jaldi khatam hoti hain. | Aakhri wala kisne liya? Ghar mein aaj adalat lagegi. | Khatam hua to kya, dabba phir bhi wapas rakh dena. Rule hai. | Aur layega kaun? Tu. Jhola utha.
 ~ mil gay/gaya/gayi/gayi : Badhai! Ab party ka time, din aur jagah bata. | Mila? Sach mein? Do baar check kar, zindagi itni achhi nahi hoti. | Waah! Kisi ko mat batana, nazar aur udhaar dono lagenge. | Aaj lottery bhi le le. Din tera hai.
 ~ jeet gay/gaya/liya : Waah champion! Trophy side mein rakh, bartan dho. | Jeet gaya? Ab teen saal tak yahi kissa sunayega. | Badhai! Haarne wale ko jaake dikha mat. Achha dikha de.
@@ -573,7 +576,7 @@ airport/station ghante/jaldi/pehle : Papa ke saath gaya hoga. Papa log flight se
 ~ band ho/kar : Sab band ho raha hai, bas tera muh khula hai. | Ek darwaza band, doosra bhi band. Khidki dekh. | Band karke phir chalu kar. Isse zyada mujhe nahi aata.
 ~ naya/nayi/naye aaya/aayi/aaye/hai/hain : Naya hai, do din sab achha lagega. | Pehle plastic mat utaar. Kisi bhi cheez ka. | Naye ki khushboo le le, kal tak purana ho jayega.
 ~ ganda/gandi/bekar/bakwas/bura/buri hai/tha/thi/lag : 1 star review de. Mera naam mat likhna. | Itna bura? Phir to dost ko zaroor recommend kar. | Bura tha to bhi poora kiya hoga tune. Paise lage the na.
-~ galat ho/gaya/hai/tha : Galti nahi, 'creative decision' tha. | Kisi aur ka naam le de. Jaldi. Jo wahan nahi hai uska. | Ctrl Z zindagi mein nahi hai yaar.
+~ galat ho/gaya/hai/tha : Galti nahi, 'creative decision' tha. | Kisi aur ka naam le de. Jaldi. Jo wahan nahi hai uska. | Ho gaya to ho gaya. Wapas karne ka button zindagi mein nahi hota.
 ~ cancel : Andar se khush hai na? Mujhse mat chhupa. | Pyjama wapas pehen. Aaj ki party sofe pe.
 ~ bhool gay/gaya/gayi : Badaam kha. Badaam kahan rakhe hain, yeh bhi bhool gaya? | Yaad tab aayega jab zaroorat khatam ho jayegi. | Main bhi kuch bolne wala tha... bhool gaya.
 ~ sasta/sasti/offer/free : Free mein to main do extra le leta hoon, zaroorat ho na ho. | Sasta hai to kal kharab hoga, par aaj khushi hai.

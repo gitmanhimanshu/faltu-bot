@@ -21,7 +21,7 @@
 
   header { background:var(--bar); color:#fff; padding-top:env(safe-area-inset-top); }
   header .col { display:flex; align-items:center; gap:12px; height:62px; }
-  .face { position:relative; width:42px; height:42px; border-radius:50%; background:#ffc83d; display:grid; place-items:center; font-size:26px; line-height:1; }
+  .face { position:relative; width:42px; height:42px; border-radius:50%; background:#ffc83d; display:grid; place-items:center; font-size:26px; line-height:1; text-decoration:none; }
   .face::after { content:""; position:absolute; right:0; bottom:0; width:11px; height:11px; border-radius:50%; background:#4ade80; border:2px solid var(--bar); }
   .who { flex:1; min-width:0; }
   h1 { font-size:17px; font-weight:650; line-height:1.25; }
@@ -77,7 +77,7 @@
 <body>
 <div class="app">
   <header><div class="col">
-    <div class="face" aria-hidden="true">🤪</div>
+    <a class="face" href="/" aria-label="Pehle page par wapas jao" title="Wapas">🤪</a>
     <div class="who"><h1>Faltu Bot</h1><div id="status">online</div></div>
     <button class="round" id="clear" title="Nayi chat" aria-label="Chat saaf karke nayi shuru karo">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
@@ -101,7 +101,11 @@
 const $ = id => document.getElementById(id);
 const chat = $("chat"), list = $("list"), input = $("input"), statusEl = $("status");
 const TICKS = '<svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7"/><path class="two" d="M7 8l1 1 6-7"/></svg>';
-const START = "Haan bol, kya hai?";
+const pick = list => list[Math.floor(Math.random() * list.length)];
+const STARTS = ["Haan bol, kya hai?", "Aa gaya? Main abhi so hi raha tha.", "Bol. Par yaad rakh, main kaam ka nahi hoon.", "Andar aa, joote bahar utaar.", "Udhaar lene aaya hai ya dene?", "Time hai na? Kyunki yahan sirf woh barbaad hota hai.",
+  "Pehle bol, kisne bheja tujhe?", "Swagat hai. Chai khud banani padegi.", "Haan ji, agla mareez?", "Jaldi bol, meri neend intezaar kar rahi hai."];
+const IDLE = ["online", "online, majboori mein", "chai pe gaya tha", "khaali baitha hai", "tera wait kar raha tha (jhooth)", "EMI bhar raha hai", "busy dikh raha hai"];
+const BUSY = ["type kar raha hai...", "type kar raha hai...", "bahana soch raha hai...", "dimaag dhoondh raha hai...", "keyboard pe chai gir gayi...", "Sharma ji se poochh raha hai..."];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Chat refresh ke baad bhi rahe (isi tab mein)
@@ -156,19 +160,19 @@ function draw() {
   const day = document.createElement("div");
   day.className = "day"; day.textContent = "Aaj";
   list.append(day);
-  if (!store.log.length) store.log.push({ text: START, from: "bot", at: Date.now() });
+  if (!store.log.length) store.log.push({ text: pick(STARTS), from: "bot", at: Date.now() });
   store.log.forEach(m => bubble(m, false));
   save();
 }
 
 function typing() {
-  statusEl.textContent = "type kar raha hai...";
+  statusEl.textContent = pick(BUSY);
   const el = document.createElement("div");
   el.setAttribute("aria-hidden", "true");
   el.innerHTML = "<i></i><i></i><i></i>";
   el.classList.add("typing");
   put(el, "bot", true);
-  return () => { el.remove(); statusEl.textContent = "online"; };
+  return () => { el.remove(); statusEl.textContent = pick(IDLE); };
 }
 
 async function ask(text, m, el, id) {
@@ -218,12 +222,17 @@ let bottom = true;
 chat.addEventListener("scroll", () => { bottom = atBottom(); }, { passive: true });
 new ResizeObserver(() => { if (bottom) toBottom(false); }).observe(chat);
 
-for (const q of ["Kya kar rahe ho?", "Mummy kya kar rahi hai?", "Papa kahan hai?", "Joke sunao", "Kya karte ho?", "I love you", "Meri shaadi kab hogi?", "Paise do"]) {
+const CHIPS = ["Kya kar rahe ho?", "Mummy kya kar rahi hai?", "Papa kahan hai?", "Joke sunao", "I love you", "Meri shaadi kab hogi?", "Paise do", "Mere paas time nahi hai", "Tum sote ho kya?", "Bore ho raha hoon",
+  "Kahani sunao", "Chai ya coffee?", "Main tumhe delete kar dunga", "Sabse aalsi kaun hai?", "Kal se gym pakka", "Tum kitna kamate ho?", "Mujhe crorepati banna hai", "Boss bahut chillata hai"];
+for (const q of CHIPS.sort(() => Math.random() - .5).slice(0, 9)) {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = q; b.onclick = () => send(q);
   $("chips").append(b);
 }
 draw();
+// Landing page se sawaal saath aaya ho: /chat?q=...
+const saath = new URLSearchParams(location.search).get("q");
+if (saath) { history.replaceState(null, "", "/chat"); send(saath.slice(0, 500)); }
 if (matchMedia("(hover:hover)").matches) input.focus();
 </script>
 </body>

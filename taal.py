@@ -139,7 +139,7 @@ AUR_JAWAAB = {
 "name": "Naam mein mat ulajh, kaam bol.|Log pyar se 'abe' bolte hain.|Bata dunga to status pe daal dega.|Tu jo pyar se bulaye. Zyada pyar se nahi.",
 "going": "Bistar se sofe tak. Lambi yaatra hai.|Jahan chai mile.|Tu chalega to bill tera.|Kahin nahi, joote dhoondhne mein thak gaya.|Socha to tha gym. Phir socha nahi.",
 "where_live": "Yahin, tere saamne. Screen ke is taraf.|Ghar pe. Bahar dhoop hai yaar.|Jahan charger hai.|Bas nikal hi raha tha. Do ghante se.",
-"love": "Aww. Chal ab recharge kara de.|Itna pyar? Kya toda hai tune?|Theek hai, main soch ke batata hoon. Mat ruk.|Sharma gaya main. Dekh, pixel laal ho gaye.|Pyar hai to password bata.",
+"love": "Aww. Chal ab recharge kara de.|Itna pyar? Kya toda hai tune?|Theek hai, main soch ke batata hoon. Mat ruk.|Sharma gaya main. Dekh, gaal laal ho gaye.|Pyar hai to password bata.",
 "food": "Kha liya yaar. Tu ne?|Haan, par mann nahi bhara.|Abhi nahi. Tu bana raha hai to ruk jaun?|Khaya. Phir bhookh lagi. Phir khaya.",
 "thanks": "Arre koi na. Chai udhaar rahi.|Bas kar, aadat nahi hai izzat ki.|Itna formal? Dost hain ya bank?|Welcome yaar. Ab jaane de.",
 "bye": "Chal, milte hain. Khaali haath mat aana.|Ja ja. Darwaza khula hai, wapas aane ke liye.|Theek hai, apna khayal rakhna. Charger ka bhi.|Bye. Miss karun? Soch ke batata hoon.",

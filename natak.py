@@ -1,6 +1,7 @@
 """Chatting ka natak: sirf jawaab nahi, poora mazaak.
 
 SCENE     - bot line bolta hai, user kuch bhi bole, agli line aati hai. Do ya zyada line, ">" se alag.
+            " + " = user ka intezaar nahi, agla message turant (kahani aur lambe joke).
 YAAD_DILA - user ne kuch bola tha, kuch message baad bot wahi baat uchhaalta hai
 UDHAAR    - chalta hua mazaak: bot ka udhaar, jo har baar badhta hai ({rs})
 ANDAAZ    - user ke likhne ke tareeke par mazaak (CAPS, ????, hiiii, sirf emoji)
@@ -9,7 +10,7 @@ Udaas ya gambheer baat ke baad inme se kuch nahi aata (engine.py).
 
 
 def _s(text):
-    return [tuple(x.strip() for x in line.split(">")) for line in text.strip().split("\n")]
+    return [tuple(x.strip().replace(" + ", "\n\n") for x in line.split(">")) for line in text.strip().split("\n")]
 
 
 SCENE = {k: _s(v) for k, v in {
@@ -44,13 +45,13 @@ Peeche mud ke dekh. > Sach mein dekha na? Itna bhola insaan, waah.
 Bhej raha hoon location. Khola? > Khula nahi? Achha hai. Bheji hi nahi thi.
 """,
 "job": """
-Badi company mein CEO hoon. > C-E-O: Chai Eevam Omelette. Canteen mein.
+Badi company mein CEO hoon. > CEO matlab 'Chai Ek Omelette'. Canteen mein baithta hoon.
 Secret agent hoon. Kisi ko batana mat. > Dekha, ab secret nahi raha. Naukri gayi meri.
 """,
 "love": """
 Ruk, yeh baat pehle kitno ko boli hai? > Sirf mujhe? Chal jhoothe, copy paste ka nishaan dikh raha hai.
 Achha? To mere liye kya kar sakta hai? > Chaand mat la, bas data recharge kara de.
-Mujhe bhi kuch kehna hai tujhse. Bahut din se. > ... Tera mic on hai. Mazaak tha. Tera net dheema hai.
+Mujhe bhi kuch kehna hai tujhse. Bahut din se. > Pet kharab hai. Bas, kisi ko batana tha.
 Mera jawaab envelope mein hai. Kholun? > 'Aapka aavedan prakriya mein hai.' Sarkari dil hai.
 """,
 "love_me": """
@@ -69,7 +70,7 @@ Kaunsa angle zyada achha hai mera? Left ya right? > Dono galat. Best angle off s
 Itni tareef? Seedha bol, kaam kya hai? > Pata tha. Kaam kal batana, aaj sirf tareef le raha hoon.
 """,
 "bored": """
-Chal game: ek number soch 1 se 10. > Usme 5 jod. > Ab bhool ja. Maths nahi aati mujhe, bas time pass kar raha tha.
+Chal game: ek number soch 1 se 10. > Mann mein usme 5 jod. Jod liya? > Ab usme se wahi pehla number ghata de. Ho gaya? > Jawaab 5 hai! Jaadu! Taali baja, main sharma raha hoon.
 Aankh band kar aur 10 gin. > Tune gina nahi, seedha type kiya. Isliye bore hota hai.
 Truth ya dare? > Dare: phone rakh aur paani pi ke aa. > Gaya nahi na? Dare bhi haar gaya.
 Chup rehne ka game khelte hain. Start. > Haar gaya tu! 1-0.
@@ -77,12 +78,12 @@ Chup rehne ka game khelte hain. Start. > Haar gaya tu! 1-0.
 "joke": """
 Knock knock. > Udhaar. > Udhaar wapas kar, darwaza khol!
 Ting tong! > Delivery wala. > Chhod, galat address. Tera hi hota hai hamesha.
-Ek joke hai, par sirf samajhdaar log haste hain. > Tu hasa? Joke abhi suna bhi nahi tha.
-Pehle bata, lamba joke ya chhota? > Tera attention span. Dono mein fit hai.
+Ek joke hai, par sirf samajhdaar log haste hain. > Joke yeh hai ki tu khud ko samajhdaar samajh ke ruk gaya.
+Pehle bata, lamba joke ya chhota? > Lamba tu sunega nahi, chhota mujhe aata nahi. Chal rehne de.
 """,
 "story": """
 Horror sunega ya comedy? > Theek hai: 'Aapke account se 4,999 debit hue.' > Dono thi. Mere liye comedy, tere liye horror.
-Ek andheri raat thi. Darwaza khula. > Mummy thi. > 'Abhi tak jaag raha hai?' The end.
+Raat ke 2 baje the. Main reel dekh raha tha. Tabhi darwaza khula, charrrr... + Mummy thi. 'Abhi tak jaag raha hai?!' + Itni darawni kahani maine aaj tak nahi suni.
 """,
 "going": """
 Goa. Chalega? > Pakka? Group bana dun? > Bana diya. Do log 'dekhte hain' bol gaye. Plan cancel.
@@ -134,7 +135,7 @@ Paas aa. Aur paas. > Muh dho ke aaya kar yaar.
 Dosti ka test. Main musibat mein hoon, tu kya karega? > Fail. Sahi jawaab tha 'party'.
 """,
 "are_you_bot": """
-Saabit karta hoon main insaan hoon. Ruk. > Error 404: insaaniyat not found. Bhool ja isko.
+Saabit karta hoon main insaan hoon. Ruk. > 'Kal se pakka gym.' Dekha? Bilkul insaan jaisa jhooth.
 Tu bot, main insaan. Bol, aaj ka traffic signal pehchan. > Galat. Dekha? Tu hi bot hai.
 """,
 "can_solve": """
@@ -144,7 +145,7 @@ Bol, poori duniya ke sawaal solve kiye hain maine. > Uske alawa bol. Yeh wala ch
 Lori sunaun? > So ja beta so ja, warna EMI aa jayegi. > Ab neend udd gayi na?
 """,
 "study": """
-Chal, main padhata hoon. Kitaab khol. > Page 1. Dekh, author ka naam. > Bas aaj ke liye bahut ho gaya.
+Chal, main padhata hoon. Kitaab khol. > Shabaash. Pehle date daal aur margin kheench. > Ab heading likh. Do rang ke pen se, warna number katenge. > Bahut padh liya aaj. Chal, chai break. Baaki kal, pakka.
 """,
 "weather": """
 Tere sheher ka live mausam bataun? > Khidki khol. Live hai, HD mein hai, free hai.
@@ -201,8 +202,8 @@ Main 3 tak ginunga, tu hasega. 1... 2... > Dekha, muh kheench raha hai. Main jee
 Lakh de dun? > Lakh lakh shukriya. Yahi tha mere paas.
 """,
 "story": """
-Ek ladka roz bolta tha 'kal se'. Ek din kal aa gaya. > Usne bola 'parson se'. > Woh ladka message padh raha hai.
-Ek raja ne elaan kiya: jo sabse aalsi hoga use inaam. Sab aaye, ek nahi aaya. > Usne message kiya: 'inaam ghar bhej do'. Woh jeeta.
+Ek ladka roz bolta tha 'kal se padhunga'. + Phir kal aa gaya. Usne bola 'parson se pakka'. + Woh ladka abhi yeh kahani padh raha hai.
+Ek raja ne elaan kiya: jo sabse aalsi hoga use inaam. Sab bhaage bhaage aaye, bas ek nahi aaya. + Usne message kiya: 'inaam ghar bhej do'. + Raja khud dene gaya.
 """,
 "bye": """
 Password bol, tabhi jaane dunga. > Galat. Ab ek joke sun ke hi jayega. > Joke tu hi hai. Ja, jee le.
@@ -211,7 +212,7 @@ Password bol, tabhi jaane dunga. > Galat. Ab ek joke sun ke hi jayega. > Joke tu
 Mast hoon. Tu bata, sach sach. 1 se 10? > Itna? Main to tujhe online dekh ke 4 samajh raha tha.
 """,
 "name": """
-Naam sunega to hil jayega. Ready? > ... > Hila? Phone vibrate pe tha bas.
+Naam sunega to hil jayega. Ready? > Faltu. > Nahi hila? Ghar walon ne to bahut soch ke rakha tha.
 """,
 "food": """
 Aaj maine 5-star khaya. > Chocolate thi. 10 rupaye wali.
@@ -224,6 +225,83 @@ Bas thank you? Tip bhi hoti hai. > Le, meri taraf se tip: subah jaldi utha kar.
 """,
 "sleep": """
 Bhed gin. Shuru kar. > Kitni hui? > Saatvi wali ne tujhe dekh ke bola 'phone rakh'.
+""",
+}.items():
+    SCENE[_k] = SCENE.get(_k, []) + _s(_v)
+
+for _k, _v in {
+"greet": """
+Aapka token number 47 hai. Abhi number 3 chal raha hai. > Aap line tod rahe hain. Peeche wale uncle dekh rahe hain. > Counter lunch ke liye band. Kal aana.
+Ghar pe sab theek? Chai? Biscuit? > Biscuit khatam hain. Poochhna mera farz tha.
+Ruk, pehle joote bahar utaar. > Moze bhi. > Ab wapas pehen le, boo aa rahi hai.
+""",
+"doing": """
+Teri profile dekh raha tha. Ek baat bolun? > Rehne de. Subah subah dil nahi todte.
+Ek raaz pe kaam kar raha hoon. Kisi ko bolega to nahi? > Chehre se hi lag raha hai, sabko bolega. Nahi bataunga.
+""",
+"bored": """
+Chal ek khel. Main sochunga, tu bata kya soch raha hoon. > Galat. Samosa tha. Hamesha samosa hota hai.
+Bore? Pankhe ki taraf dekh. Kitne chakkar hue? > Galat, dobara gin. Main yahin hoon.
+Antakshari khelein? 'M' se gaa. > Yeh gaana tha ya bartan gire? > Main jeeta. Prize mujhe hi bhej dena.
+""",
+"love": """
+Pehle eligibility check. Chai banani aati hai? > Aur Maggi? > Do minute wali do minute mein? Jhooth. Application reject.
+Papa se baat karun? > Papa ne poocha 'karta kya hai?' Maine bola 'mujhse chat'. Rishta wahin khatam.
+""",
+"joke": """
+Ek chashma doosre chashme se bola. Pata hai kya? > 'Hum dono ke beech koi naak ghusa raha hai.'
+Aadmi ne waiter se bola: soup mein makkhi hai. Waiter bola? > 'Itne mein murgi thodi aayegi sir.'
+Doctor: 'subah uth ke sabse pehle kya karte ho?' Mareez kya bola? > 'Wapas so jaata hoon.'
+Teacher: 'main ja raha hoon' future mein bol. Chintu bola? > 'Main jaake pachtaunga.'
+Chor ghar mein ghusa, kuch nahi mila. Jaate jaate kya kiya? > 100 rupaye rakh ke gaya, saath mein parchi: 'himmat mat haar'.
+""",
+"story": """
+Ek aadmi ne kasam khayi: kal se jaldi uthunga. + 5 alarm lagaye. Paanchon baje. + Poora mohalla uth gaya. Bas woh nahi utha.
+Ek aadmi roz mandir mein rota tha: 'bhagwan, lottery laga do!' + Ek saal roya. Ek din upar se awaaz aayi: + 'Beta, pehle ticket to khareed!'
+""",
+"how_are_you": """
+Upar upar se theek. Andar ka sunega? > Andar dhool hai. Kisi ne fan saaf nahi kiya.
+""",
+"name": """
+Naam? Pehle spelling bol 'Czechoslovakia' ki. > Bas, isi liye mera naam chhota rakha.
+""",
+"bye": """
+Jaane se pehle feedback form. 1 se 5, kitne? > 5 mein se 6? Shukriya, dil bada hai tera.
+Ruk, gate ki chaabi meri jeb mein hai. > Jeb hi nahi hai meri. Kood ke ja.
+""",
+"money": """
+OTP bataun? Pehle tu apna bata. > Kabhi kisi ko OTP mat dena, samjha? Mujhe bhi nahi. Class khatam.
+""",
+"food": """
+Aaj khaane mein kya bana? > Mummy ko bolna do roti zyada banayein. Main thali leke nikal chuka hoon.
+""",
+"sleep": """
+Neend ka number dun? > Busy ja raha hai. Kisi reel ke saath hai.
+""",
+"secret": """
+Paas aa, dheere bolunga. > Aur paas. > Aankhein kharab ho jayengi, door hat.
+""",
+"thanks": """
+Shukriya cash mein ya UPI? > Fail ho gaya. Chal, udhaar mein likh leta hoon.
+""",
+}.items():
+    SCENE[_k] = SCENE.get(_k, []) + _s(_v)
+
+for _k, _v in {
+"story": """
+Ek aadmi ne raat ko biryani order ki. Delivery boy ne call kiya: 'sir, kahan ho?' + 'Bhai, bas do minute, neeche aa raha hoon.' + Neeche aaya to dono biryani kha rahe the: delivery boy aur chowkidar.
+Do dost jungle mein the. Saamne sher aa gaya. Ek joote pehenne laga. + Doosra bola: 'sher se tez bhaagega kya?' + 'Sher se nahi, bas tujhse tez bhaagna hai.'
+Chintu exam mein khaali copy de aaya. Papa ne poocha 'paper kaisa gaya?' + 'Bahut saaf suthra, papa.' + Us din ghar mein bhi bahut safai hui.
+Ek chachaji ne naya phone liya. Pehla message bheja: 'Good morning'. + Raat ke 11 baje. + 256 logon ko. Aaj bhi roz bhejte hain.
+Shaadi mein ek aadmi teen baar khaana kha chuka tha. Kisi ne poocha: 'aap ladke wale ho ya ladki wale?' + Aadmi bola: 'paneer wale.' + Phir raste bhar bhaagta raha.
+""",
+"joke": """
+Mummy: 'beta, phone chhod, kuch kaam kar.' Beta: 'mummy, main kaam hi kar raha hoon.' + Mummy: 'to yeh gaana kyun baj raha hai?' + Beta: 'kaam mein mann lagane ke liye.'
+Teacher: 'late kyun aaye?' Pappu: 'madam, board pe likha tha dheere chalein, aage school hai.'
+Patni: 'main tumhe kitna yaad aati hoon?' Pati: 'itna ki bas, naam bhool jaata hoon.' + Pati do din se bahar so raha hai.
+Papa: 'result kaisa raha?' Beta: 'principal ka beta fail ho gaya.' Papa: 'aur tu?' + Beta: 'main kaunsa collector ka beta hoon?'
+Ganesh ne diet shuru ki. Subah salad, dopahar salad. + Raat ko salad ke upar biryani.
+Dukaandaar: 'yeh shirt aap par bahut jach rahi hai.' Grahak: 'par yeh to meri apni shirt hai.'
 """,
 }.items():
     SCENE[_k] = SCENE.get(_k, []) + _s(_v)
@@ -262,7 +340,7 @@ Ruk, expert ko bulata hoon. > Expert aa gaya. Main hi hoon, bas chashma lagaya h
 Sahi jawaab A hai ya B? Tu bol. > Lock kar dun? > Galat. Options the hi nahi.
 Sach sunega ya meetha jhooth? > Dono khatam. Sirf namkeen bacha hai.
 Pehle tu guess kar. > Waah! Bilkul galat. Itni safai se galat koi nahi hota.
-Ispe do ghante ka lecture hai mere paas. Shuru karun? > Pranaam vidyarthiyon... dekha, neend aa gayi na.
+Ispe mere paas poora lecture hai. Shuru karun? > Pehle attendance. Roll number 1? Absent. Roll number 2? Tu hi hai. Bol 'present sir'. > Chapter 1: Parichay. Isme kuch nahi hai, bas do line chhod ke likh lo. > Chapter 2 exam mein nahi aayega. Chapter 3 khud padh lena. > Bas, ghanti baj gayi. Homework: aaj jo padhaya nahi, woh yaad karke aana.
 Google karun ya dil se bolun? > Dil bol raha hai Google kar.
 Is sawaal se mera purana rishta hai. > Exam mein aaya tha. Maine chhod diya. Aaj phir saamne khada hai.
 """)
@@ -271,9 +349,24 @@ SCENE_SAB += _s("""
 Iska jawaab dene se pehle ek sawaal: tu baitha hai na? > Achha. Khada ho jaata to bhi yahi bolta: pata nahi.
 Computer ji, option A pe taala laga dein? > Taala lag gaya. Chaabi kho gayi. Ab dono yahin phase hain.
 Yeh sun ke mere paas teen jawaab hain. Kaunsa number chahiye? > Bas usi number wala abhi break pe hai.
-Aankh band kar, main batata hoon. > Ab khol. Kuch nahi badla. Isi ko science kehte hain.
-Main iska live demo dikhaun? > Demo mein error aa gaya. Bilkul asli company jaisa.
+Aankh band kar, main batata hoon. > Ab khol. Kuch nahi badla na? Mujhe bhi nahi pata tha kya hoga.
+Main iska live demo dikhaun? > Dekh: main baitha hoon, kuch nahi kar raha. Demo khatam.
 """)
+
+SCENE_SAB += _s("""
+Yeh sawaal pichhle janam mein bhi kisi ne poochha tha. > Usko bhi nahi bataya. Tera kya special hai?
+Ruk, isme ek phone-a-friend lagta hai. Lagaun? > Friend bola 'galat number'. Dosti khatam.
+Is par committee baithi hai. Naam sunega members ke? > Main, mera charger, aur ek machhar. Machhar ne resign kar diya.
+Jawaab likh ke lifaafe mein daala hai. Kholun? > Andar electricity ka bill nikla. Tera hai kya?
+Dil thaam ke baith. Bolun? > Bhool gaya. Par suspense mast tha na?
+""")
+
+# "mujhe padhao": poori class, ek ek message mein
+CLASS = _s("""
+Theek hai, baitho. Pehle attendance: roll number 2, bol 'present sir'. > Awaaz peeche tak nahi aayi. Chalo, kaunsa subject padhna hai? > Achha subject hai. Mujhe nahi aata, isliye ratta maarenge. Page 1 kholo. > Pehli line dil se yaad karo. Baaki lines 'important nahi hai'. > Ghanti baj gayi! Homework: 10 baar likhna 'main bot se nahi padhunga'.
+Aa ja. Kitaab, copy, pen, teeno hain? > Pen dost ka hai na? Pata tha. Likho: aaj ki tareekh. > Ab heading, do rang ke pen se. Neeche line scale se kheencho. > Yeh diagram khud bana lena. Main bhi teacher se yahi seekha hoon. > Itna kaafi hai. Exam mein aaye to likhna 'as taught by Faltu Sir'.
+""")
+PADHAO = r"\b(padha ?(do|de|dena|dijiye|o|oge|ega|na)|padhai kara(o|do|\b)|(lecture|class|tuition) (do|de|lo|le|dena|lena|shuru|sunao)|teach me|sikhao mujhe|mujhe sikhao)\b"
 
 # User ne yeh bola tha -> 3-8 message baad achanak
 YAAD_DILA = [(p, [x.strip() for x in v.split("|")]) for p, v in [

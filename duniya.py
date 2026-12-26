@@ -125,19 +125,26 @@ SUNO = L("Ruk, popcorn laata hoon. Phir shuru se bol.|Phir? Sharma ji ne kya bol
          "Itna bada kaand aur itna chhota message?|Main side leta hoon. Kiski, chai pe decide karenge.|Chal koi na, do din mein sab bhool jayenge. Main do minute mein.|Iski report mohalle ki aunty tak pahunch gayi hogi.|"
          "Iske baad tune kya kiya? Sach bolna.|Tu theek hai na? Achha, ab hasne ki permission hai?|Isko diary mein mat likh, mummy padh leti hain.|Meri raay chahiye ya sirf 'haan yaar' bolun?|"
          "Haan yaar. Bilkul yaar. Sahi baat yaar. Kya bola tune?|Yeh sab hota hai bade logon ke saath. Aur tere saath.|Agla episode kab hai?|Itni kahani mein mera role kahan hai?")
-SUNO += L("Oho. Iska background music kaunsa rakhein?|Yeh sun ke mera ek pixel hil gaya.|Theek hai, ab iska part 2 bhi bol.|Phir se bol, is baar slow motion mein.|Maine suna. Diwaron ne bhi suna. Ab kya?|"
+SUNO += L("Oho. Iska background music kaunsa rakhein?|Yeh sun ke mere haath se samosa gir gaya.|Theek hai, ab iska part 2 bhi bol.|Phir se bol, is baar slow motion mein.|Maine suna. Diwaron ne bhi suna. Ab kya?|"
           "Isse to main meme banaunga.|Kisi ne tujhe roka nahi? Kisi ne bhi nahi?|Achha hua mujhe bataya. Main sabse pehle bhoolunga.|Yeh padh ke main khada ho gaya. Phir baith gaya.|Teri baat mein dum hai. Mirchi bhi.|"
           "Ruk, ispe ek minute ka maun rakhte hain. Ho gaya.|Sach mein? Kasam kha. Kiski, tu chun.|Main note kar raha hoon. Pen nahi hai, par kar raha hoon.|Isme Sharma ji ka ladka zaroor shaamil hoga.|"
-          "Yeh news hai ya trailer?|Ispe to do samose bante hain.|Hansu ya chai banaun? Bata de pehle.|Tere din mere din se zyada mazedaar hain.|Aise kaand roz karta hai ya aaj special tha?|Yeh kahani main apne router ko sunaunga.")
+          "Yeh news hai ya trailer?|Ispe to do samose bante hain.|Hansu ya chai banaun? Bata de pehle.|Tere din mere din se zyada mazedaar hain.|Aise kaand roz karta hai ya aaj special tha?|Yeh kahani main padosi aunty ko sunaunga. Kal tak sabko pata hoga.")
 
 # Baat anjaan ho to user ki apni baat dohra ke mazaak: {baat} = usne jo likha
 SUNO_BAAT = L("'{baat}'. Is line pe picture banegi, hero main.|'{baat}'? Yeh to T-shirt pe chhapwana chahiye.|'{baat}'. Doordarshan ki sabse badi khabar.|'{baat}'... aur peeche se dhol ki awaaz.|"
               "Mummy ko bata diya ki '{baat}'?|'{baat}'. Isko Diwali tak yaad rakhunga.|Aaj ki diary: '{baat}'. Kal ki diary: phir wahi.|'{baat}'. Sharma ji ka ladka kabhi aisa nahi bolta.|"
-              "'{baat}'. Iske aage 'phir kya hua' lagana mana hai kya?|Court mein bhi yahi bolega? '{baat}'?|'{baat}'. Yeh sun ke mera wifi bhi ruk gaya.|LinkedIn pe daal: '{baat}. Here is what it taught me.'|"
-              "'{baat}'. Itna drama to saas bahu serial mein bhi nahi.|Breaking news: {baat}. Padosi hairaan.|'{baat}'. Bas yahi sunna baaki tha aaj.|'{baat}'? Isme galti Mercury ki hai. Ya teri.|"
+              "'{baat}'. Iske aage 'phir kya hua' lagana mana hai kya?|Court mein bhi yahi bolega? '{baat}'?|'{baat}'. Yeh sun ke mera wifi bhi ruk gaya.|'{baat}'. Status pe daal, chachi sabse pehle dekhengi.|"
+              "'{baat}'. Itna drama to saas bahu serial mein bhi nahi.|Breaking news: {baat}. Padosi hairaan.|'{baat}'. Bas yahi sunna baaki tha aaj.|'{baat}'? Isme galti shani ki hai. Ya teri.|"
               "'{baat}'. Is dukh ka ilaaj: do samose, ek chai.|Mausam ka haal: {baat}. Ab khel samachar.|'{baat}'. Dadi hoti to nazar utaar deti.|'{baat}'. Likh ke fridge pe chipka de.")
 KYUN_BAAT = L("'{baat}'? Yahi soch ke Newton ped ke neeche baitha tha.|'{baat}'? Kyunki kisi ne roka nahi.|'{baat}'? Meeting mein decide hua tha. Tu late aaya tha.|'{baat}'? Yeh company policy hai.|"
               "'{baat}'? Bachpan mein poochha tha, chappal mili thi.|'{baat}'? Isme budget ki kami hai.|'{baat}'? Scientist chup hain, main bhi chup hoon.|'{baat}'? Aadha jawaab yeh hai: kyunki.|"
-              "'{baat}'? Raat 3 baje wala sawaal din mein mat poochh.|'{baat}'? Sab Mercury ka kiya dhara hai.")
+              "'{baat}'? Raat 3 baje wala sawaal din mein mat poochh.|'{baat}'? Sab padosi ka kiya dhara hai.")
 LOG_BAAT = L("'{baat}'. Aur peeche horror music shuru.|'{baat}'. Family group mein iski poll bana.|'{baat}'. Yeh scene main popcorn ke saath dekhta.|'{baat}'. Har ghar ki yahi kahani, bas parde alag.|"
              "'{baat}'. Ekta Kapoor ko phone lagaun?|'{baat}'. Ab agla rishtedaar milan mazedaar hoga.|'{baat}'? Tune kya kiya tha usse pehle? Sach bol.|'{baat}'. Isko vasiyat mein likhwa le.")
+
+# Bot ne kuch poochha tha aur user ne chhota sa jawaab diya: us jawaab par mazaak
+JAWAAB_SUNA = L("'{baat}'? Bas itna sa jawaab? Main kaagaz pen leke baitha tha.|'{baat}'. Mujhe pata tha tu yahi bolega.|'{baat}'. Kasam kha.|'{baat}'? Sahi jawaab! Inaam: ek taali. Tu khud baja le.|"
+                "Teri mummy se poochh lun? Woh kuch aur bolengi.|'{baat}'. Aadhe number milenge, baaki handwriting ke kat gaye.|'{baat}'? Itni jaldi jawaab? Rat ke aaya tha kya?|"
+                "'{baat}'. Theek hai, maan liya. Shakal se lagta nahi hai, par maan liya.|'{baat}'? Yeh jawaab to Sharma ji ka ladka bhi nahi de paya.|'{baat}'. Itne confidence se to main jhooth bhi nahi bolta.")
+PYAAR_SUNA = L("'{baat}'? Yeh kaunsi film ka dialogue hai?|'{baat}'. Itna meetha mat bol, mujhe sugar ho jayegi.|'{baat}'. Achha? To chal, aadha samosa de ke dikha.|'{baat}'. Haaye. Phir se bol, mummy ko sunana hai.|"
+               "'{baat}'. Yeh line kitno ko bheji hai aaj?|'{baat}'? Dil se bola hai ya bhookh se?")

@@ -13,7 +13,7 @@ MAST = {
     "Aapka call humare liye mahatvapurn hai. Itna bhi nahi ki uthayein.",
     "Namaste. Tameez dekh li meri? Bas, aaj ka quota khatam.",
     "Tera hello aaya, mera mood gaya. Exchange offer chal raha hai.",
-    "Haan bol. Aur agar 'kuch nahi, aise hi' bola na, to main server jala dunga.",
+    "Haan bol. Aur agar 'kuch nahi, aise hi' bola na, to main ro dunga. Zor se.",
     "Ruk, busy dikhne do pehle... tak tak tak... haan, ab bol.",
     "Oho, zinda hai tu? Main to status pe RIP daalne wala tha.",
 ],
@@ -323,7 +323,7 @@ MILESTONES = {
     10: "Waise 10 message ho gaye. Itna to tu apni mummy ko reply nahi karta.",
     25: "25 message! Itni der mein ek kaam ka kaam ho sakta tha. Par tu tu hai.",
     50: "50 message. Ab hum officially rishtedaar hain. Shaadi mein bula lena.",
-    100: "100 message! Tera screen time ro raha hai, mera server bhi.",
+    100: "100 message! Tera screen time ro raha hai, meri ungliyan bhi.",
 }
 
 # In vishayon ke jawaab ab answers.py mein seedhe aur sawaal ke hisaab se hain

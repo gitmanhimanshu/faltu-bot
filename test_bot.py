@@ -271,7 +271,7 @@ for q in ("light ki speed kitni hai", "duniya ki umar kitni hai", "chai ka rate 
 # ---------- Natak: scene, purani baat, udhaar, andaaz ----------
 import natak
 from engine import find_andaaz
-assert set(natak.SCENE) <= set(VI) and all(len(x) > 1 for d in (natak.SCENE, natak.SCENE_LOG) for v in d.values() for x in v)
+assert set(natak.SCENE) <= set(VI) and all(len(x) > 1 or k in {"joke", "story"} for d in (natak.SCENE, natak.SCENE_LOG) for k, v in d.items() for x in v)
 for k in natak.SCENE_LOG:
     _, kaun, kya = k.split(":")
     assert kya in LINES["sab"], k
@@ -364,3 +364,19 @@ kaam se pareshan hoon|chutney gir gayi khoon jaisi|dost ne chutkula maar diya|li
 y = Yaad(); s = Session(y); s.reply("mera secret password dharampur hai")  # user ki baat yaad mein nahi jaati
 assert not any("dharampur" in str(k) for k in vars(y).values())
 print("Gambheer wale test bhi pass.")
+
+# ---------- Baat adhoori na chhode, aur apne sawaal ka jawaab samjhe ----------
+engine.SCENE_CHANCE = engine.EXTRA_CHANCE = 0
+s = Session(); s.punch, s.adhoora = ["Phone pe."], True
+a = s.reply("chai ya coffee"); assert a.startswith("Ruk, pehle woh baat poori: Phone pe.\n\n") and not s.punch, a
+s = Session(); s.punch, s.adhoora = ["Phone pe."], True
+assert "Phone pe." not in s.reply("papa hospital mein hai")
+s = Session(); s.poochha = "love"; a = s.reply("dil se"); assert "dil se" in a.lower(), a
+assert all("\n\n" not in line for x in natak.SCENE_SAB for line in x)
+KATHIN = r"router uncle|\busb\b|ctrl\+z|antivirus|\bpixel|error 404|mercury|220 volt|load letter"
+assert not [j for _, js in HAALAT for j in js if re.search(KATHIN, j, re.I)]
+s = Session(); kaksha = [s.reply(q) for q in ("mujhe padhao", "present sir", "maths", "ok", "haan")]
+assert kaksha in [list(x) for x in natak.CLASS], kaksha
+for subject in ("maths", "science", "english", "hindi", "history", "computer"):
+    s = Session(); s.start(natak.CLASS); s.reply(subject); assert s.raasta == "scene", (subject, s.raasta)
+print("Baat poori wale test bhi pass.")

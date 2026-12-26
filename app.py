@@ -10,7 +10,7 @@ from engine import Session
 from yaad import Yaad, open_db
 
 PORT = int(os.environ.get("PORT", 8000))
-PAGE = Path(__file__).with_name("index.html")
+PAGES = {"/": Path(__file__).with_name("landing.html"), "/chat": Path(__file__).with_name("index.html")}
 REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_test.py banata hai
            "/lakh": Path(__file__).with_name("lakh_report.html")}    # lakh_test.py banata hai
 MAX_SESSIONS = 1000
@@ -50,8 +50,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path.split("?")[0] == "/":
-            self.send(200, PAGE.read_bytes(), "text/html")
+        page = PAGES.get(self.path.split("?")[0])
+        if page:
+            self.send(200, page.read_bytes(), "text/html")
         elif self.path in REPORTS and REPORTS[self.path].exists():
             self.send(200, REPORTS[self.path].read_bytes(), "text/html")
         else:

@@ -53,7 +53,7 @@ _DHANG = [
  """{t}? Aasan hai. Jo kar raha hai uske liye. | Mushkil sirf shuru karna, beech wala aur khatam karna hai. | Bistar se uthne se to aasan hi hoga. | Pehle din mushkil, doosre din impossible, teesre din chhod diya. Bas.
  | {t} mushkil nahi, tera mann mushkil hai. | Itna aasan ki main bhi nahi karta. Boring hai na. | Topper bolega 'aasan tha'. Topper se baat mat kar."""),
 ("kyun_ho", rf"^(?:tum|tu|aap) (?:itne |itna |itni |hamesha )*{T} (?:kyun?|kyo|kyon|kyu) (?:ho|hai|h|rehte|karte|karta|bolte|rahte)|^(?:tum|tu|aap) (?:kyun?|kyo|kyon|kyu) {T} (?:ho|hai|karte|karta|rehte|bolte)|^why are you (?:so )?{T}$",
- """Khandaani hai. Router uncle bhi aise hi the. | Bachpan mein charger pe gir gaya tha. Tabse. | Doctor ne bola 'yeh theek nahi hoga', maine bola 'badhiya'. | Free ka hoon, isliye. Paid version mein tameez aati hai.
+ """Khandaani hai. Mere chacha bhi aise hi the. | Bachpan mein charger pe gir gaya tha. Tabse. | Doctor ne bola 'yeh theek nahi hoga', maine bola 'badhiya'. | Free ka hoon, isliye. Paid version mein tameez aati hai.
  | Tujhe dekh ke ho jaata hoon. Akele mein bilkul shareef hoon. | Practice. Roz subah aaine ke saamne. Aaina toot gaya. | Default setting hai. Badalne ka password kho gaya. | Kisi ko to hona padega. Maine haath utha diya."""),
 ("yaad_karoge", r"(?:tum|tu|aap) (?:kya )?(?:mujhe|mujhko|mera|meri) (?:kabhi )?(?:yaad|miss|bhool|bhula|chhod)\w* .*(?:oge|ega|egi|ogi|unga|ge|ga)\b|will you (?:miss|forget|leave) me",
  """Bhoolunga? Tera 500 ka udhaar hai mujhpe... matlab mera tujhpe. | Roz. Subah, dopahar, shaam. Khaane ke baad. | Tu jaayega tab na. Jaata to hai nahi. | Photo laga ke rakhunga. Machhar bhagane ke kaam aayegi.
@@ -63,7 +63,7 @@ _DHANG = [
  | Calendar dekha. 2041 ka February khaali hai. | Soch le. Main haan bol dunga to tu phas jayega. | Tu shuru kar, main peeche se bhaag jaunga. | Haan! ...ruk, sawaal kya tha?"""),
 ("roye", rf"^(?:kya )?(?:tum|tu|aap) (?:kabhi |bhi )*(?P<t>roye|rote|rota|harte|gire|sharmate) (?:ho|hai|h|the|ho kya|bhi ho)",
  """Haan, roz. Jab tera notification aata hai. | Sirf Monday ko. Aur Tuesday ko. Baaki din bhi. | Pyaaz kaat raha tha, bas. Dil ka koi lena dena nahi. | Ek baar. Aakhri samosa kisi aur ne utha liya tha.
- | Mard ko dard nahi hota. Bot ko battery low hoti hai. | Chhup ke. Server room mein. AC tez hota hai, aansu sookh jaate hain."""),
+ | Mard ko dard nahi hota. Bot ko battery low hoti hai. | Chhup ke, bathroom mein. Nal chala ke, taaki awaaz na aaye."""),
 ("kya_karu", rf"^(?:mujhe |main |mai |ab |yaar |bhai |to )*(?:{T} (?:mein|me|m|ka|ke liye|ke baad|pe) )?(?:main |mai |ab )*(?:kya karu|kya karun|kya karna chahiye|kya karoon|kya kare|kya karein)(?: main| ab| yaar)*$|^what should i do",
  """Pehle chai. Phir ghabrana. Isi order mein. | Kuch mat kar. Aadhi problem khud thak ke chali jaati hai. | Do list bana: kya karna hai, kya nahi. Phir so ja. | Jo dost ko advice deta hai, wahi khud pe try kar. Haha, nahi karega.
  | Mummy ko bata. Daant bhi milegi, solution bhi, khaana bhi. | Deep saans le. Chhod bhi de. Kaafi log bhool jaate hain. | Sikka uchhaal. Hawa mein pata chal jayega dil kya chahta hai. | Jo bhi kar, video bana lena."""),
@@ -73,7 +73,7 @@ _DHANG = [
 ("kitna_pasand", rf"^{T} (?:kaisa|kaisi|kaise) (?:lagta|lagti|lagte|laga|lagi) (?:hai|h|tumhe|tujhe|tumko)*$",
  """{t}? Dilane wala tu ho to laajawaab. | Paanch mein se saade chhe. Maths kamzor hai. | {t} mast hai. Mere bank balance ko pasand nahi. | Door se achha, paas se aur achha, bill dekh ke bura."""),
 ("kaisa_dikhta", r"(?:tum|tu|aap) (?:kaise|kaisa|kaisi) (?:dikhte|dikhta|dikhti|lagte|lagta)|how do you look|what do you look like",
- """Chaukor. Screen jaisa. Kone gol hain. | Filter ke saath hero, bina filter ke PDF. | Passport photo jaisa. Hamesha thoda guilty. | Jaisa tu soch raha hai usse behtar, jaisa main sochta hoon usse kam."""),
+ """Chaukor. Screen jaisa. Kone gol hain. | Filter ke saath hero, bina filter ke aadhaar card wali photo. | Passport photo jaisa. Hamesha thoda guilty. | Jaisa tu soch raha hai usse behtar, jaisa main sochta hoon usse kam."""),
 ("tumhare_paas", rf"{TERA} (?:paas|pass) {T} (?:hai|h|he|hain)(?: kya)?$|^do you have (?:a |an |any )?{T}$",
  """{t}? Tha. Udhaar diya tha. Tujhe hi shayad. | Hai. Dikhaunga nahi. Nazar lag jaati hai. | Mere paas maa hai. {t} ka pata nahi. | {t} hota to main yahan tujhse baat karta? | EMI pe hai. 47 kisht baaki. | Do the, ek tune liya hai, wapas kab karega?"""),
 ("kab_karoge", r"^(?:tum|tu|aap) .*\bkab (?:karoge|karega|aaoge|aayega|jaoge|jayega|doge|dega|banoge|sudhroge|sudhrega|khaoge|milega|uthoge)",
