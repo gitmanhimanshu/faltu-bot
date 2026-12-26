@@ -286,11 +286,35 @@ VISHAY_AUR = _l({
 })
 
 
+# Rozmarra ke chhote message: jitna zyada poochha jaata hai, utna zyada maal
+VISHAY_AUR2 = _l({
+"greet": "Aa gaya? Main to gate pe hi khada tha. Jhooth hai, leta tha.|Hello ji. Aadhi chai bachi hai, chahiye to bol.|Bol. Aur 'kuch nahi, bas aise hi' mat bolna.|Aaiye, aapka hi intezaar tha. Bill bharna hai.|Haan bhai, kaunsa kaand karke aaya hai?|Namaste. Ghar pe sab theek? Fridge theek? Andar kya hai?",
+"how_are_you": "Theek hoon. Kal wale samose ne thoda pareshan kiya, bas.|Ekdum badhiya. Aisa hi bolna padta hai na sabko?|Jaise Sunday shaam ko sab hote hain, thoda udaas, thoda bhookha.|Tabiyat theek, dimaag chhutti pe.|Bahut achha tha. Phir tujhe reply karna pada.",
+"doing": "Paanch minute se soch raha hoon ki uthun. Paanch ghante ho gaye.|Moze ka doosra pair dhoondh raha hoon. Kisi ko mila kya?|Padosi ki ladai sun raha hoon. Dheere bol, asli hissa aa raha hai.|Tera reply dekh ke muskura raha tha. Phir yaad aaya ki kaam bhi hai.|Aaloo cheel raha hoon. Aaloo jeet raha hai.|Kaam ka natak. Boss guzre to tez type karta hoon.",
+"yes": "Shabaash. Ab isi baat pe do chai bol.|Haan to bol diya, ab mukarna mat. Screenshot le liya.|Itni aasani se maan gaya? Kuch to gadbad hai.|Waah, pehli baar kisi ne meri baat maani.",
+"no": "Mat maan. Main bhi mummy ki nahi maanta tha, aaj dekh kahan hoon.|Nahi bola ya 'haan' sharma ke bola?|Achha theek hai. Muh phula ke baith gaya main.|Na mein bhi teri awaaz pyaari hai. Phir bhi, na kyun?",
+"ack": "Bas? Itna likhne mein bhi thak gaya?|Yeh message nahi, saans lene ki awaaz thi.|Itna chhota reply to bijli wala bhi nahi deta.|Lagta hai kuch khaa raha hai. Isliye chhota likha.|Achha, matlab sun nahi raha tha. Dobara bolun?",
+"laugh": "Has le, has le. Bill aakhir mein aayega.|Dekha? Mummy bolti thi main kisi kaam ka nahi.|Itna has raha hai, bagal wala poochhega 'kya hua?' Mat batana.|Hasi achhi hai teri. Dikhi nahi, par typing se lag raha hai.|Ek hasi, ek samosa. Yahi rate chal raha hai.",
+"why_only": "Lambi kahani hai. Chhota hissa: mann nahi tha.|Pehle main bhi poochhta tha. Phir school ne sikha diya chup rehna.|Iska jawaab papa denge. Newspaper neeche karenge tab.|Kyunki kal raat sapne mein kisi ne aisa hi bola tha.",
+"what_only": "Phir se bolun? Pehli baar mein hi mushkil se bola tha.|Rehne de, der ho gayi. Ab mazaak thanda ho gaya.|Kuch nahi, bas hawa se baat kar raha tha.|Aise 'kya' to main tab bolta hoon jab kaam bataya jaaye.",
+"thanks": "Thank you rakh le, chai pila de.|Arre, sharminda mat kar. Achha thoda aur kar.|Koi baat nahi. Naam yaad rakhna, shaadi ke card pe likhna.|Mummy ko bhi bata de, unhe lagta hai main kuch nahi karta.",
+"bye": "Achha ja. Main yahin hoon, kahin jaane layak bacha nahi.|Do minute mein wapas aayega. Shart? Ek samosa.|Ja, par raaste se dhaniya lete jaana.|Bye. Light aur pankha band karke jaana, bill main bharta hoon.",
+"love": "Pehle yeh bata, plate mein aakhri momo kiska?|Theek hai, par shaadi mein DJ meri pasand ka.|Yeh sun ke haath se chai gir gayi. Chai ka paisa de.|Screenshot le liya. Jhagde wale din kaam aayega.",
+"bored": "Chhat pe ja, padosi kya kar rahe hain dekh. Free ka serial hai.|Almaari khol, purani photo dekh, apne baal dekh ke has.|Paani pi, fridge khol, wapas aa. Lo, 4 minute nikal gaye.|Mummy se poochh 'kuch madad karun?' Bore hona bhool jayega.",
+"food": "Haan. Sirf ek roti bola tha, chaar ho gayi.|Lauki thi. Us baare mein baat nahi karte.|Kha liya. Ab woh 'kuch meetha hai kya' wala time hai.|Khaya nahi, chakha. Teen baar. Poori katori.",
+"hungry": "Parle-G nikaal. Chai mein do second, teesre mein gaya.|Padosi ke yahan 'cheeni hai kya' bol ke ja. Khushboo ka pata chal jayega.|Pet bol raha hai, dimaag bol raha hai diet. Pet ki awaaz tez hai.",
+"money": "Mera batua khola to usme se machhar nikla.|10 tareekh ke baad mujhse paise ki baat mat karna.|Hain, par FD mein hain. FD matlab Fridge ke Dabbe mein.",
+"sleep": "Pankhe ke chakkar gin. 3 ke baad ginti bhool jayega.|Kal ki meeting soch, turant neend aayegi.|Phone rakh de. Main? Main yahin hoon, kal bhi milunga.",
+"angry": "Achha baba sorry. Kaan pakde. Tere wale.|Itna garam hai to do roti sek de.|Gussa thook de. Dustbin mein, farsh pe nahi.",
+"friend": "Dosti ka pehla niyam: pehle tu treat dega.|Theek hai dost. Ab chips ka packet aadha mera.",
+"joke": "Teacher: homework kahan hai? Bachcha: ghar pe. Teacher: ghar pe kya kar raha hai? Bachcha: mujhse zyada aaram.|Pati: khaane mein kya hai? Patni: zeher. Pati: tu kha le, main der se aaunga.|Doctor: roz fal khao. Mareez: khata hoon. Doctor: kaunsa? Mareez: mehnat ka. Doctor: phir dubla kyun hai? Mareez: woh bhi nahi milta.|Papa: itne kam number? Beta: papa, mehngai hai, sab kam mil raha hai.|Dukaandaar: yeh kapda kabhi nahi phatega. Grahak: pichhla bhi yahi bola tha. Dukaandaar: main bhi to wahi hoon.",
+})
+
 def jodo(intents, baat, khaas, dhaancha, lines):
     """Naya maal purani lists ke peeche jodo. Naam galat likha ho to turant error aaye."""
     def add(old, new):
         old.extend(x for x in new if x not in old)
-    for naye in (VISHAY, VISHAY_AUR):
+    for naye in (VISHAY, VISHAY_AUR, VISHAY_AUR2):
         for k, v in naye.items():
             add(intents[k]["pehla"], v)
     by_name = {k: v for k, _, v in baat}

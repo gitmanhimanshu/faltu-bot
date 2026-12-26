@@ -361,6 +361,14 @@ Jawaab likh ke lifaafe mein daala hai. Kholun? > Andar electricity ka bill nikla
 Dil thaam ke baith. Bolun? > Bhool gaya. Par suspense mast tha na?
 """)
 
+SCENE_SAB += _s("""
+Ruk, pehle shart lagate hain. Haara to samosa tera, jeeta to samosa mera. Manzoor? > Dekh, dono taraf samosa mujhe hi khilana padega tujhe. Tune dhyaan se padha nahi.
+Dheere bol, mummy bagal mein hain. Gayi kya? > Nahi gayi. Bol rahi hain 'kisse baat kar raha hai'. Tera naam bata diya maine.
+Is baat pe ek sher yaad aaya. Sunaun? > 'Raat bhar soye nahi hum teri yaad mein...' aage likha tha, chai gir gayi us pe.
+Yeh baat maine papa se poochhi. Pata hai kya bole? > Newspaper neeche kiya, mujhe dekha, phir upar kar liya.
+Achha, pehle do mein se ek chun: gol gappa ya momos? > Galat. Sahi jawaab tha 'dono'. Ab baat aage nahi badh sakti.
+""")
+
 # "mujhe padhao": poori class, ek ek message mein
 CLASS = _s("""
 Theek hai, baitho. Pehle attendance: roll number 2, bol 'present sir'. > Awaaz peeche tak nahi aayi. Chalo, kaunsa subject padhna hai? > Achha subject hai. Mujhe nahi aata, isliye ratta maarenge. Page 1 kholo. > Pehli line dil se yaad karo. Baaki lines 'important nahi hai'. > Ghanti baj gayi! Homework: 10 baar likhna 'main bot se nahi padhunga'.
@@ -387,6 +395,12 @@ YAAD_DILA = [(p, [x.strip() for x in v.split("|")]) for p, v in [
     (r"\bbye\b|\btata\b|chalta hoon", "Tu to bye bol ke gaya tha na? Pata tha wapas aayega.|Bye bola, phir bhi yahin. Shaadi ke mehmaan jaisa hai tu."),
     (r"pagal|gadha|bewakoof|stupid|idiot", "Pehle gaali di thi tune. Bhoola nahi hoon. Dil diary mein likha hai.|Waise jo tune mujhe bola tha, woh ab bhi chubh raha hai. Momos se theek hoga."),
     (r"love you|pyar karta|pyar karti", "Waise woh 'I love you' abhi bhi valid hai ya expire ho gaya?|Tune I love you bola tha. Uske baad treat bhi honi chahiye thi."),
+    (r"\bmonday\b|somvaar", "Waise Monday wali baat ka gham kam hua ya chai chahiye?"),
+    (r"nahan|nahay|nahaya", "Waise nahaya ya abhi bhi balti se aankh mila raha hai?"),
+    (r"traffic|\bjam\b", "Signal hara hua kya? Peeche wala horn baja raha hoga."),
+    (r"machh?ar", "Woh machhar mila? Usne mujhe message kiya tha, tera khoon meetha hai."),
+    (r"interview", "Interview ka kya hua? 'Hum batayenge' bola na?"),
+    (r"\bbartan", "Bartan dhul gaye? Ya abhi bhi 'bheeg rahe' hain?"),
 ]]
 
 # Chalta mazaak. Raqam har baar badhti hai.

@@ -3,6 +3,7 @@ import re
 
 from answers import AGAIN, CARE
 import engine
+CHIDH, engine.CHIDH_CHANCE, engine.BATAYA_CHANCE = engine.CHIDH_CHANCE, 0, 0  # neeche ke test asli joke dekhte hain, chidh ka test aakhir mein
 from engine import FALLBACK, INTENTS, SAWAAL, MAST, SCENES, WORDS, Session, count_answers, find_intent, find_topic, question_type, solve_math
 
 EXPECT = {
@@ -386,3 +387,28 @@ from user_test import TAANA
 for q in TAANA + ["tu bhi to gyan deta h", "gyan mat de", "tu lecture mat de"]:
     s = Session(); s.reply(q); assert s.raasta.startswith(("haalat:", "nahi_pata", "serious")), (q, s.raasta)
 print("Taane wale test bhi pass.")
+
+# Chidha hua mood: lagbhag har sawaal par, par salaam, pyaar aur gambheer baat par nahi
+import chidh
+engine.CHIDH_CHANCE, engine.BATAYA_CHANCE = CHIDH, 0.45
+SAB_CHIDH = set(chidh.AAM + chidh.HUKUM + chidh.PEECHE + chidh.BATAYA) | {x for d in (chidh.KHAAS, chidh.KISM) for v in d.values() for x in v} | {x for _, v in chidh.VISHAY for x in v}
+chidha = lambda a: any(x in a for x in SAB_CHIDH) or re.search("nahi bata|naukar", a, re.I)
+assert not (set(chidh.KHAAS) | chidh.CHHODO) - set(INTENTS) - {"math", "madad", "scene", "andaaz", "user_name"}, set(chidh.KHAAS) | chidh.CHHODO
+POOCHO = "chand kitni door hai|biryani kaise banti hai|exam kab hai|aasman neela kyun hai|joke sunao|chai ya coffee|tumhe cricket pasand hai|khana khaya|delhi kaise jaun|kaise ho".split("|")
+mila = sum(bool(chidha(Session().reply(q))) for q in POOCHO for _ in range(40))
+assert mila > 0.7 * 40 * len(POOCHO), mila
+for q in ("hello", "i love you", "thank you", "bye", "mujhe bukhar hai kya karun", "papa hospital mein hain kya karun", "dadi guzar gayi", "main marna chahta hoon kya karun"):
+    for _ in range(40):
+        a = Session().reply(q)
+        assert not any(x in a for x in SAB_CHIDH), (q, a)
+for _ in range(60):
+    assert "96" in Session().reply("12 * 8")
+s, sab = Session(), []
+for _ in range(120):  # chidh bhi dobara nahi
+    sab += [x for x in [s.reply("chand kitni door hai")] if x]
+assert len(set(sab)) == len(sab)
+for q in ("naukri nahi mil rahi mar jaunga", "main thak gaya hoon mar jaunga"):
+    s = Session(); s.reply(q); assert s.raasta == "madad", q
+for q in ("hasi se mar jaunga", "bhookh se mar jaunga"):
+    s = Session(); s.reply(q); assert s.raasta != "madad", q
+print(f"Chidh wale test bhi pass: {len(SAB_CHIDH)} chidhi lines, sawaalon par {100 * mila // (40 * len(POOCHO))}%.")
