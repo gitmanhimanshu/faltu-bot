@@ -388,15 +388,24 @@ for q in TAANA + ["tu bhi to gyan deta h", "gyan mat de", "tu lecture mat de"]:
     s = Session(); s.reply(q); assert s.raasta.startswith(("haalat:", "nahi_pata", "serious")), (q, s.raasta)
 print("Taane wale test bhi pass.")
 
-# Chidha hua mood: lagbhag har sawaal par, par salaam, pyaar aur gambheer baat par nahi
+# Chidha hua mood: ek hi punch, joke ke saath juda hua nahi. Sawaalon par, par salaam, pyaar aur gambheer baat par nahi
 import chidh
-engine.CHIDH_CHANCE, engine.BATAYA_CHANCE = CHIDH, 0.45
-SAB_CHIDH = set(chidh.AAM + chidh.HUKUM + chidh.PEECHE + chidh.BATAYA) | {x for d in (chidh.KHAAS, chidh.KISM) for v in d.values() for x in v} | {x for _, v in chidh.VISHAY for x in v}
+engine.CHIDH_CHANCE, engine.BATAYA_CHANCE, engine.SCENE_CHANCE = CHIDH, 0.12, 0.12
+SAB_CHIDH = set(chidh.AAM + chidh.HUKUM + chidh.BATAYA) | {x for d in (chidh.KHAAS, chidh.KISM) for v in d.values() for x in v} | {x for _, v in chidh.VISHAY for x in v}
 chidha = lambda a: any(x in a for x in SAB_CHIDH) or re.search("nahi bata|naukar", a, re.I)
 assert not (set(chidh.KHAAS) | chidh.CHHODO) - set(INTENTS) - {"math", "madad", "scene", "andaaz", "user_name"}, set(chidh.KHAAS) | chidh.CHHODO
 POOCHO = "chand kitni door hai|biryani kaise banti hai|exam kab hai|aasman neela kyun hai|joke sunao|chai ya coffee|tumhe cricket pasand hai|khana khaya|delhi kaise jaun|kaise ho".split("|")
 mila = sum(bool(chidha(Session().reply(q))) for q in POOCHO for _ in range(40))
-assert mila > 0.7 * 40 * len(POOCHO), mila
+assert mila > 0.2 * 40 * len(POOCHO), mila
+for q in [x for x in POOCHO if x != "joke sunao"] + ["mummy kya kar rahi hai", "mujhe crorepati banna hai", "boss bahut chillata hai", "KYA KAR RAHE HO", "paise do"]:
+    for _ in range(40):  # "Jo bhi kar raha tha, tune kharab kar diya." + "Aaloo cheel raha hoon." wali galti
+        a = Session().reply(q)
+        assert "\n\n" not in a, (q, a)
+        assert a in SAB_CHIDH or not [x for x in SAB_CHIDH if x in a and len(core(a)) > len(core(x)) + 12 and (a.startswith(x + " ") or a.endswith(" " + x))], (q, a)
+s = Session()
+for i in range(40):  # lambi chat mein bhi bin maanga message nahi
+    a = s.reply(["kya kar rahe ho", "gym jana hai", "khana khaya", "mummy kahan hai", "exam kab hai"][i % 5])
+    assert "\n\n" not in a, a
 for q in ("hello", "i love you", "thank you", "bye", "mujhe bukhar hai kya karun", "papa hospital mein hain kya karun", "dadi guzar gayi", "main marna chahta hoon kya karun"):
     for _ in range(40):
         a = Session().reply(q)

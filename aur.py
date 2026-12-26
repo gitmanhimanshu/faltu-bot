@@ -289,7 +289,7 @@ VISHAY_AUR = _l({
 # Rozmarra ke chhote message: jitna zyada poochha jaata hai, utna zyada maal
 VISHAY_AUR2 = _l({
 "greet": "Aa gaya? Main to gate pe hi khada tha. Jhooth hai, leta tha.|Hello ji. Aadhi chai bachi hai, chahiye to bol.|Bol. Aur 'kuch nahi, bas aise hi' mat bolna.|Aaiye, aapka hi intezaar tha. Bill bharna hai.|Haan bhai, kaunsa kaand karke aaya hai?|Namaste. Ghar pe sab theek? Fridge theek? Andar kya hai?",
-"how_are_you": "Theek hoon. Kal wale samose ne thoda pareshan kiya, bas.|Ekdum badhiya. Aisa hi bolna padta hai na sabko?|Jaise Sunday shaam ko sab hote hain, thoda udaas, thoda bhookha.|Tabiyat theek, dimaag chhutti pe.|Bahut achha tha. Phir tujhe reply karna pada.",
+"how_are_you": "Ekdum badhiya. Aisa hi bolna padta hai na sabko?|Jaise Sunday shaam ko sab hote hain, thoda udaas, thoda bhookha.|Tabiyat theek, dimaag chhutti pe.|Bahut achha tha. Phir tujhe reply karna pada.",
 "doing": "Paanch minute se soch raha hoon ki uthun. Paanch ghante ho gaye.|Moze ka doosra pair dhoondh raha hoon. Kisi ko mila kya?|Padosi ki ladai sun raha hoon. Dheere bol, asli hissa aa raha hai.|Tera reply dekh ke muskura raha tha. Phir yaad aaya ki kaam bhi hai.|Aaloo cheel raha hoon. Aaloo jeet raha hai.|Kaam ka natak. Boss guzre to tez type karta hoon.",
 "yes": "Shabaash. Ab isi baat pe do chai bol.|Haan to bol diya, ab mukarna mat. Screenshot le liya.|Itni aasani se maan gaya? Kuch to gadbad hai.|Waah, pehli baar kisi ne meri baat maani.",
 "no": "Mat maan. Main bhi mummy ki nahi maanta tha, aaj dekh kahan hoon.|Nahi bola ya 'haan' sharma ke bola?|Achha theek hai. Muh phula ke baith gaya main.|Na mein bhi teri awaaz pyaari hai. Phir bhi, na kyun?",

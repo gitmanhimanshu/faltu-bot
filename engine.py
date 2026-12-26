@@ -9,7 +9,7 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 
 from aur import jodo
-from chidh import AAM, BATAYA, CHHODO, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHAAS, KISM, NARAM, PEECHE, SAWAAL as SAWAAL_RE, VISHAY as CHIDH_VISHAY
+from chidh import AAM, BATAYA, CHHODO, GHAR, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHAAS, KISM, NARAM, SAWAAL as SAWAAL_RE, VISHAY as CHIDH_VISHAY
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
@@ -24,9 +24,9 @@ from yaad import Yaad
 MATCH_THRESHOLD = 0.7
 FOLLOW_CHANCE = 0.0   # doosri line kitni baar
 ADDRESS_CHANCE = 0.1  # "Bhai, ..." kitni baar
-SCENE_CHANCE = 0.35   # phansane wala scene kitni baar
+SCENE_CHANCE = 0.08   # phansane wala scene kitni baar
 AGAIN_CHANCE = 0.4    # teesri baar se "phir aa gaya?" kitni baar
-EXTRA_CHANCE = 0.45   # purani baat uchhaalna / udhaar maangna, jab mauka ho
+EXTRA_CHANCE = 0      # bin maangi baat (udhaar, '10 message ho gaye'). Band: log ne jo poochha bas uska jawaab
 EXTRA_GAP = 4         # do extra ke beech kam se kam itne message
 
 # ---------- Chhote jawaab ----------
@@ -504,8 +504,11 @@ def seedha(plain):
     return bacha if len(bacha.split()) >= 2 and plain not in EXACT and not (plain.startswith("bhai kya") and "kar" in plain) else plain
 
 
-CHIDH_CHANCE = 0.92   # sawaal ya hukum par chidh
-BATAYA_CHANCE = 0.45  # kuch bataya ho tab
+for (_k, _w), _v in GHAR.items():
+    LINES[_k].setdefault(_w, []).extend(_v)
+CHIDH_CHANCE = 0.55   # sawaal ki khaas chidh, joke ki jagah (baaki baar usi baat ka joke)
+AAM_CHANCE = 0.35     # "Tera naukar hoon kya?" jaisi aam chidh
+BATAYA_CHANCE = 0.12  # kuch bataya ho tab
 # "hasi se mar jaunga" mazaak hai, "naukri nahi mil rahi mar jaunga" shayad nahi
 MAR_JAUNGA = re.compile(r"\bmar (jaung[ai]|jaun|jau|jana hai|jaana hai)\b")
 MUHAVRA = re.compile(r"\b(hasi|hansi|has|hans|hass?te|bhoo?kh?|garmi|thand|sardi|bore|sharam|pyaas|pyaar|pyar|neend|khushi|pyaa?s|bin|bina|chai|samosa|momos|biryani)\b")
@@ -526,6 +529,7 @@ class Session:
         self.chup = 0         # is number ke message tak extra mazaak band
         self.pending = []     # (kis message ke baad, lines): purani baat jo uchhaalni hai
         self.rs = 500
+        self.abhi = []        # is jawaab ke liye chuni lines
         self.raasta = None    # pichhla jawaab kis vishay se aaya (hazaar_test.py ke liye)
 
     def fresh(self, items):
@@ -534,13 +538,16 @@ class Session:
         if not left:
             return None
         item = random.choice(left)
-        self.yaad.add(item if isinstance(item, str) else item[0])
+        line = item if isinstance(item, str) else item[0]
+        self.yaad.add(line)
+        self.abhi.append(line)
         return item
 
     def reply(self, text):
         self.count += 1
         plain = " ".join(normalize(text[:500]).split())
         adhoora = self.adhoora and self.punch  # joke ya kahani beech mein hai
+        self.abhi = []
         out = self.chidh(text, self.answer(text))
         if adhoora and self.raasta not in {"scene", "madad"} and not self.sad(text) and "\n\n" not in out:
             # user ne baat badal di: pehle joke poora karo, phir uska jawaab
@@ -567,7 +574,7 @@ class Session:
         extra = None
         if self.punch:
             pass  # scene chal raha hai, beech mein kuch aur nahi
-        elif milestone and milestone not in self.yaad:
+        elif EXTRA_CHANCE and milestone and milestone not in self.yaad:
             self.yaad.add(milestone)
             extra = milestone
         elif self.count > 4 and random.random() < EXTRA_CHANCE:
@@ -578,33 +585,45 @@ class Session:
         return out
 
     def chidh(self, text, out):
-        """Chidha hua mood: "Tera naukar hoon kya?" + usi baat ka joke."""
+        """Chidha hua mood. Ek hi punch: ya chidh, ya asli joke. Dono kabhi nahi."""
         r = self.raasta or ""
         plain = " ".join(normalize(sudhar(text[:500])).split())
-        if r in CHHODO or "\n\n" in out or len(out) > 150 or NARAM.search(plain) or self.sad(text) or not plain:
+        if r in CHHODO or "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
             return out
+        if r == "math":  # hisaab sahi, bas ek taane ke saath
+            sums = solve_math(text) if random.random() < CHIDH_CHANCE else None
+            line = sums and "result" in sums and self.fresh(CHIDH_KHAAS["math"])
+            return self.badlo(f"{line} {sums['result']}.", line) if line else out
         aapse = r.startswith("haalat:") and AAPSE[int(r[7:])]
+        # isi baat ke liye likha joke hai ("wifi ka password", "phone gir gaya"): aam chidh usse behtar nahi
+        if aapse or r in {"joke", "story", "song"} or r.startswith(("haalat:", "dhang", "?baat:khaas")) or find_choice(text):
+            return out
         hukum = HUKUM_RE.search(plain) and len(plain.split()) > 1
         kism = question_type(text)
-        poocha = ("?" in text or kism != "other" or SAWAAL_RE.search(plain) or r in CHIDH_KHAAS or r.startswith("dhang") or find_choice(text)
-                  or not aapse and set(tokens(text)) & TUM and re.search(r"\b(hai|h|ho|hain)$", plain))
-        if random.random() > (CHIDH_CHANCE if poocha or hukum else 0 if aapse or len(plain.split()) < 3 else BATAYA_CHANCE):
-            return out
-        if re.search(r"nahi bata|naukar", out, re.I):
-            return out  # pehle se chidha hua hai
-        peeche = not out.rstrip().endswith("?") and not self.punch and r not in {"math", "joke", "story", "song"} and random.random() < 0.3
-        khaas = CHIDH_KHAAS.get(r, [])
-        vishay = next((v for p, v in CHIDH_VISHAY if p.search(plain)), []) if not khaas and not aapse else []
-        if peeche:
-            pools = [PEECHE]
-        elif not poocha and not hukum:
-            pools = [BATAYA]
+        poocha = ("?" in text or kism != "other" or SAWAAL_RE.search(plain) or r in CHIDH_KHAAS
+                  or set(tokens(text)) & TUM and re.search(r"\b(hai|h|ho|hain)$", plain))
+        if not poocha and not hukum:
+            pools = [BATAYA] if len(plain.split()) > 2 and random.random() < BATAYA_CHANCE else []
+        elif r in CHIDH_KHAAS:
+            pools = [CHIDH_KHAAS[r]] if random.random() < CHIDH_CHANCE else []
+        elif r.startswith("log:"):
+            pools = [HUKUM if hukum else AAM] if random.random() < CHIDH_CHANCE * 0.25 else []  # ghar walon ke apne jokes behtar
         else:
-            pools = [khaas, vishay if random.random() < 0.75 else [], HUKUM if hukum else KISM.get(kism, []) if random.random() < 0.6 else [], AAM, PEECHE if not out.rstrip().endswith("?") and not self.punch and r != "math" else []]
+            vishay = next((v for p, v in CHIDH_VISHAY if p.search(plain)), [])
+            pools = [vishay] if vishay and random.random() < CHIDH_CHANCE * 1.4 else []
+            if not vishay and CHIDH_CHANCE and random.random() < AAM_CHANCE:
+                pools = [HUKUM if hukum else KISM.get(kism) or AAM, AAM]
         for pool in pools:
-            line = self.fresh([x for x in pool if not ("hoon kya" in x and "hoon kya" in out)])
+            line = self.fresh(pool)
             if line:
-                return f"{out} {line}" if pool is PEECHE else f"{line} {out}"
+                return self.badlo(line, line)
+        return out
+
+    def badlo(self, out, line):
+        """Joke ki jagah chidh gayi: joke wapas pool mein, agli baar kaam aayega."""
+        for x in self.abhi:
+            if x != line:
+                self.yaad.forget(x)
         return out
 
     @staticmethod
@@ -684,7 +703,10 @@ class Session:
             if andaaz[1]:
                 self.raasta = "andaaz"
                 return line
-            return line + "\n\n" + self.jawaab(text, plain, person)
+            if random.random() < 0.3:
+                self.raasta = "andaaz"
+                return line
+            self.yaad.forget(line)
         return self.jawaab(text, plain, person)
 
     def haalat(self, text, plain, person):

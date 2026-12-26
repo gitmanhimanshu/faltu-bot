@@ -30,6 +30,14 @@ class Yaad:
             with self.db:
                 self.db.execute("REPLACE INTO bola (user, line) VALUES (?, ?)", (self.user, key))
 
+    def forget(self, line):
+        """Chuni thi par boli nahi: wapas pool mein."""
+        key = core(line)
+        self.lines.pop(key, None)
+        if self.db:
+            with self.db:
+                self.db.execute("DELETE FROM bola WHERE user=? AND line=?", (self.user, key))
+
     def oldest(self, pool):
         """Sab bol chuke hon to woh line jo sabse pehle boli thi."""
         age = {key: i for i, key in enumerate(self.lines)}
