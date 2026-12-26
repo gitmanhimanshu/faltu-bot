@@ -54,7 +54,7 @@ VISHAY = _l({
 "money": "Mere paas dil hai. Woh bhi EMI pe.|Paise? Main to chillar bhi emotion se deta hoon.|Kal dunga. Kal bolna 'kal bola tha'.|UPI down hai. Jab tu maangta hai tab hamesha.|Ek kaam kar, mujhe bhi dila de kahin se.|Dost se paise maangega? Sharm... mujhe bhi aati thi.|Le, 1 rupaya. Shagun. Ab jaa.",
 "work": "Kaam itna hai ki shuru hi nahi kiya.|Laptop khula rakh, muh serious rakh. Salary aayegi.|'Dekh raha hoon' likh de mail mein. Do din nikal gaye.|Resume mein 'hard worker' likha tha na? Bhugat.|Kursi ghuma. Productivity badhti hai.|Tab tak refresh maar jab tak Friday na aaye.|Kaam se pyar kar. Door se.",
 "sorry": "Chal maaf. Interest lagega bas.|Likh ke de. Stamp paper pe.|Sorry note kar liya, budget mein samosa bhi likh.|Kaan pakad. Mere nahi, apne.|Itna seedha sorry? Kaand bada hai kya?|Theek hai, ja, jee le apni zindagi.|Maaf nahi karunga. Achha kar diya, ro mat.",
-"what_only": "Kya matlab kya?|Khaali dabba. Kya dekh raha hai?|Kuch bola maine? Hawa hogi.|Haan? Main bhi yahi poochhne wala tha.|Rewind kar le.|Subtitle on kar apne.|Tu bol, main to bas khada tha.",
+"what_only": "Kya matlab kya?|Khaali dabba. Kya dekh raha hai?|Kuch bola maine? Hawa hogi.|Haan? Main bhi yahi poochhne wala tha.|Rewind kar le.|Dhyaan kidhar hai tera?|Tu bol, main to bas khada tha.",
 "thinking": "Soch raha hoon ki soch kya raha tha.|Fridge mein cake bacha hai ya nahi.|Machhar ki shaadi hoti hogi kya?|Sochne se neend aa jaati hai mujhe.|Yahi ki kal se kya kya nahi karunga.|Agar aloo na hota to samosa kya karta.|Teri baat ka reply. Aa hi nahi raha.",
 "sports": "Main jab TV se uthta hoon tab chhakka lagta hai.|Main selector hota to khud ko bhi drop karta.|Ludo khelta hoon. Injury se bacha hua hoon.|Ek tip, ek haath out. Baaki rules nahi maanta.|Uncle ke ghar mein ball gayi, career khatam.|Stadium jaata hoon samosa khaane.|Mera favourite khel: remote chhupana.",
 "movie": "Interval tak dekhi. Popcorn khatam, main bhi.|Woh wali jisme hero tha.|Do ghante dhoondh, phir so ja. Wahi movie hai.|Climax bata dun? Bata dun? Achha nahi batata.|Papa ke saath mat dekhna. Trust me.|Hero ek, gunde pachaas, logic zero.|Remake dekh le, original jaisa hi kharab hai.",
@@ -248,12 +248,51 @@ LOG_AUR = {
 }
 
 
+# Roz ke sawaal aur chhote jawaab: sabse zyada yahi poochhe jaate hain
+VISHAY_AUR = _l({
+"yes": "Haan bol diya? Ab bartan bhi tu hi dhoyega.|Itni jaldi haan? Pehle sawaal to dhang se padh.|Mummy ke saamne bhi yahi bolna, tab maanunga.|Yeh haan 'haan' wala hai ya 'haan haan dekhte hain' wala?|Gawah ke saamne bol. Padosi ko bulaun?",
+"no": "Nahi? Itna to momos wala bhi mana nahi karta.|Bas yahi 'nahi' udhaar maangne walon ko bola kar.|Aaj 'nahi', kal 'haan', parson 'maine kab bola'.|Theek hai, main baahar baith ke mooh phula leta hoon.|Mummy ko bol ke dekh yeh nahi. Himmat hai?",
+"ack": "'Hmm' ke andar poori ladai chhupi hoti hai.|Theek hai matlab theek nahi hai. Shaadi-shuda log samajhte hain.|Itna chhota message? Akshar udhaar ke hain kya?|Itna sa bol ke khisak raha hai na? Main dekh raha hoon.|Aise 'hmm' papa karte hain, jab report card dekhte hain.|Yeh ok hai ya 'bas ab chup ho ja' wala ok?",
+"laugh": "Itna zor se mat has, mummy samjhengi phone mein kuch gadbad hai.|Hasi ke paise nahi lagte, par joke ke lagte hain. 20 de.|Chai naak se nikli kya? Tab maanunga.|Ruk, yeh joke main shaadi mein bhi sunaunga.|Pakda! Aaj ka pehla hasna mere naam.|Has le has le, kal Monday hai.|Bagal wale ne poocha 'kya hua'? Ab samjha usko.|Aise hasega to log samjhenge salary aa gayi.",
+"why_only": "Yeh sawaal bachpan mein poochha tha, chappal mili thi.|Kyunki padosi bhi yahi kar rahe hain.|Kyunki sab kar rahe the, to maine bhi kar diya.|Lambi kahani hai. Chai laa, phir bataunga.|Itne 'kyun' to police bhi nahi poochhti.",
+"what_only": "Wahi jo tujhe samajh nahi aaya. Mujhe bhi nahi aaya tha.|Kaan mein tel daal, phir dobara poochh.|Kuch nahi, tu khaana kha.|Aise 'kya' bola jaise maine udhaar maang liya.|Kya bola main? Mujhe bhi bata, main bhool gaya.|Itna chaunk kyun gaya? Samosa thodi maanga hai.",
+"aage": "Phir sabne group photo li aur ghar chale gaye.|Phir mehmaan aa gaye aur kahani wahin ruk gayi.|Phir usne bola 'kal batata hoon'. Woh kal aaj tak nahi aaya.|Phir sab samosa khaane lage. Sab bhool gaye.|Aage padosi ki deewar hai.",
+"pata_nahi": "Pata nahi bolne mein bhi himmat lagti hai. Papa ke saamne to bilkul.|Koi baat nahi. Sir hila de, log samajhdar samjhenge.|Chalo, ek aur banda mila jo mere jaisa hai.|Exam mein bhi yahi likha tha? Teacher ne bhi yahi likha: 'pata nahi pass kaise karun'.",
+"greet": "Aao aao, baitho. Kursi khud le aana.|Namaste. Chappal bahar, dukh bhi bahar.|Oho! Aaj suraj kidhar se nikla? Ya phir kaam hai kuch?|Hello. Udhaar wale left side, baaki sab right side.|Arre tu! Main to samjha biryani wala aaya hai.|Bol. Do minute hain mere paas. Jhooth, poora din hai.",
+"how_are_you": "Bilkul waise hi jaise kal tha. Bas ek roti zyada.|Theek hoon, bas pet aur bank balance alag direction mein ja rahe hain.|Mummy ke hisaab se kamzor, dost ke hisaab se mota.|Subah tak theek tha, phir uthna pada.|Mast. Koi kaam mat bata dena bas.",
+"doing": "Paankhe ko ghoor raha tha. Usne pehle palak jhapki.|Soch raha tha nahaun ya nahi. Tu aa gaya, bach gaya.|Mummy ne bola tha pyaaz kaat do. Main chhup ke baitha hoon.|Sofe ko garam rakh raha hoon. Zimmedari ka kaam hai.|Kal ka kaam parson pe daal raha hoon. Bahut thak gaya.|Fridge teesri baar khola hai. Umeed hai kuch naya paida ho gaya ho.",
+"love": "Aww. Ab yeh batao, jhaadu pochha aata hai?|Mummy ne bola tha ajnabiyon se pyaar mat karna. Toffee hai to baat alag hai.|Itna pyaar? Do din pehle to online bhi nahi aaya tha.|Main bhi. Par tere fridge se zyada.|Theek hai. Aaj se aadha samosa tera.",
+"food": "Mummy ne poocha 'aur doon?' Maine mana kiya, phir bhi do roti aa gayi.|Khaaya. Uske baad 'halka sa' kuch meetha. Woh halka nahi tha.|Diet khaana khaya. Phir asli khaana khaya.|Haan. Aur ab lete lete pachtaa raha hoon.|Lauki thi. Us baare mein baat nahi karni mujhe.|Do samose. Dono 'taste karne' ke liye the.",
+"hungry": "Fridge khol. Kuch nahi hai? Dus minute baad phir khol.|Mummy ko bol 'bhookh nahi hai', turant khaana aa jayega.|Ek biscuit kha. Phir poora packet. Sab aise hi shuru karte hain.|Padosi ke yahan se achhi khushboo aa rahi hai. Haal chaal poochh aa.",
+"money": "Mere paas bas do cheezein hain: umeed aur 10 ka phata note.|Paise? Tu pehle woh pichhle waale ka to bata.|Abhi deta hoon. 'Abhi' matlab agle saal.|Mera batua khol ke dekh. Titli nikal ke udi na?|Sofe ke neeche dekh, wahin sabki savings hoti hai.",
+"bored": "Mummy ke paas jaake bol 'bore ho raha hoon'. Do minute mein kaam mil jayega.|Kisi rishtedaar ko phone kar aur poochh 'shaadi kab hai'. Aaj badla le.|Almari saaf kar. Do ghante purani photo dekhega, saaf kuch nahi hoga.|Dost ko bas 'sun ek baat batani thi' bhej. Phir phone band kar de.",
+"thanks": "Shukriya se pet nahi bharta. Momos bhej.|Itni tameez? Kuch chahiye kya tujhe?|Koi nahi. Bas shaadi mein bulana, paneer wale counter ke paas.|Arre nahi nahi. Achha theek hai, thoda aur bol.",
+"sleep": "Phone takiye ke neeche nahi, doosre kamre mein rakh. Haha, nahi rakhega.|'Bas yeh aakhri video.' Subah ke 4 baj gaye.|Neend tab aayegi jab uthne mein 20 minute bachenge.|Kal subah 5 baje uthega na? Main bhi has raha hoon.",
+"bye": "Ja. Darwaza dheere band karna, mummy so rahi hain.|Bye bol ke bhi gate pe aadha ghanta khade rehna. Yahi parampara hai.|Ruk, dabba le ja. Aur dabba wapas zaroor laana.|Theek hai. 'Pahunch ke message karna.'",
+"angry": "Gusse mein bhi spelling sahi likhi hai. Izzat badh gayi teri.|Itna gussa? Subah chai nahi mili kya?|Chal, ek thappad ki jagah ek toffee. Deal?|Main ro raha hoon. Dekh, ek aansu. Achha, pyaaz tha.",
+"age": "Umar utni hai jitni mein ghutna bolne lagta hai.|Itna bada ki 'beta' sun ke khush hota hoon, 'uncle' sun ke nahi.|Birthday pe candle ab nahi ginte, cake jal jaata hai.",
+"where_live": "Wahan, jahan se 'bas 5 minute' bol ke 40 minute lagte hain.|Mandir se left, phir kisi se bhi poochh lena. Koi nahi jaanta mujhe.|Sofe pe. Permanent address likh le.",
+"going": "Doodh lene. Do ghante mein aata hoon.|Padosi ke yahan, 'bas haal chaal' poochhne. Khaane ke time pe.|Kahin nahi. Kapde bas photo ke liye pehne hain.",
+"marry": "Mummy ne biodata mein likh diya hai 'sushil'. Tab se sab haste hain.|Jis din do log ek hi waqt pe AC ka temperature maan lein.|Rishta aaya tha. Unhone poocha 'karta kya hai?' Bas wahin khatam.",
+"single": "Single hoon. Isliye poora pizza mera hai.|Haan. Raat ko poori rajai bhi meri. Tu soch.",
+"secret": "Mehmaan ke liye rakhe kaju main hi khaata hoon. Mummy ko billi pe shak hai.|Main 'raaste mein hoon' hamesha bistar se bolta hoon.|Group ka message padh leta hoon, phir bolta hoon 'abhi dekha'.",
+"treat": "Party? Zaroor. Bill ke waqt mera phone aane wala hai, pehle bata raha hoon.|Mere yahan party: paani, aur do biscuit. Ek tera.|Pehle tu de, main practice dekh ke seekhunga.",
+"photo": "Aadhaar wali bhejun? Phir raat ko neend nahi aayegi tujhe.|Bhejta hoon. Bas 43 mein se ek theek aa jaye.",
+"serious": "Serious hi hoon. Muh dekh. Achha, dikh nahi raha tujhe.|Theek hai, serious baat: chai thandi ho rahi hai teri.",
+"nahi_pata": "Pata sab hai, bas yaad nahi aa raha. Exam mein bhi yahi hota tha.|Mujhe itna pata hai ki pata hone ka natak kaise karte hain.",
+"friend": "Dost hain to bill aadha aadha. Matlab tera aadha, aur woh wala aadha bhi tera.|Pakka dost. Shaadi mein tere joote main hi chhupaunga.",
+"day": "Aaj woh din hai jab kal ka kaam yaad aata hai.|Calendar mummy ke paas hai. Usme doodh ka hisaab likha hai.",
+"salary": "Aati hai, sabse haath milati hai, aur chali jaati hai.|Itni ki 1 tareekh ko raja, 5 ko praja.",
+})
+
+
 def jodo(intents, baat, khaas, dhaancha, lines):
     """Naya maal purani lists ke peeche jodo. Naam galat likha ho to turant error aaye."""
     def add(old, new):
         old.extend(x for x in new if x not in old)
-    for k, v in VISHAY.items():
-        add(intents[k]["pehla"], v)
+    for naye in (VISHAY, VISHAY_AUR):
+        for k, v in naye.items():
+            add(intents[k]["pehla"], v)
     by_name = {k: v for k, _, v in baat}
     for k, v in BAAT_AUR.items():
         add(by_name[k], v)

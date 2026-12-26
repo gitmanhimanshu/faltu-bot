@@ -192,7 +192,7 @@ MAST = {
         "Itne confidence se haan to maine viva mein bola tha. Supplementary aayi."],
 "no": ["Nahi? Theek hai, main bhi mummy ko bol dunga ki tera phone kisne girwaya tha.",
        "Itna seedha nahi? 'Sochke batata hoon' bol, sabhya log aise mana karte hain."],
-"ack": ["'Ok' bola? Itna thanda to mera AC bhi nahi karta.",
+"ack": ["Itna thanda jawaab? Itna thanda to mera AC bhi nahi karta.",
         "Hmm. Hmm hmm. Dekh, do bhains baat kar rahi hain.",
         "Tera reply padh ke lag raha hai main tujhe insurance bech raha hoon."],
 "laugh": ["Haha type kiya, muh pe zero expression. Mujhe pata hai.",

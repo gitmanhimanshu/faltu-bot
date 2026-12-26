@@ -1389,7 +1389,7 @@ INTENTS = {'unwell': {'pehla': ['Phone rakh, aadha dard wahi hai.', 'Paani pi, s
             'dobara': ['Abhi bhi software hi hoon.', 'Itni jaanch kyun, rishta pakka karega?']},
  'single': {'pehla': ['Single hoon. Choice baaki sabki thi.',
                       'Haan hai. Charger. Bina uske mar jaunga.',
-                      'Thi. Update ke baad chali gayi.',
+                      'Thi. Aakhri momo ke jhagde mein chali gayi.',
                       'Nahi hai, paise bach rahe hain.',
                       'Hai, par usko nahi pata.',
                       'Tujhe line dikhi to line maar di?',

@@ -12,7 +12,8 @@ from yaad import Yaad, open_db
 PORT = int(os.environ.get("PORT", 8000))
 PAGES = {"/": Path(__file__).with_name("landing.html"), "/chat": Path(__file__).with_name("index.html")}
 REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_test.py banata hai
-           "/lakh": Path(__file__).with_name("lakh_report.html")}    # lakh_test.py banata hai
+           "/lakh": Path(__file__).with_name("lakh_report.html"),    # lakh_test.py banata hai
+           "/users": Path(__file__).with_name("user_report.html")}   # user_test.py banata hai
 MAX_SESSIONS = 1000
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 

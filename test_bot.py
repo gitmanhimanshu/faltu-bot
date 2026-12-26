@@ -380,3 +380,9 @@ assert kaksha in [list(x) for x in natak.CLASS], kaksha
 for subject in ("maths", "science", "english", "hindi", "history", "computer"):
     s = Session(); s.start(natak.CLASS); s.reply(subject); assert s.raasta == "scene", (subject, s.raasta)
 print("Baat poori wale test bhi pass.")
+
+# ---------- Bot ko maare gaye taane: "gyan" se secret mat samjho ----------
+from user_test import TAANA
+for q in TAANA + ["tu bhi to gyan deta h", "gyan mat de", "tu lecture mat de"]:
+    s = Session(); s.reply(q); assert s.raasta.startswith(("haalat:", "nahi_pata", "serious")), (q, s.raasta)
+print("Taane wale test bhi pass.")

@@ -81,7 +81,7 @@ _DHANG = [
 ("malik", rf"{T} (?:ka|ki|ke) (?:malik|maalik|owner|ceo|founder|baap|boss) (?:kaun|kon|kya)",
  """{t} ka malik? Woh jo is waqt mujhse zyada kama raha hai. | Naam lunga to salary slip dekh ke ro dega tu. | Main hota to abhi beach pe hota, yahan nahi. | Kaagaz pe koi aur, dil se main. | Usko kya kaam hai? Complaint hai to line mein lag."""),
 ("fark", rf"{T} (?:aur|and|or|ya) (?P<u>\w+) (?:mein|me|m|ke beech) (?:kya )?(?:fark|farak|difference|antar)|difference between {T}",
- """Dono ki spelling alag hai. Next question. | Fark utna hi jitna 'dekhte hain' aur 'nahi' mein. Yaani kuch nahi. | Pehla tere paas nahi hai, doosra bhi nahi. Isliye barabar. | Paanch number ka sawaal hai, table bana ke chhod de."""),
+ """Dono ki spelling alag hai. Next question. | Fark utna hi jitna 'dekhte hain' aur 'nahi' mein. Yaani kuch nahi. | Pehla tere paas nahi hai, doosra bhi nahi. Isliye barabar. | Ek ke liye mummy mana karti hain, doosre ke liye papa. | Dono mere bas ke bahar hain. Bas yahi samaanta hai. | Fark dukaandaar jaanta hai. Woh dono ke alag paise leta hai. | Paanch number ka sawaal hai, table bana ke chhod de."""),
 ("sahi_galat", rf"^(?:kya )?{T} (?:sahi hai ya galat|sahi ya galat|theek hai ya nahi|achh?a hai ya bura|right or wrong|good or bad)",
  """Dono. Depend karta hai pakda gaya ya nahi. | Sahi. Galat. Sahi. Ruk, sikka gir gaya. | Mummy se chhupana pade to galat. Itna simple hai. | Raat ko sahi lagta hai, subah galat."""),
 ("chhutti", r"^(?:kya )?(?:aaj|kal|parso|parson|monday|sunday)? ?(?:ko )?(?:school|office|college|bank)? ?(?:ki |ka |mein )?(?:chhutti|chutti|holiday|band) (?:hai|h|rahegi|hogi|hoga)(?: kya)?$",
