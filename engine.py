@@ -10,6 +10,7 @@ from functools import lru_cache
 
 from aur import jodo
 from chidh import AAM, BATAYA, CHHODO, GHAR, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHAAS, KISM, NARAM, SAWAAL as SAWAAL_RE, VISHAY as CHIDH_VISHAY
+import natural
 import ulta
 from palat import AUR_EK, find_palat
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
@@ -212,6 +213,8 @@ YESNO_START = set("do does did can could will would is are should have has".spli
 
 def question_type(text):
     first = tokens(text)
+    if len(first) > 1 and first[0] == "do" and first[1] not in {"you", "i", "we", "they", "u"}:
+        first = first[1:]  # "do din se ja raha hoon": do = 2
     if len(first) > 2 and (first[0] in YESNO_START or
                            first[0] == "kya" and first[1] not in {"hai", "kar", "hota", "matlab", "chal"}):
         return "yesno"
@@ -509,8 +512,9 @@ def seedha(plain):
 for (_k, _w), _v in [*GHAR.items(), *ulta.GHAR.items()]:
     LINES[_k].setdefault(_w, []).extend(_v)
 CHIDH_CHANCE = 0.55   # sawaal ki khaas chidh, joke ki jagah (baaki baar usi baat ka joke)
-ULTA_CHANCE = 0.7     # baat ulta poochhne wale par: "jo pehle message karega woh gadha"
-KHEL_CHANCE = 0.4     # usme se kitni baar shart/game wali
+ULTA_CHANCE = 0.6     # baat ulta poochhne wale par: "jo pehle message karega woh gadha"
+KHEL_GAP = 5         # do shart ke beech kam se kam itne message
+KHEL_CHANCE = 0.25     # usme se kitni baar shart/game wali
 AAM_CHANCE = 0.35     # "Tera naukar hoon kya?" jaisi aam chidh
 BATAYA_CHANCE = 0.12  # kuch bataya ho tab
 # "hasi se mar jaunga" mazaak hai, "naukri nahi mil rahi mar jaunga" shayad nahi
@@ -522,7 +526,7 @@ class Session:
     """Ek user ki yaad: kya bol chuke hain, kya kitni baar poochha gaya."""
 
     def __init__(self, yaad=None):
-        self.palat = None
+        self.palat, self.agli_shart = None, 0
         self.yaad = yaad if yaad is not None else Yaad()  # bol chuki lines, chat badalne par bhi
         self.seen = set()     # isi chat ke poore jawaab
         self.asked = Counter()
@@ -653,9 +657,10 @@ class Session:
             pools, kaam = [ulta.BATAYA], []
         else:
             return None
-        if kaam and (not pools or random.random() < KHEL_CHANCE):
+        if kaam and self.count >= self.agli_shart and (not pools or random.random() < KHEL_CHANCE):
             bani = ulta.khel(kaam, self.yaad)
             if bani:
+                self.agli_shart = self.count + KHEL_GAP
                 line, nishaan = bani
                 for x in nishaan + [line]:
                     self.yaad.add(x)
@@ -822,7 +827,7 @@ class Session:
             key = find_intent(text, use_keywords=False, threshold=0.8)
             if key == "are_you_bot" and re.search(r"\bkya (hai|h|hota hai|hoti hai)$", plain):
                 key = None  # "ai kya hai" bot ke baare mein nahi hai
-            if key == "bye" and find_shape(text) == "main" and plain not in EXACT:
+            if key in {"bye", "family"} and find_shape(text) == "main" and plain not in EXACT:
                 key = None  # "main nahane ja raha hoon" alvida nahi hai
             if key in {"creator", "doing", "where_live", "how_are_you", "name", "age", "going"} and plain not in EXACT and find_area(text) and not set(tokens(text)) & TUM:
                 key = None  # "computer kisne banaya" computer ke baare mein hai, bot ke nahi
@@ -852,8 +857,8 @@ class Session:
                     return line
             if not key and not choice and not area and not (baat and (baat[0].startswith(("khaas", "kaise_kaam")) or cheez)):
                 key = find_intent(text, use_keywords=shape not in STRONG and not asks) if shape != "agar" else None
-                if key == "bye" and shape == "main":
-                    key = None
+                if key in {"bye", "family"} and shape == "main":
+                    key = None  # "main ghar pe hoon" khaandaan ka sawaal nahi
         if person:
             own, common = LINES.get(kind, {}).get(what, []), LINES["sab"][what]
             # us insaan ki khaas lines kaafi hain to wahi, warna sab wali bhi
@@ -888,13 +893,12 @@ class Session:
             if kind == "other" and not baat and shape in {None, "main"} and area not in SIRF_AREA and len(plain.split()) > 2:
                 lines = SUNO
             # bot ne abhi kuch poochha tha: "Itna pyar kahan se laata hai?" -> "dil se"
-            suna = self.poochha is not False and kind == "other" and not baat and not area and shape in {None, "main"} and len(plain.split()) <= 4
+            suna = not natural.TU_SE.search(plain) and self.poochha is not False and kind == "other" and not baat and not area and shape in {None, "main"} and len(plain.split()) <= 4
             if suna:
                 lines = PYAAR_SUNA if self.poochha in {"love", "love_me", "marry_me"} else JAWAAB_SUNA
             data = {**data, "pehla": lines}
-            if lines is SUNO:
-                apni = random.random() < BAAT_CHANCE
-                data = {**data, "pehla": SUNO_BAAT if apni else SUNO, "aur": SUNO if apni else SUNO_BAAT}
+            if not baat and shape in {None, "main"} and area not in SIRF_AREA and (lines is SUNO and (not area or random.random() < 0.7) or not area and (kind == "other" and not suna or natural.TU_SE.search(plain) and kind in {"other", "yesno"})):
+                data = {**data, "pehla": natural.chuno(plain, shape), "aur": natural.AAM + SUNO}
             elif baat and baat[0] == "kyun" and not set(tokens(text)) & TUM and random.random() < BAAT_CHANCE:
                 data = {**data, "pehla": KYUN_BAAT, "aur": lines}
             fixed = {**fixed, "baat": dohra(text)}
@@ -928,6 +932,8 @@ class Session:
         line = line or self.fresh(pool) or self.fresh(data.get("aur", []))
         if not line and times > 1 and not fixed.keys() & {"result", "name"}:
             line = self.fresh(again or []) or self.fresh(BAS_KAR) or self.fresh(AGAIN)
+        if not line and times > 20 and not fixed.keys() & {"result", "name"}:
+            line = self.fresh(natural.AAM + natural.CHHOTA)  # ek hi baat bees baar: ab bas reaction
         if not line:  # is baat par sab bol chuke: jo sabse pehle boli thi woh
             line = self.yaad.oldest(pool)
             self.yaad.add(line)

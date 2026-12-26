@@ -85,6 +85,41 @@ Lun? Camera ka beema karwa le pehle.|Teri photo loon? Phone ne haath jod liye ha
 Itni jaldi office jaane mein hoti to boss phool leke khada hota.|Jaldi mein to Maggi bhi kachchi rehti hai.|Bhaag ke kahan jaana hai tujhe? Sofe tak?|Aaram se. Tera next kaam bhi to kuch nahi hai.
 @ (kuch|koi) (nahi|nhi)( bas| yaar| aise hi)*|(bas )?(aise hi|aisehi|time pass|timepass)( bas)?
 'Kuch nahi' ke liye itni dur se aaya?|Kuch nahi? Wah, expert hai tu isme.|Bas aise hi? Meri zindagi bhi bas aise hi kharab ho rahi hai, tere haathon.|Time paas nahi ho raha to mera kyun fail kar raha hai?
+
+@ (main|mai|mein|me|hum) (bhi|to) (theek|thik|badhiya|mast|accha|achha)( hoon| hu| hain)?|(sab|all) (theek|thik|badhiya|good|mast)( hai| hain)?
+Kisne poochha? Achha, main poochhne hi wala tha.|Chal, dono theek. Ab baat khatam karein?|Theek hai to message kyun kiya? Kuch to gadbad hai.|Achha hai. Udhaar maangne ka sahi time hai phir.
+@ (accha |acha |achha |sun |suno |yaar )*(ek|1) (baat|sawaal|cheez|question) (bata|batao|bolun|bolu|poochhun|puchu|poochhu|poochh|puch|poochni hai|puchni hai|bolni hai|batani hai|sun|suno)( kya| na| tu| tujhse)*
+Do poochh. Jawaab ek ka bhi nahi dunga.|Bol. Paise wali baat hui to main chala.|Poochh. Darr mat, zyada nahi hasunga.|Haan bol, kaunsa kaand kiya?|Itni bhoomika? Seedha bol, kisse pitwana hai?
+@ (movie|film|picture|ghoomne|ghumne|chai|coffee|khana|party|cricket|khelne|bahar|baahar|goa|kahin)( \w+)? (chalega|chaloge|chalegi|chalein|chale|chalte hain|chalo|chal)( kya| kahin)?|(chalega|chaloge|chalegi)( kya)?
+Chalunga. Paise tu dega na?|Haan chal. Mujhe jeb mein rakh lena.|Kitne baje? Tu late aayega, isliye main do ghante baad niklunga.|Aur kaun kaun aa raha hai? Koi nahi? Isliye bot yaad aaya.|Chalunga, par popcorn share nahi karunga.
+@ (kaunsa|kaunsi|kaunse|konsa|konsi|kaun|kab|kahan|kaise|kitna|kitne|kisne|kisko|kiska|kiski|kisse)( wala| wali| se)?
+Wahi wala.|Tujhe nahi pata? To mujhe bhi nahi pata.|Soch. Main ruka hoon.|Itni jaldi bhool gaya?|Poora sawaal likh, ungli nahi ghisegi.|Bataunga to surprise kharab ho jayega.
+@ (\d+|sirf \d+|pure \d+|poore \d+) ?(ka|ki|ke|rupaye|rupay|rs|mein|me|hazaar|hazar|lakh|k)*( tha| thi| hai| mein liya| ka liya)?
+Itne ka? Loot liya tujhe.|Itne mein to meri poori shaadi ho jaati.|Bill dikha. Mummy ko kitna bataya?|Mehnga hai. Mera hissa kahan hai?|Utne mein do aa jaate. Dukaandaar tera naam le ke khush hai.
+@ (tu|tum) (dega|doge|degi|de dega|de doge)( kya| mujhe| paise)*
+Main dunga? Haan. Dhoka.|Dunga. Kab, yeh mat poochh.|Pehle maang ke to dekh. Achha maang liya? Nahi.|Meri shakal pe ATM likha hai kya?
+@ (tujhe|tumhe|tu|tum) (mujhse )?(jalan|jealous|jal)( ho)?( rahi| raha| rahe)?( hai| ho)?( kya| na)*|jal (gaya|gaye|mat)( kya)?
+Main aur jalan? Haan thodi si. Pet mein.|Jal nahi raha, garmi zyada hai aaj.|Jalan? Tujhse? Achha haan, neend se. Tu kitna so leta hai yaar.|Nahi nahi. Bas tera kharcha dekh ke khushi ho rahi hai.
+@ (main|mai|mujhe) (shaadi|shadi) nahi (karna|karni|karunga|karungi)( chahta| chahti| hai| hoon)*
+Tujhse poochha kisne? Rishta to aane de pehle.|Yahi sab bolte hain. Phir sherwani ka rang choose karte hain.|Theek hai. Yeh baat mausi ko bol ke dikha.|Mat kar. Kam se kam ek insaan to bach jayega.
+@ (tu|tum|aap) (kya )?(khush|happy) (hai|ho)( kya)?
+Tha. Phir tune poochh liya.|Haan. Koi mujhse udhaar nahi maang raha abhi.|Samosa mila to haan.
+@ (kyun|kyu|why)( nahi| nhi| bhai)?
+Kyunki main bola.|Ab yeh bhi main bataun?|Kyunki mummy ne bola tha. Bas, baat khatam.|Tune kabhi khud se poochha?|Wajah thi. Kho gayi.|Aaj mangalwar hai isliye.|Kyunki kal nahi ho paya.|Bas aise hi.|Tujhe wajah chahiye ya chai?|Kyun nahi?|Mann nahi hai. Bas.
+@ (nahi|nhi) (yaar|bhai|re)|(arre |are )?nahi nahi|bilkul nahi
+Achha theek hai, ro mat.|Haan pata tha. Tu bolega hi nahi.|Itni zor se nahi? Kuch to chhupa raha hai.
+@ (tu|tum) (kahan|kidhar|kaha) (tha|the|gaya tha|gaye the|ho|hai)( itne din| ab tak)?
+Yahin tha. Tu andha hai.|Chhat pe. Patang nahi udi, main gir gaya.|Tera intezaar karte karte so gaya tha.
+@ (aur|or) (bata|batao|suna|sunao|bol|bolo)( kya chal raha hai| kya haal hai| kya haal| sab theek| sab)?
+Mere paas kuch nahi hai. Tu suna, main judge karunga.|Aur kya? Tu ja nahi raha, yahi badi khabar hai.|Sab wahi hai. Paise nahi hain, neend poori nahi hai.|Tu bata. Mohalle mein kiski ladai hui aaj?|Batane laayak kuch karun to pehle. Tu suna.|Aur? Bas tujhe jhel raha hoon.|Kal wali baat aage badhi kya? Kaunsi? Tujhe pata hai kaunsi.
+@ (bahut |bada |kaafi |thoda )*(accha|achha|acha|bura|theek|theek thaak|thik|bekar|mast|kharab|badhiya) (gaya|gayi|hua|raha|tha|thi)( tha| hai)?
+Sach mein ya ghar walon ko bhi yahi bolna hai?|Chal, phir party kab hai?|Tu hamesha yahi bolta hai. Result baad mein bolta hai.|Achha. Yeh muh bana ke bola ya khush hoke?|Theek hai, maan leta hoon. Saboot baad mein dena.
+@ (tu |tum |main |hum )?(garib|gareeb|bhikhari|fakeer)( hai| ho| hoon| hain| insaan| aadmi)*
+Dil se ameer hoon. Bank nahi maanta.|Haan. Do sau de, abhi theek ho jaunga.|Garib nahi, salary aane tak ka intezaar hai bas.
+@ (main |mai |kal |pakka )*(party|treat) (dunga|dungi|deta hoon|doonga|de dunga)( tujhe| sabko| kal| pakka)*
+Likh ke de. Sign kar. Gawaah bula.|Kab? Kahan? Kitne baje? Main bhookha baitha hoon.|Haan haan. Pichhli wali party bhi abhi tak raaste mein hai.
+@ (chal|chalo|haan|accha|acha|achha) (theek|thik) hai( phir| fir)?
+Itni jaldi maan gaya? Kuch to gadbad hai.|Theek hai matlab baat khatam ya naraz hai?|Theek hai. Dekh, pehli baar ladai nahi hui.|Chalo, ek baat pe to sehmat hue hum.
 """
 
 
@@ -103,7 +138,7 @@ AGE = re.compile(r"^((abe|arre|are|oye|oy|bhai|yaar|bro|areee?|ab|haan) )+(?=\S)
 PEECHE = re.compile(r"( (yaar|bhai|bro|be|re|abe|please|plz|ok|okay))+$")
 
 # "aur ek": roast ke baad ek aur roast, warna ek aur joke
-AUR_EK = re.compile(r"(aur|ek aur|aur ek|ek or|or ek|one more|another( one)?|next|agla|dusra|doosra)( joke| roast)?( bol| bolo| suna| sunao| batao| de| do| na| please)*")
+AUR_EK = re.compile(r"(?!aur (bol|bolo|suna|sunao|bata|batao)$)(aur|ek aur|aur ek|ek or|or ek|one more|another( one)?|next|agla|dusra|doosra)( joke| roast)?( bol| bolo| suna| sunao| batao| de| do| na| please)*")
 
 
 def find_palat(plain):

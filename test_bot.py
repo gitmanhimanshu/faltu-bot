@@ -466,3 +466,13 @@ s = Session(); s.reply("roast me")
 assert s.reply("aur ek") in ROAST and s.reply("ek aur bolo") in ROAST
 s = Session(); s.reply("hello"); s.reply("aur ek"); assert s.raasta in {"joke", "scene"}, s.raasta
 print(f"Palat wale test bhi pass: {len(PALAT)} tarah ki baat, {len(PALAT_LINES)} jawaab.")
+
+# Bolchaal: user ka vaakya dohrana mana, shart baar baar nahi
+import natural
+for q in ("main ghar pe hoon", "do din se ja raha hoon", "tu kabhi fail hua hai", "mummy ne bola kal jaldi aana", "maine kal kapde dhoye the"):
+    for _ in range(30):
+        a = Session().reply(q); assert q not in a.lower(), (q, a)
+s = Session(); s.reply("hello"); s.reply("aur batao"); assert s.raasta == "palat", s.raasta
+s = Session(); baar = [bool(SHART.fullmatch(s.reply(q))) for q in ["kya kar rahe ho", "kaise ho", "paise do", "number do", "joke sunao"] * 8]
+assert not any(baar[i] and any(baar[i + 1:i + engine.KHEL_GAP]) for i in range(len(baar))), baar
+print("Bolchaal wale test bhi pass.")

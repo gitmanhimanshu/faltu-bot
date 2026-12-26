@@ -151,6 +151,7 @@ KAAM = {k: _l(v) for k, v in {
 "secret": "mere raaz poochhega|sabse pehle kaan lagayega",
 "angry": "mujhe gaali dega|bot se ladne aayega|pehle gussa karega",
 "are_you_bot": "bot se poochhega ki tu bot hai kya",
+"why_only": "chhote bachche ki tarah kyun kyun karega|har baat pe wajah maangega|bina baat ke kyun poochhega",
 "language": "bot ki bhasha ka test lega",
 "bot_sleep": "sote hue ko utha ke poochhega ki so rahe ho|bot ki neend ginega",
 "been": "mujhe dhoondhta hua aayega|bot ki attendance lega",

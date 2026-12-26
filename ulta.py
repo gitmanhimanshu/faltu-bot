@@ -139,16 +139,11 @@ AAM += _aur.AAM
 HUKUM += _aur.HUKUM
 
 # ---------- 2. Shart aur game: "jo {k} woh {t}" ----------
-SHURU = _l("""Ek game khel raha tha: jo {k} woh {t}.|Shart lagi thi: jo {k} woh {t}.|Doston ne game rakha tha: jo {k} woh {t}. Mubarak ho, tu jeet gaya.|Lucky draw tha: jo {k} woh {t}. Badhai ho.|
-Subah hi parchi nikli thi: jo {k} woh {t}. Naam ki jagah khaali thi, bhar di.|Mohalle mein elaan hua tha: jo {k} woh {t}. Suna nahi tha tune?|Baba ji ne bola tha: jo {k} woh {t}. Baba ji sahi nikle.|
-Group mein poll chal raha hai: jo {k} woh {t}. Result aa gaya.|Kal hi rule bana: jo {k} woh {t}. Tu pehla nikla.|Deewar pe likha hai: jo {k} woh {t}. Main to bas padh raha hoon.|
-Bachpan mein nani bolti thi: jo {k} woh {t}. Nani ko tera pata tha.|Akhbaar mein aaya hai: jo {k} woh {t}. Photo teri chhapi hai.|Panchayat ka faisla hai: jo {k} woh {t}. Apeel nahi hogi.|
-Main chup baitha tha, kyunki jo {k} woh {t}. Shukriya, bach gaya main.|Sikka uchhaala tha: jo {k} woh {t}. Heads bhi tu, tails bhi tu.|Trophy ready thi: jo {k} woh {t}. Aage aa, photo khinchwa.""")
-KHITAAB = _l("""gadha|sabse bada gadha|ullu|namuna|nalla|mohalle ka namuna|aaj ka joker|gadhon ka captain|duniya ka sabse khaali insaan|bewakoofon ka monitor|saal ka sabse bada nalla|ulluon ka sardaar|khaali logon ka pradhan|
-aaj ka bakra|gadhon ka brand ambassador|namunon ka raja""")
+SHURU = _l("""Ek game khel raha tha: jo {k} woh {t}.|Shart lagi thi: jo {k} woh {t}.|Abhi bola tha maine: jo {k} woh {t}.|Dost bola tha jo {k} woh {t}. Sahi bola tha.|Khud se shart lagayi thi: jo {k} woh {t}. Jeet gaya main.|
+Kal hi tay hua tha: jo {k} woh {t}. Tujhe kisi ne bataya nahi?|Bachpan ka rule hai: jo {k} woh {t}.|Maine man mein socha tha: jo {k} woh {t}. Aur tu aa gaya.""")
+KHITAAB = _l("gadha|sabse bada gadha|ullu|nalla|namuna|joker|gadhon ka captain")
 # saza "woh ..." ke baad poori baith jaye
-SAZA = _l("""aaj sabke bartan dhoyega|sabko samose khilayega|mera recharge karayega|poore mohalle ko chai pilayega|ek hafta bina phone ke rahega|kal subah paanch baje uthega|agli party ka bill bharega|
-sabke saamne murga banega|doston ka udhaar chukayega|chhat ki tanki saaf karega""")
+SAZA = _l("sabko chai pilayega|samose khilayega|party dega|mera recharge karayega|aaj bartan dhoyega")
 KAAM = {
 "aam": _l("""pehle message karega|mujhe pehle chhedega|kaam chhod ke bot se baat karega|abhi phone haath mein leke baitha hoga|meri neend kharab karega|mera dimaag khaane aayega|bot se dosti karega|chup nahi baith payega|
 screen se nazar nahi hata payega|sabse pehle type karega|mera mood kharab karega|is chat mein pehle bolega|sabse zyada khaali hoga|bina kaam ke yahan aayega|mujhe chain se nahi baithne dega"""),
