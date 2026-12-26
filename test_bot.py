@@ -3,7 +3,7 @@ import re
 
 from answers import AGAIN, CARE
 import engine
-CHIDH, engine.CHIDH_CHANCE, engine.BATAYA_CHANCE = engine.CHIDH_CHANCE, 0, 0  # neeche ke test asli joke dekhte hain, chidh ka test aakhir mein
+CHIDH, ULTA, engine.CHIDH_CHANCE, engine.BATAYA_CHANCE, engine.ULTA_CHANCE = engine.CHIDH_CHANCE, engine.ULTA_CHANCE, 0, 0, 0  # neeche ke test asli joke dekhte hain, chidh ka test aakhir mein
 from engine import FALLBACK, INTENTS, SAWAAL, MAST, SCENES, WORDS, Session, count_answers, find_intent, find_topic, question_type, solve_math
 
 EXPECT = {
@@ -428,3 +428,24 @@ for q in ("haan", "nahi", "kya", "haan bolo", "batao"):
     s = Session(); s.punch = ["Lakh lakh shukriya. Yahi tha mere paas."]
     assert "Lakh lakh" in s.reply(q), q
 print(f"Chidh wale test bhi pass: {len(SAB_CHIDH)} chidhi lines, sawaalon par {100 * mila // (40 * len(POOCHO))}%.")
+
+# Ulta poochhne wale par
+import ulta
+engine.ULTA_CHANCE = ULTA
+haath, alag, shart = ulta.ginti()
+assert haath == alag and len(ulta.VISHAY) == len(ulta.KAAM_VISHAY) == len(chidh.VISHAY)
+assert not set(ulta.KHAAS) - set(INTENTS) - {"math"}, set(ulta.KHAAS) - set(INTENTS)
+SHART = re.compile("|".join(re.escape(x).replace(r"\{k\}", ".+").replace(r"\{t\}", ".+") for x in ulta.SHURU))
+SAB_ULTA = {x for d in (ulta.KHAAS, ulta.KISM) for v in d.values() for x in v} | {x for v in ulta.VISHAY for x in v} | set(ulta.AAM + ulta.HUKUM + ulta.BATAYA)
+ulti = lambda a: a in SAB_ULTA or SHART.fullmatch(a)
+for q in ("kya kar rahe ho", "kaise ho", "hello", "tum pagal ho", "pizza kaise banta hai", "duniya gol kyun hai"):
+    n = sum(bool(ulti(Session().reply(q))) for _ in range(300))
+    assert n > 75, (q, n)
+for q in ("main bahut udaas hoon", "mummy bimaar hai", "i want to die", "mera breakup ho gaya", "sar dard ho raha hai", "papa hospital mein hai kya karun",
+          "karz mein doob gaya hoon kya karun", "mere saath fraud ho gaya kya karun", "main mota hoon kya karun", "kisi ne mera video leak kar diya kya karun",
+          "mera divorce ho gaya", "main kisi kaam ka nahi hoon", "sab mujhe chidhate hain school mein", "mujhe neend nahi aati kya karun"):
+    for _ in range(80):
+        a = Session().reply(q); assert not ulti(a), (q, a)
+s = Session(); bola = [s.reply("kya kar rahe ho") for _ in range(60)]
+assert len(set(bola)) == 60, [x for x in bola if bola.count(x) > 1]
+print(f"Ulta wale test bhi pass: {haath} haath se likhi, {shart:,} tarah ki shart.")

@@ -10,6 +10,7 @@ from functools import lru_cache
 
 from aur import jodo
 from chidh import AAM, BATAYA, CHHODO, GHAR, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHAAS, KISM, NARAM, SAWAAL as SAWAAL_RE, VISHAY as CHIDH_VISHAY
+import ulta
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
@@ -504,9 +505,11 @@ def seedha(plain):
     return bacha if len(bacha.split()) >= 2 and plain not in EXACT and not (plain.startswith("bhai kya") and "kar" in plain) else plain
 
 
-for (_k, _w), _v in GHAR.items():
+for (_k, _w), _v in [*GHAR.items(), *ulta.GHAR.items()]:
     LINES[_k].setdefault(_w, []).extend(_v)
 CHIDH_CHANCE = 0.55   # sawaal ki khaas chidh, joke ki jagah (baaki baar usi baat ka joke)
+ULTA_CHANCE = 0.7     # baat ulta poochhne wale par: "jo pehle message karega woh gadha"
+KHEL_CHANCE = 0.4     # usme se kitni baar shart/game wali
 AAM_CHANCE = 0.35     # "Tera naukar hoon kya?" jaisi aam chidh
 BATAYA_CHANCE = 0.12  # kuch bataya ho tab
 # "hasi se mar jaunga" mazaak hai, "naukri nahi mil rahi mar jaunga" shayad nahi
@@ -588,11 +591,16 @@ class Session:
         """Chidha hua mood. Ek hi punch: ya chidh, ya asli joke. Dono kabhi nahi."""
         r = self.raasta or ""
         plain = " ".join(normalize(sudhar(text[:500])).split())
-        if r in CHHODO or "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
+        if "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
+            return out
+        line = self.ulta(text, plain, r)
+        if line:
+            return line
+        if r in CHHODO:
             return out
         if r == "math":  # hisaab sahi, bas ek taane ke saath
             sums = solve_math(text) if random.random() < CHIDH_CHANCE else None
-            line = sums and "result" in sums and self.fresh(CHIDH_KHAAS["math"])
+            line = sums and "result" in sums and self.fresh(CHIDH_KHAAS["math"] + ulta.KHAAS["math"])
             return self.badlo(f"{line} {sums['result']}.", line) if line else out
         aapse = r.startswith("haalat:") and AAPSE[int(r[7:])]
         # isi baat ke liye likha joke hai ("wifi ka password", "phone gir gaya"): aam chidh usse behtar nahi
@@ -618,6 +626,41 @@ class Session:
             if line:
                 return self.badlo(line, line)
         return out
+
+    def ulta(self, text, plain, r):
+        """Baat ghuma ke poochhne wale par. None matlab is baar nahi."""
+        khaas = ulta.KHAAS.get(r)
+        if r == "math" or random.random() >= ULTA_CHANCE or (r in CHHODO and not khaas) or r.startswith(("log:", "haalat:")) or find_choice(text):
+            return None
+        apna = r.startswith(("dhang", "?baat:khaas"))  # iska apna joke hai: kabhi kabhi hi, aur sirf vishay wali shart
+        if apna and random.random() < 0.6:
+            return None
+        hukum = HUKUM_RE.search(plain) and len(plain.split()) > 1
+        kism = question_type(text)
+        poocha = "?" in text or kism != "other" or SAWAAL_RE.search(plain)
+        if khaas:
+            pools, kaam = [khaas], ulta.KAAM.get(r) or ([] if r in CHHODO | {"joke", "bored", "sorry", "naraz", "smart"} else ulta.KAAM["aam"])
+        elif poocha or hukum:
+            n = next((i for i, (p, _) in enumerate(CHIDH_VISHAY) if p.search(plain)), None)
+            aam = [ulta.HUKUM if hukum else ulta.KISM.get(kism) or ulta.AAM, ulta.AAM]
+            pools = [] if apna else aam if n is None else [ulta.VISHAY[n]]
+            kaam = ulta.KAAM["hukum" if hukum else "sawaal"] if n is None else ulta.KAAM_VISHAY[n]
+        elif len(plain.split()) > 2 and not apna and random.random() < BATAYA_CHANCE:
+            pools, kaam = [ulta.BATAYA], []
+        else:
+            return None
+        if kaam and (not pools or random.random() < KHEL_CHANCE):
+            bani = ulta.khel(kaam, self.yaad)
+            if bani:
+                line, nishaan = bani
+                for x in nishaan + [line]:
+                    self.yaad.add(x)
+                return self.badlo(line, line)
+        for pool in pools:
+            line = self.fresh(pool)
+            if line:
+                return self.badlo(line, line)
+        return None
 
     def badlo(self, out, line):
         """Joke ki jagah chidh gayi: joke wapas pool mein, agli baar kaam aayega."""

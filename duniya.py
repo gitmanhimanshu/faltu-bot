@@ -95,6 +95,11 @@ AUR = {k: L(v) for k, v in AUR.items()}
 
 # Yahan mazaak nahi, bas seedhi baat
 GAMBHEER = [
+    (r"\b(mera|meri|mere|hamari|hamara|my)\b.*\b(video|photo|pic|pics|photos|mms|chat)s?\b.*\b(leak|viral kar|wayral kar)\w*", "Is pe mazaak nahi. Galti teri nahi hai. Screenshot aur link sambhal ke rakh, 1930 ya cybercrime.gov.in par shikayat kar, aur kisi bharose wale ko abhi bata."),
+    (r"\b(mere|mera|mujhse|mujhe|hamare|humare|papa|mummy|account)\b.*\b(fraud|scam|thag|thagi)\b.*\b(ho ga|hua|hui|kar li|kar di|liya|diya)\w*", "Mazaak baad mein. Abhi 1930 par call kar aur bank ko bol ke card aur account block karwa. Jitni jaldi karega, paisa rukne ka chance utna zyada."),
+    (r"\b(karz|karja|karje|qarz)\w*\b.*\b(doob|phas|phans|dab)\w*", "Yeh bhaari cheez hai, isme mazaak nahi. Naya loan le ke purana mat bhar. Bank se seedha baat kar ke kisht kam karwa, aur ghar mein kisi ek ko bata de. Akele mat utha."),
+    (r"\b(sab|log|ladke|bachche|dost|classmate\w*)\b.*\bmujhe\b.*\b(chidha|bully|mazaak uda|mazak uda)\w*|\bmujhe\b.*\b(bully|ragging)\b", "Yeh teri galti nahi hai. Kisi teacher ya ghar wale ko bata, chup mat reh. Ragging ho to 1800-180-5522 par call kar sakta hai. Main yahin hoon."),
+    (r"\bmain (bilkul )?kisi (bhi )?kaam k[aei] nahi\b", "Aisa nahi hai yaar. Bura din hai, tu bura nahi hai. Kisi apne se baat kar le. Aur yahan jo mann mein hai bol de, main sun raha hoon."),
     (r"\b(kutt|dog|bandar|monkey|billi|saa?np|snake)\w*\b.*\b(ne )?(kaat (liya|ga|khaya)|kaata|kata|bit)\b",
      "Mazaak baad mein. Zakhm ko 15 minute saabun aur behte paani se dho, aur abhi doctor ke paas ja, injection aaj hi lagta hai. "
      "Saanp ne kaata ho to hilna kam, seedha hospital, 108 par call kar. 💛"),
