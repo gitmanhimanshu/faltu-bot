@@ -449,3 +449,20 @@ for q in ("main bahut udaas hoon", "mummy bimaar hai", "i want to die", "mera br
 s = Session(); bola = [s.reply("kya kar rahe ho") for _ in range(60)]
 assert len(set(bola)) == 60, [x for x in bola if bola.count(x) > 1]
 print(f"Ulta wale test bhi pass: {haath} haath se likhi, {shart:,} tarah ki shart.")
+
+# User bot ko palat ke bole: seedhi takkar
+from palat import PALAT, find_palat
+PALAT_LINES = [x for _, v in PALAT for x in v]
+assert len(PALAT_LINES) == len(set(PALAT_LINES))
+for q in ("chup ho ja", "abe chup kar yaar", "tujhe block kar dunga", "roast me", "tu haar gaya", "pehle tu bata", "bakwas joke", "matlab?", "tu hoga gadha", "main naukar hoon kya tera", "izzat se baat kar", "चुप कर"):
+    mila = Session().reply(q)
+    assert mila in PALAT_LINES or q == "main naukar hoon kya tera", (q, mila)
+for q in ("sach mein papa bimaar hain", "raat ho gayi darr lag raha hai", "kuch nahi khaya", "main best doctor kaise banu", "matlab kya hota hai love ka", "main marna chahta hoon", "tujhe maarta hai kya koi"):
+    assert not find_palat(" ".join(engine.normalize(q).split())), q
+s = Session(); bola = [s.reply("chup ho ja") for _ in range(6)]
+assert len(set(bola)) == 6, bola
+ROAST = find_palat("roast me")
+s = Session(); s.reply("roast me")
+assert s.reply("aur ek") in ROAST and s.reply("ek aur bolo") in ROAST
+s = Session(); s.reply("hello"); s.reply("aur ek"); assert s.raasta in {"joke", "scene"}, s.raasta
+print(f"Palat wale test bhi pass: {len(PALAT)} tarah ki baat, {len(PALAT_LINES)} jawaab.")

@@ -7,6 +7,7 @@ Likhne ka tareeka:   shabd shabd/doosra shabd : joke | joke | joke
   - "~" wali lines sirf "kya hua" dekhti hain (khatam hua, mil gaya, nahi aata), cheez koi bhi ho.
     Yeh tabhi aati hain jab upar wali koi line aur bot ka koi pakka vishay na mile.
 """
+from functools import lru_cache
 
 _MAAL = """
 phone/mobile paani/toilet/balti gir/doob/bheeg/chala : Phone ko bhi nahana tha, tune roka nahi. | Chawal mein daal. Phone theek na ho to biryani bana lena. | Ab woh waterproof nahi, water-full hai. | Screen pe swimming pool wallpaper laga de, yaadein rahengi.
@@ -752,6 +753,7 @@ def _hai(key, words):
     return any(w.startswith(key) for w in words)
 
 
+@lru_cache(maxsize=2000)
 def find_haalat(plain):
     """Sabse zyada shabd jiske milein: (number, jokes) ya None."""
     words = plain.split()

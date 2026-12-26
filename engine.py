@@ -11,6 +11,7 @@ from functools import lru_cache
 from aur import jodo
 from chidh import AAM, BATAYA, CHHODO, GHAR, HUKUM, HUKUM_RE, KHAAS as CHIDH_KHAAS, KISM, NARAM, SAWAAL as SAWAAL_RE, VISHAY as CHIDH_VISHAY
 import ulta
+from palat import AUR_EK, find_palat
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
@@ -521,6 +522,7 @@ class Session:
     """Ek user ki yaad: kya bol chuke hain, kya kitni baar poochha gaya."""
 
     def __init__(self, yaad=None):
+        self.palat = None
         self.yaad = yaad if yaad is not None else Yaad()  # bol chuki lines, chat badalne par bhi
         self.seen = set()     # isi chat ke poore jawaab
         self.asked = Counter()
@@ -592,6 +594,8 @@ class Session:
         r = self.raasta or ""
         plain = " ".join(normalize(sudhar(text[:500])).split())
         if "\n\n" in out or self.punch or NARAM.search(plain) or self.sad(text) or not plain:
+            return out
+        if r == "palat":
             return out
         line = self.ulta(text, plain, r)
         if line:
@@ -734,6 +738,18 @@ class Session:
             self.punch = punch[1:] or None
             self.raasta = "scene"
             return punch[0]
+
+        palat = find_palat(plain)
+        if AUR_EK.fullmatch(plain):
+            if self.palat and "joke" not in plain:
+                palat = self.palat
+            elif self.count > 1:
+                text = plain = "joke sunao"
+        self.palat = palat  # agle "aur ek" ke liye
+        line = palat and self.fresh(palat)
+        if line:
+            self.raasta = "palat"
+            return line
 
         line = re.search(PADHAO, plain) and self.start(CLASS)
         if line:
