@@ -420,4 +420,11 @@ for q in ("naukri nahi mil rahi mar jaunga", "main thak gaya hoon mar jaunga"):
     s = Session(); s.reply(q); assert s.raasta == "madad", q
 for q in ("hasi se mar jaunga", "bhookh se mar jaunga"):
     s = Session(); s.reply(q); assert s.raasta != "madad", q
+for q in ("wifi ka password batao", "biryani ki recipe batao", "phone ka charger do", "mummy kahan hai", "exam kab hai"):  # "Lakh de dun?" ke baad naya sawaal
+    for _ in range(15):
+        s = Session(); s.punch = ["Lakh lakh shukriya. Yahi tha mere paas."]
+        assert "Lakh lakh" not in s.reply(q), q
+for q in ("haan", "nahi", "kya", "haan bolo", "batao"):
+    s = Session(); s.punch = ["Lakh lakh shukriya. Yahi tha mere paas."]
+    assert "Lakh lakh" in s.reply(q), q
 print(f"Chidh wale test bhi pass: {len(SAB_CHIDH)} chidhi lines, sawaalon par {100 * mila // (40 * len(POOCHO))}%.")

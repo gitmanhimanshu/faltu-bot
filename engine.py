@@ -685,7 +685,7 @@ class Session:
 
         punch, self.punch = self.punch, None
         # user ne naya sawaal poochh liya to uska jawaab do, purana punch chhodo
-        naya = punch and (find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
+        naya = punch and (len(plain.split()) > 2 and (HUKUM_RE.search(plain) or find_area(text)) and not self.kaksha and not SCENE_ME.fullmatch(plain) or find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
         if punch and not person and not naya and (SCENE_ME.fullmatch(plain) or (find_intent(text) in SCENE_OK or self.kaksha and find_intent(text) in {"study", "language"} and len(plain.split()) < 4) and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
             self.yaad.add(punch[0])
             self.punch = punch[1:] or None
