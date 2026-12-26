@@ -1,0 +1,5 @@
+# Swagat hai. Kaam ka kuch nahi milega, phir bhi dekh lo.
+User-agent: *
+Allow: /
+
+Sitemap: https://faltu.mimanasa.online/sitemap.xml

@@ -1,0 +1,29 @@
+# Faltu Bot
+
+> Faltu Bot is a free, just-for-fun Hinglish chatbot. Ask it anything and it dodges the question with a short, cheeky, irritated joke instead of a useful answer. It is entertainment, not an information source.
+
+- It is not an AI model or LLM. It is a rule-based Python program that picks from thousands of hand-written jokes and templates.
+- It understands Hinglish (Hindi in Roman letters), Hindi in Devanagari and simple English. It replies in Hinglish.
+- It avoids repeating a joke to the same user.
+- It is free and needs no sign-up.
+- Simple arithmetic is answered correctly. Almost everything else is a joke, so do not quote its replies as facts.
+- On serious topics such as self-harm, violence, fraud or medical emergencies it stops joking and points to Indian helplines.
+
+## Pages
+
+- [Home](https://faltu.mimanasa.online/): what the bot is, sample replies and a humorous FAQ
+- [Chat](https://faltu.mimanasa.online/chat): the chat itself. A question can be prefilled with `?q=`
+
+## Example replies
+
+- "kya kar rahe ho" (what are you doing): "Ek game khel raha tha: jo pehle message karega woh gadha." (I was playing a game: whoever messages first is the donkey.)
+- "kaise ho" (how are you): "Theek tha, tere aane tak." (I was fine, until you came.)
+- "tum pagal ho" (you are mad): "Apna parichay de raha hai? Nice to meet you." (Introducing yourself?)
+
+## Developer
+
+Developed and maintained by Himanshu Yadav.
+
+- [LinkedIn](https://www.linkedin.com/in/himanshu-yadav-5ba28921b/)
+- [GitHub](https://github.com/gitmanhimanshu)
+- [Source code](https://github.com/gitmanhimanshu/faltu-bot)

@@ -14,6 +14,10 @@ PAGES = {"/": Path(__file__).with_name("landing.html"), "/chat": Path(__file__).
 REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_test.py banata hai
            "/lakh": Path(__file__).with_name("lakh_report.html"),    # lakh_test.py banata hai
            "/users": Path(__file__).with_name("user_report.html")}   # user_test.py banata hai
+# Google verification, sitemap, llms.txt, icon: web/ ki har file seedha / par milti hai
+KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png",
+        ".ico": "image/x-icon", ".webmanifest": "application/manifest+json"}
+WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 MAX_SESSIONS = 1000
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 
@@ -45,19 +49,25 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, bytes):
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Type", kind if kind.startswith("image/") else kind + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def do_GET(self):
-        page = PAGES.get(self.path.split("?")[0])
+        path = self.path.split("?")[0]
+        page = PAGES.get(path)
         if page:
             self.send(200, page.read_bytes(), "text/html")
+        elif path in WEB:
+            self.send(200, WEB[path].read_bytes(), KIND[WEB[path].suffix])
         elif self.path in REPORTS and REPORTS[self.path].exists():
             self.send(200, REPORTS[self.path].read_bytes(), "text/html")
         else:
             self.send(404, {"error": "not found"})
+
+    do_HEAD = do_GET  # link preview wale bots pehle yahi poochhte hain
 
     def do_POST(self):
         if self.path != "/chat":
