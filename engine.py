@@ -536,6 +536,7 @@ class Session:
         self.asked = Counter()
         self.punch = None     # chal rahe scene ki agli line
         self.kaksha = False
+        self.bulaya = False   # bot ne abhi "aa jao" bola tha
         self.adhoora, self.poochha = False, False  # adhoora joke; bot ne abhi sawaal poochha tha (kis baat par)
         self.name = None
         self.count = 0
@@ -568,6 +569,7 @@ class Session:
                 self.yaad.add(line)
             out = "Ruk, pehle woh baat poori: " + " ".join(adhoora) + "\n\n" + out
         self.poochha = out.rstrip().endswith("?") and (self.raasta or "")
+        self.bulaya = self.raasta == "doing" and bool(re.search(r"\baa jao\b", out.lower()))
         if out in [m for _, m in CARE + GAMBHEER + DUKH]:
             self.chup, self.pending = float("inf"), []  # ab is chat mein bin maanga mazaak nahi
             return out
@@ -758,6 +760,11 @@ class Session:
             self.punch = punch[1:] or None
             self.raasta = "scene"
             return punch[0]
+
+        line = self.bulaya and self.fresh(natural.bulava(plain) or [])
+        if line:
+            self.raasta = "palat"
+            return line
 
         # abhi bot ne kuch poochha tha: "Bartan bhi rakhe?" -> "haan"
         line = self.poochha and self.poochha not in {"madad", "scene"} and not self.chup > self.count and self.fresh(natural.haan_nahi(plain) or [])

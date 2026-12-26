@@ -78,7 +78,7 @@ Aaja, baith. Joote bahar, dimaag to tu laaya hi nahi hoga.|Main hi mila subah se
 }.items()}
 
 GHAR = {k: _l(v) for k, v in {
-("mummy", "doing"): "Tera naam poora le ke bulane wali hain. Bhaag.|Tujhe subah se teesri baar bulaya hai. Tu 'haan aaya' bol ke yahan baitha hai.|Doodh pe nazar rakhi hai. Tujhe bola tha, bharosa nahi tha isliye khud khadi hain.|Mausi ko teri tareef suna rahi hain. Jhooth bolne mein haath kaanp rahe hain.",
+("mummy", "doing"): "Tera naam poora le ke bulane wali hain. Bhaag.|Tujhe subah se teesri baar bulaya hai. Tu 'haan aaya' bol ke yahan baitha hai.|Doodh pe nazar rakhi hai. Tujhe bola tha, bharosa nahi tha isliye khud khadi hain.|Mausi ko teri tareef suna rahi hain. Do minute mein tareef khatam ho gayi.",
 ("papa", "doing"): "News dekh rahe hain. Ad aate hi tera number aayega.|Tera phone bill padh rahe hain. Chashma do baar saaf kar chuke hain.|Keh rahe the 'hamare zamane mein'. Tu bach gaya, sun mat jaake.|Tujhe dhoondh rahe hain. Remote unke haath se door hai.",
 ("dost", "doing"): "Tujhse chhupa ke plan bana raha hai. Isliye group mein itni shaanti hai.|'Bhai busy hoon' type karke game khel raha hai.",
 ("bhai", "doing"): "Teri nayi wali shirt pehen ke nikal gaya. Dhoondhta reh.|Tere charger se apna phone charge kar raha hai, aur tu yahan khabar le raha hai.",

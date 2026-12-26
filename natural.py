@@ -52,3 +52,18 @@ def chuno(plain, shape):
     if shape == "main" or re.match(r"(main|maine|mai|mera|meri|mere|mujhe|hum|humne)\b", plain):
         return MAIN
     return CHHOTA if len(plain.split()) <= 3 else AAM
+
+
+# bot ne "aaloo cheel raha hoon, aa jao" bola tha, yeh uska jawaab hai
+BULAVA = [(re.compile(p), [x.strip() for x in l.split("|")]) for p, l in [
+    (r"(nahi|nhi|na|no|nope|kyun?|mat)( (aa|aana|aaunga|aaungi|aunga|aungi|aa raha|aa rahi|aa sakta|aa sakti|yaar|bhai|hai|hoon|mujhe|main|aau|aaun))*|(main |mai |mujhe )?(nahi|nhi) (aa|aana|aaunga|aaungi|aunga|aungi|aa raha|aa rahi|aa sakta|aa sakti)( hoon| hai)?",
+     "Pata tha. Kaam ka naam sunte hi pair dard karte hain tere.|Theek hai, phir khaane ke time bhi mat aana.|Haan haan, khaana banega tab sabse pehle pahunchega.|Mat aa. Do minute ka kaam tha, tu aata to do ghante lagte."),
+    (r"(main |mai |mein )?(kahan|kidhar|kaha)( pe| par)?( aau| aaun| aana| aana| aa jau| aa jaun| aana hai| aao| hai| ho)?( main)?|address( do| bhejo| bhej| de| batao)?|location( do| bhejo| bhej| de| batao)?",
+     "Seedha aa ja. Jahan se kaam karne ki awaaz aaye, wahi ghar hai.|Pehle haan bol. Address sunke log mukar jaate hain.|Nukkad pe aake phone kar. Main uthaunga nahi, par kar."),
+    (r"(haan |ok |okay |theek hai |achha |ruk |ruko |chal |chalo )*(main |mai |mein )?(abhi )?(aa|aata|aati|aaya|aayi|aaunga|aaungi|aunga|aungi|pahunch|nikal|aa gaya|aa gayi)( (raha|rahi|rha|rhi|gaya|gayi|jata|jati|jaunga|jaungi))?( (hoon|hu|hun|abhi|bas|ruk|ruko|bhai|yaar))*|(haan|ok|okay|theek hai|achha|thik hai|chalo|chal|done|sure)( (bhai|yaar|chalo|chal|theek hai|ok))*",
+     "Jaldi aa. Aur khaali haath mat aana, samose le aana.|Sach mein aa raha hai? Main to mazaak kar raha tha, ghar bikhra pada hai.|Aa ja. Kaam bacha ke rakha hai tere liye, poora ka poora.|Pichhli baar bhi yahi bola tha. Raaste mein hi so gaya tha kya?"),
+]]
+
+
+def bulava(plain):
+    return next((lines for p, lines in BULAVA if p.fullmatch(plain)), None)

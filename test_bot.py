@@ -559,3 +559,17 @@ for q in ("main mar jaunga naukri chali gayi", "papa nahi rahe", "dadi hospital 
 print("Seedhe sawaal wale test bhi pass:", len(seedhe.SEEDHE), "sawaal,", len(SEEDHI), "jokes.")
 for q in ("mera kutta mar gaya", "billi mar gayi"):  # guzar chuka: "doctor ko dikha" nahi
     assert "doctor" not in Session().reply(q), q
+
+import natural
+for q, n in (("nahi aaunga", 0), ("nahi", 0), ("kahan aau", 1), ("address bhejo", 1), ("aa raha hoon", 2), ("ok", 2), ("haan aata hoon", 2)):
+    for _ in range(5):
+        s = Session()
+        while not s.bulaya:
+            s = Session()
+            s.reply("kya kar rahe ho")
+        a = s.reply(q)
+        assert a in natural.BULAVA[n][1], (q, a)
+s = Session()
+s.bulaya = True
+assert s.reply("main marna chahta hoon") not in sum((l for _, l in natural.BULAVA), [])
+print("Bulave wale test bhi pass.")
