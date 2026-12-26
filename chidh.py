@@ -132,7 +132,7 @@ SAWAAL = re.compile(r"\b(ky[au]|kyun|kyu|kyon|kaise|kaisa|kaisi|kab|kahan|kaha|k
 HUKUM_RE = re.compile(r"\b(sunao|suna|batao|bata|bataiye|do|dedo|karo|kardo|sikhao|dikhao|bhejo|likho|banao|gao|bolo|tell|give|send|sing|hasao)$")
 # In baaton par chidhna theek nahi
 NARAM = re.compile(r"\b(bimaa?r|beema?r|hospital|aspatal|dard|bukhaa?r|operation|chot|accident|ro raha|ro rahi|rona|akela|akeli|dukhi|udaas|pareshan|darr?|tension|cancer|heart|dawai|doctor|"
-                   r"karz\w*|qarz|karja|divorce|talaq|talaak|fraud|scam|thag\w*|leak|blackmail|ragging|bully\w*|chidha(te|ti|ta)|gaali|gali det[aei]|neend nahi|mot[aiu] ho\w*|kaal[aiu] ho\w*|badsurat|kisi kaam k[aei] nahi|bekaar hoon|haar ga[iy]\w*|fail ho\w*|naukri (chali|chhoot|gayi)|nikaal diya|chhod (diya|di|gaya|gayi|ke)|doob ga\w*|"
+                   r"karz\w*|qarz|karja|divorce|talaq|talaak|fraud|scam|thag\w*|leak|blackmail|ragging|bully\w*|chidha(te|ti|ta)|gaali|gali det[aei]|neend nahi|mot[aiu] ho\w*|kaal[aiu] ho\w*|badsurat|kisi kaam k[aei] nahi|bekaar hoon|haar ga[iy]\w*|fail ho\w*|naukri (chali|chhoot|gayi)|(job|naukri|kaam) nahi (mil|lag)\w*|nikaal diya|chhod (diya|di|gaya|gayi|ke)|doob ga\w*|"
                    r"pasand nahi|nafrat|ignore|breakup|maar(ta|te|ti)|sad|depress\w*|sick|gum ho|mar gay[aie]|guzar|sorry|maaf\w*)\b")
 # Yahan sawaal nahi, dua salaam hai
 CHHODO = {"greet", "bye", "thanks", "laugh", "ack", "yes", "no", "sad", "unwell", "user_name", "love", "love_me", "madad", "scene", "andaaz", "angry", "mera_birthday"}

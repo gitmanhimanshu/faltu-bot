@@ -129,6 +129,15 @@ GHAR = {k: _l(v) for k, v in {
 ("padosi", "doing"): "Apne bachche ko tera example de raha hai. Aisa mat banna wala.",
 }.items()}
 
+import ulta_aur as _aur
+for _ghar, _naya in ((KHAAS, _aur.KHAAS), (GHAR, _aur.GHAR)):
+    for _k, _v in _naya.items():
+        _ghar.setdefault(_k, []).extend(_v)
+for _purana, _v in zip(VISHAY, _aur.VISHAY):
+    _purana.extend(_v)
+AAM += _aur.AAM
+HUKUM += _aur.HUKUM
+
 # ---------- 2. Shart aur game: "jo {k} woh {t}" ----------
 SHURU = _l("""Ek game khel raha tha: jo {k} woh {t}.|Shart lagi thi: jo {k} woh {t}.|Doston ne game rakha tha: jo {k} woh {t}. Mubarak ho, tu jeet gaya.|Lucky draw tha: jo {k} woh {t}. Badhai ho.|
 Subah hi parchi nikli thi: jo {k} woh {t}. Naam ki jagah khaali thi, bhar di.|Mohalle mein elaan hua tha: jo {k} woh {t}. Suna nahi tha tune?|Baba ji ne bola tha: jo {k} woh {t}. Baba ji sahi nikle.|
@@ -165,6 +174,9 @@ KAAM_VISHAY = [_l(v) for v in [
 "office ka rona royega|kaam ke time kaam ki sirf baat karega|naukri ka gyaan bot se lega",
 "kapdon ki baat karega|mujhe fashion designer samjhega|almaari bhari hoke bhi kapdon ka sochega",
 ]]
+
+
+KAAM.update(_aur.KAAM)
 
 
 def khel(kaam, yaad):

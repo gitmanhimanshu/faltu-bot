@@ -18,6 +18,7 @@ REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_te
 KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png",
         ".ico": "image/x-icon", ".webmanifest": "application/manifest+json"}
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
+WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai
 MAX_SESSIONS = 1000
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 

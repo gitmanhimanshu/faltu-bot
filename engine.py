@@ -619,7 +619,7 @@ class Session:
         else:
             vishay = next((v for p, v in CHIDH_VISHAY if p.search(plain)), [])
             pools = [vishay] if vishay and random.random() < CHIDH_CHANCE * 1.4 else []
-            if not vishay and CHIDH_CHANCE and random.random() < AAM_CHANCE:
+            if not vishay and CHIDH_CHANCE and random.random() < AAM_CHANCE * (0.3 if r in ulta.KHAAS else 1):
                 pools = [HUKUM if hukum else KISM.get(kism) or AAM, AAM]
         for pool in pools:
             line = self.fresh(pool)
@@ -639,7 +639,7 @@ class Session:
         kism = question_type(text)
         poocha = "?" in text or kism != "other" or SAWAAL_RE.search(plain)
         if khaas:
-            pools, kaam = [khaas], ulta.KAAM.get(r) or ([] if r in CHHODO | {"joke", "bored", "sorry", "naraz", "smart"} else ulta.KAAM["aam"])
+            pools, kaam = [khaas], ulta.KAAM.get(r, [])
         elif poocha or hukum:
             n = next((i for i, (p, _) in enumerate(CHIDH_VISHAY) if p.search(plain)), None)
             aam = [ulta.HUKUM if hukum else ulta.KISM.get(kism) or ulta.AAM, ulta.AAM]

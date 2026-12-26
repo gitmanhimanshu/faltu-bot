@@ -13,6 +13,7 @@
 
 - [Home](https://faltu.mimanasa.online/): what the bot is, sample replies and a humorous FAQ
 - [Chat](https://faltu.mimanasa.online/chat): the chat itself. A question can be prefilled with `?q=`
+- [Funny replies](https://faltu.mimanasa.online/funny-replies): copy-ready funny Hinglish replies to common messages such as "kya kar rahe ho" and "kaise ho"
 
 ## Example replies
 
