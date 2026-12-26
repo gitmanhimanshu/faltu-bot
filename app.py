@@ -1,0 +1,85 @@
+"""Faltu Bot chalane ke liye:  python app.py   phir http://localhost:8000 kholo."""
+import json
+import os
+import threading
+from collections import OrderedDict
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from engine import Session
+from yaad import Yaad, open_db
+
+PORT = int(os.environ.get("PORT", 8000))
+PAGE = Path(__file__).with_name("index.html")
+REPORT = Path(__file__).with_name("test_report.html")  # hazaar_test.py banata hai
+MAX_SESSIONS = 1000
+YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
+
+sessions = OrderedDict()
+yaadein = OrderedDict()  # user -> bol chuki lines
+db = open_db(YAAD_FILE)
+lock = threading.Lock()
+
+
+def recent(store, key, make):
+    if key not in store:
+        store[key] = make()
+    store.move_to_end(key)
+    if len(store) > MAX_SESSIONS:
+        store.popitem(last=False)
+    return store[key]
+
+
+def answer(session_id, user, message):
+    with lock:
+        yaad = recent(yaadein, user, lambda: Yaad(user, db))
+        session = recent(sessions, (user, session_id), lambda: Session(yaad))
+        session.yaad = yaad
+        return session.reply(message)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self, status, body, kind="application/json"):
+        if not isinstance(body, bytes):
+            body = json.dumps(body, ensure_ascii=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path.split("?")[0] == "/":
+            self.send(200, PAGE.read_bytes(), "text/html")
+        elif self.path == "/report" and REPORT.exists():
+            self.send(200, REPORT.read_bytes(), "text/html")
+        else:
+            self.send(404, {"error": "not found"})
+
+    def do_POST(self):
+        if self.path != "/chat":
+            return self.send(404, {"error": "not found"})
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            if not 0 < size <= 10_000:
+                raise ValueError
+            data = json.loads(self.rfile.read(size))
+            message, session_id = data["message"], data["session"]
+            user = data.get("user", session_id)
+            if not (isinstance(message, str) and message.strip() and isinstance(session_id, str) and isinstance(user, str)):
+                raise ValueError
+        except (ValueError, KeyError, TypeError):
+            return self.send(400, {"error": "bad request"})
+        self.send(200, {"reply": answer(session_id[:64], user[:64], message)})
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == "__main__":
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    print(f"Faltu Bot taiyaar hai: http://localhost:{PORT}  (band karne ke liye Ctrl+C)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Tata!")

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Bot ki yaad aur test report: apne aap bante hain
+yaad.db*
+test_report.html
