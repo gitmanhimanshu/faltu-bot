@@ -15,6 +15,7 @@ from haalat import HAALAT, KRIYA, find_haalat
 from log import DOBARA, DUKH, KYA, LINES, LOG, PATTERNS, PUKAAR, m as KOI
 from masala import MAST, MILESTONES, SCENES, WORDS
 from natak import ANDAAZ, SCENE, SCENE_LOG, SCENE_SAB, UDHAAR, YAAD_DILA
+from poochh import DHANG, find_dhang
 from sawaal import SAWAAL
 from taal import AUR_JAWAAB, BAAT, BAS_KAR, KHAAS, NAYE
 from yaad import Yaad
@@ -418,6 +419,8 @@ STRONG = {"chuno", "khoya", "kharab", "sabse", "matlab", "chahiye", "karke_do", 
 
 # ---------- Galat spelling: jo shabd kahin nahi hai, uska sabse paas wala asli shabd ----------
 ASLI = Counter(w for ps in SAWAAL.values() for p in ps for w in normalize(p).split())
+# haalat.py ke shabd sahi likhe hain, unhe mat badlo ("cancel" -> "cancer")
+SAHI = {k.lstrip("=") for groups, _ in HAALAT for g in groups for k in g}
 ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna"})
 
 
@@ -432,7 +435,7 @@ def ek_galti(w):
 def samajh_aaya(text):
     area = find_area(text)
     return bool(find_person(text) or find_intent(text) or area or find_choice(text) or find_shape(text) or find_baat(text, area)
-                or find_word(text) or solve_math(text) or find_name(text))
+                or find_word(text) or find_dhang(" ".join(normalize(text).split())) or solve_math(text) or find_name(text))
 
 
 @lru_cache(maxsize=2000)
@@ -441,7 +444,7 @@ def sudhar(text):
     words = normalize(text).split()
     if len(words) > 15:
         return text
-    naye = [w if w in ASLI or w in _CANON or len(w) < 3 or not w.isalpha() else
+    naye = [w if w in ASLI or w in SAHI or w in _CANON or len(w) < 3 or not w.isalpha() else
             max((x for x in ek_galti(w) if x in ASLI and len(x) > 1), key=lambda x: (ASLI[x], x), default=w) for w in words]
     if naye == words:
         return text
@@ -478,6 +481,17 @@ def find_andaaz(text):
     if re.search(r"([a-z])\1{3,}", t.lower()) and not re.search(r"(ha){2}|h{4}|x{4}|w{3}", t.lower()):
         return "khinch", False
     return None
+
+
+PUKAAR_RE = re.compile(r"^(?:(?:btw|by the way|ek baat bata(?:o)?|sun|suno|arre|are|abe|oye|acha|accha|achha)(?: na| yaar| bhai)? |(?:bhai|yaar) (?=(?:mer[aie]|ter[aie]|tu|tum|tumhar[aie]|tumhe|tujhe|main|mai|mujhe|sun|btw|ek|kya)\b))+")
+
+PEECHE_RE = re.compile(r"(?<=\w)(?: (?:yaar|yar|bhai|bro|please|plz|pls|na|jaldi bata(?:o)?|jaldi bolo?))+$")
+
+
+def seedha(plain):
+    """Aage ki pukaar hatao: "btw bhai mera phone kho gaya" -> "mera phone kho gaya"."""
+    bacha = PEECHE_RE.sub("", PUKAAR_RE.sub("", plain))
+    return bacha if len(bacha.split()) >= 2 and plain not in EXACT and not (plain.startswith("bhai kya") and "kar" in plain) else plain
 
 
 class Session:
@@ -575,14 +589,21 @@ class Session:
         plain = theek
         person = find_person(text)
         if any(w in LOG for w in plain.split()):
+            akhir = PEECHE_RE.sub("", plain)  # "dada nahi rahe yaar"
             for pattern, message in DUKH:
-                if re.search(pattern, plain):
+                if re.search(pattern, plain) or re.search(pattern, akhir):
                     self.punch, self.raasta = None, "madad"
                     return message
 
+        chhota = seedha(plain)
+        if chhota != plain:
+            text = plain = chhota
+            person = find_person(text)
+
         punch, self.punch = self.punch, None
         # user ne naya sawaal poochh liya to uska jawaab do, purana punch chhodo
-        if punch and not person and (SCENE_ME.fullmatch(plain) or find_intent(text) in SCENE_OK and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
+        naya = punch and (find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
+        if punch and not person and not naya and (SCENE_ME.fullmatch(plain) or find_intent(text) in SCENE_OK and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
             self.yaad.add(punch[0])
             self.punch = punch[1:] or None
             self.raasta = "scene"
@@ -613,11 +634,29 @@ class Session:
             self.raasta = f"haalat:{found[0]}"
         return line
 
+    def dhang(self, text, plain):
+        """Sawaal ka dhang ("tumhe X pasand hai", "best X kaunsa"), ya None."""
+        if plain in EXACT or " ".join(tokens(text)) in EXACT or find_area(text) in SIRF_AREA:
+            return None
+        found = find_dhang(plain)
+        if not found or find_intent(text, use_keywords=False, threshold=0.7 if found[0] in {"phool_do", "karoge", "kab_karoge"} else 0.92):
+            return None
+        name, lines, cheez = found
+        line = self.fresh(lines)
+        if not line:
+            return None
+        self.raasta = "dhang:" + name
+        out = line.replace("{t}", cheez)
+        return out[:1].upper() + out[1:]
+
     def jawaab(self, text, plain, person):
 
         fixed = {}
         name, sums = find_name(text), solve_math(text)
-        haal = None if name or sums else self.haalat(text, plain, person)
+        mila = find_haalat(plain)
+        # poori situation ka joke sabse pehle, par "~" wala aam joke sawaal ke dhang ke baad
+        khaas = mila and not KRIYA[mila[0]]
+        haal = None if name or sums else (khaas and self.haalat(text, plain, person)) or (not person and self.dhang(text, plain)) or self.haalat(text, plain, person)
         if haal:
             return haal
         if person:

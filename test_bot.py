@@ -336,3 +336,18 @@ for q in ("kutte ne kaat liya", "gas leak ho rahi hai", "mera kutta bimar hai"):
 for q, want in {"mummy kahan hai": "log:", "tum kaise ho": "how_are_you", "mera naam Aalok hai": "user_name", "2+2": "math", "party de": "treat"}.items():
     s = Session(); s.reply(q); assert s.raasta.startswith(want), (q, s.raasta)
 print("Haalat wale test bhi pass:", len(HAALAT), "situation,", len(sab), "jokes.")
+
+# ---------- Dhang: anjaan cheez par bhi sawaal ke hisaab se ----------
+from poochh import DHANG
+from engine import seedha
+sab = [core(j) for _, _, js in DHANG for j in js]
+assert len(set(sab)) == len(sab) and all(len(j) <= 105 for _, _, js in DHANG for j in js)
+for q, want in {"tumhe karela pasand hai": "dhang:pasand", "tumhe cricket khelna aata hai": "dhang:aata_hai", "exam ke baad kya karu": "dhang:kya_karu", "pasta khana hai": "dhang:khana_hai",
+                "tumne magarmach dekha hai kabhi": "dhang:dekha_kabhi", "suno neha kahan hai bhai": "log:koi", "btw tum kaise ho": "how_are_you",
+                "mummy kahan hai": "log:", "i love you": "love", "tu mujhse kab milega": "meet", "2+2": "math"}.items():
+    s = Session(); a = s.reply(q); assert s.raasta.startswith(want) and "{" not in a, (q, s.raasta, a)
+assert seedha("btw smart watch ke baare mein batao") == "smart watch ke baare mein batao" and seedha("bhai kahan hai") == "bhai kahan hai"
+for q in ("mere dada nahi rahe yaar", "bhai meri nani nahi rahi bhai", "papa hospital mein hai please"):
+    assert Session().reply(q) in [m for _, m in DUKH], q
+s = Session(); s.reply("boss ne chhutti cancel kar di"); assert s.raasta != "madad"  # "cancel" ko "cancer" mat padho
+print("Dhang wale test bhi pass:", len(DHANG), "dhang,", len(sab), "jokes.")

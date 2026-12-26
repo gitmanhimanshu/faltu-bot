@@ -11,7 +11,8 @@ from yaad import Yaad, open_db
 
 PORT = int(os.environ.get("PORT", 8000))
 PAGE = Path(__file__).with_name("index.html")
-REPORT = Path(__file__).with_name("test_report.html")  # hazaar_test.py banata hai
+REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_test.py banata hai
+           "/lakh": Path(__file__).with_name("lakh_report.html")}    # lakh_test.py banata hai
 MAX_SESSIONS = 1000
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 
@@ -51,8 +52,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/":
             self.send(200, PAGE.read_bytes(), "text/html")
-        elif self.path == "/report" and REPORT.exists():
-            self.send(200, REPORT.read_bytes(), "text/html")
+        elif self.path in REPORTS and REPORTS[self.path].exists():
+            self.send(200, REPORTS[self.path].read_bytes(), "text/html")
         else:
             self.send(404, {"error": "not found"})
 
