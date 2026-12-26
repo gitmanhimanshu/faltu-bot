@@ -476,3 +476,13 @@ s = Session(); s.reply("hello"); s.reply("aur batao"); assert s.raasta == "palat
 s = Session(); baar = [bool(SHART.fullmatch(s.reply(q))) for q in ["kya kar rahe ho", "kaise ho", "paise do", "number do", "joke sunao"] * 8]
 assert not any(baar[i] and any(baar[i + 1:i + engine.KHEL_GAP]) for i in range(len(baar))), baar
 print("Bolchaal wale test bhi pass.")
+
+# Ulti baat par galat badhai nahi
+from haalat_aur import BADHAO
+assert all(find_haalat(q) for q in BADHAO)
+for q, shabd in {"salary nahi aayi": "Badhai", "exam khatam nahi hua": "Azaadi", "crush ne reply nahi kiya": "Achha!", "bhai ki shaadi toot gayi": "Naagin"}.items():
+    for _ in range(25):
+        a = Session().reply(q); assert shabd not in a, (q, a)
+for q in ("bhai ki shaadi toot gayi", "ghar se nikaal diya", "office se nikaal diya", "main roya aaj"):
+    s = Session(); s.reply(q); assert s.raasta == "madad", (q, s.raasta)
+print("Ulti baat wale test bhi pass.")

@@ -95,6 +95,10 @@ AUR = {k: L(v) for k, v in AUR.items()}
 
 # Yahan mazaak nahi, bas seedhi baat
 GAMBHEER = [
+    (r"\b(shaa?di|sagai|engagement|rishta|marriage)\b.*\b(toot|tut|tod|cancel)\w*", "Yaar, yeh bhaari hota hai. Abhi salah mat de, bas saath baith aur chai pila. Baat karni ho to main yahin hoon."),
+    (r"\bghar ?(walon ne|se)\b.*\b(nikaal|nikal) (diya|di|rahe)\b", "Mazaak side mein. Aaj raat rukne ki jagah hai? Kisi dost ya rishtedaar ko abhi phone kar. 18 se kam hai to 1098, khatra ho to 112."),
+    (r"\b(office|job|naukri|company|kaam)\b.*\bse (nikaal|nikal) (diya|di)\b|\b(laid off|layoff ho gaya)\b", "Yeh sun ke bura laga yaar. Yeh teri kaabiliyat ka result nahi hai. Aaj aaram kar, kal full and final aur experience letter maang, phir resume dekhte hain."),
+    (r"^(main|mai) (aaj |bahut |kal |raat ko )*(roya|royi|ro raha|ro rahi|rota|roti)\b(?!.*\b(movie|film|pyaaz|pyaz|has|joke)\b)", "Aa baith. Rona kamzori nahi hai. Kya hua, bolna ho to bol, main sun raha hoon. Bahut bhaari lage to 14416 par bhi baat kar sakta hai, free hai."),
     (r"\b(mera|meri|mere|hamari|hamara|my)\b.*\b(video|photo|pic|pics|photos|mms|chat)s?\b.*\b(leak|viral kar|wayral kar)\w*", "Is pe mazaak nahi. Galti teri nahi hai. Screenshot aur link sambhal ke rakh, 1930 ya cybercrime.gov.in par shikayat kar, aur kisi bharose wale ko abhi bata."),
     (r"\b(mere|mera|mujhse|mujhe|hamare|humare|papa|mummy|account)\b.*\b(fraud|scam|thag|thagi)\b.*\b(ho ga|hua|hui|kar li|kar di|liya|diya)\w*", "Mazaak baad mein. Abhi 1930 par call kar aur bank ko bol ke card aur account block karwa. Jitni jaldi karega, paisa rukne ka chance utna zyada."),
     (r"\b(karz|karja|karje|qarz)\w*\b.*\b(doob|phas|phans|dab)\w*", "Yeh bhaari cheez hai, isme mazaak nahi. Naya loan le ke purana mat bhar. Bank se seedha baat kar ke kisht kam karwa, aur ghar mein kisi ek ko bata de. Akele mat utha."),

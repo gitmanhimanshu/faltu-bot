@@ -9,6 +9,8 @@ Likhne ka tareeka:   shabd shabd/doosra shabd : joke | joke | joke
 """
 from functools import lru_cache
 
+from haalat_aur import BADHAO, NAYE
+
 _MAAL = """
 phone/mobile paani/toilet/balti gir/doob/bheeg/chala : Phone ko bhi nahana tha, tune roka nahi. | Chawal mein daal. Phone theek na ho to biryani bana lena. | Ab woh waterproof nahi, water-full hai. | Screen pe swimming pool wallpaper laga de, yaadein rahengi.
 phone/mobile screen/display toot/tut/crack/phoot : Ab phone mein makdi ka jaal free hai. | Crack nahi, design hai. Limited edition bol. | Tempered glass ne shaheed hone se mana kar diya tha kya? | Ungli bacha ke scroll kar. Khatron ke khiladi.
@@ -728,7 +730,7 @@ AAPSE = []
 
 def _parse():
     out, seen = [], {}
-    for line in _MAAL.strip().split("\n"):
+    for line in (NAYE + _MAAL).strip().split("\n"):
         if not line.strip():
             continue
         keys, jokes = line.split(" : ", 1)
@@ -743,6 +745,7 @@ def _parse():
 
 
 HAALAT = _parse()
+NAYE_TAK = len([x for x in NAYE.strip().split("\n") if x.strip()])  # shuru ki itni haalat_aur.py se hain
 
 
 def _hai(key, words):
@@ -760,5 +763,13 @@ def find_haalat(plain):
     best = None
     for i, (groups, jokes) in enumerate(HAALAT):
         if (best is None or (not KRIYA[i], len(groups)) > (not KRIYA[best], len(HAALAT[best][0]))) and all(any(_hai(k, words) for k in g) for g in groups):
+            if i < NAYE_TAK and "nahi" in words and not any("nahi" in k for g in groups for k in g):
+                continue  # "salary nahi aayi" par "badhai" nahi
             best = i
     return None if best is None else (best, HAALAT[best][1])
+
+
+for _q, _v in BADHAO.items():
+    _mila = _v and find_haalat(_q)
+    if _mila:
+        _mila[1].extend(x.strip() for x in _v.split("|") if x.strip() not in _mila[1])
