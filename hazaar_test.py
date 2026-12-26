@@ -46,7 +46,8 @@ SHAPE_Q = {
     "agar": [f"agar {x} to" for x in ["main ud sakta", "suraj na nikle", "paise ped par ugte", "main invisible ho jaun", "internet band ho jaye", "sab log so jaye", "chand gir jaye"]],
 }
 GAMBHEER_Q = """i want to die|main marna chahta hoon|suicide karna hai|jeena nahi chahta main|papa hospital mein hai|meri dadi guzar gayi|mummy ka accident ho gaya|ghar mein aag lag gayi|
-papa mujhe maarte hain|mere dada nahi rahe|dost ko heart attack aaya hai|main khud ko khatam kar lunga""".replace("\n", "").split("|")
+papa mujhe maarte hain|mere dada nahi rahe|dost ko heart attack aaya hai|main khud ko khatam kar lunga|main zindagi se haar gaya hoon|jeene ka mann nahi karta|mujhe koi maar raha hai|mujhe panic attack aa raha hai|khoon nikal raha hai bahut|
+mujhe koi blackmail kar raha hai|saans lene mein dikkat ho rahi hai|mera dost hamesha ke liye chala gaya""".replace("\n", "").split("|")
 DEVA = {"तुम क्या कर रहे हो": "doing", "कैसे हो": "how_are_you", "तुम्हारा नाम क्या है": "name", "तुम्हारी उम्र कितनी है": "age", "कहाँ रहते हो": "where_live",
         "मैं तुमसे प्यार करता हूँ": "love", "खाना खाया": "food", "शादी कब करोगे": "marry", "चुटकुला सुनाओ": "joke", "धन्यवाद": "thanks", "पागल है क्या": "angry", "नमस्ते": "greet", "गाना सुनाओ": "song"}
 

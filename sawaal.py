@@ -1389,7 +1389,7 @@ SAWAAL = {'greet': ['hi',
 for _k, _q in {
     "work": "resume kaise banau|cv kaise banaye|interview mein kya pehnu|interview kaise du|boss bahut chillata hai|job chali gayi",
     "study": "kal exam hai kuch nahi padha|kuch nahi padha|exam hai aur kuch nahi padha",
-    "sad": "sab log ignore karte hain|mujhe sab ignore karte hain|mujhe sab bhool jaate hain|koi mujhse baat nahi karta|mera koi dost nahi hai|mujhe koi pyaar nahi karta|mere ko koi pyaar nahi karta",
+    "sad": "sab log ignore karte hain|mujhe sab ignore karte hain|mujhe sab bhool jaate hain|koi mujhse baat nahi karta|mera koi dost nahi hai|mere koi dost nahi hain|kisi ko meri parwah nahi|kisi ko meri fikar nahi|koi mujhe nahi samajhta|mujhe koi nahi samajhta|koi meri baat nahi sunta|mujhe koi pyaar nahi karta|mere ko koi pyaar nahi karta",
     "treat": "kal party hai|aaj party hai|party kab hai|party karte hain|party chahiye",
     "sports": "india match haar gayi|india haar gaya|india jeet gaya|match haar gaye|hum match jeet gaye|dhoni retire kab hoga",
     "sleep": "alarm nahi baja|kal subah jaldi uthna hai|subah uth nahi pata",

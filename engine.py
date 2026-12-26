@@ -10,8 +10,8 @@ from functools import lru_cache
 
 from aur import jodo
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
-from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, SIRF_AREA, SUNO
-from haalat import HAALAT, KRIYA, find_haalat
+from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, KYUN_BAAT, LOG_BAAT, SIRF_AREA, SUNO, SUNO_BAAT
+from haalat import AAPSE, HAALAT, KRIYA, find_haalat
 from log import DOBARA, DUKH, KYA, LINES, LOG, PATTERNS, PUKAAR, m as KOI
 from masala import MAST, MILESTONES, SCENES, WORDS
 from natak import ANDAAZ, SCENE, SCENE_LOG, SCENE_SAB, UDHAAR, YAAD_DILA
@@ -458,6 +458,7 @@ def sudhar(text):
 
 TUM = {"tum", "tu", "tera", "you", "your", "aap"}
 BOT_KI_BAAT = {"ignore", "treat", "age", "language", "going", "mera_birthday", "day_how", "rich", "meet"}  # yeh sawaal bot se hain, situation nahi
+BAAT_CHANCE = 0.6  # anjaan baat ho to itni baar user ki baat dohra ke mazaak
 SCENE_OK = {None, "yes", "no", "ack", "laugh", "please_tell", "what_only", "why_only", "aage", "pata_nahi"}
 # Scene ke beech "kaun?" / "kya hua" naya sawaal nahi, usi scene ka jawaab hai
 SCENE_ME = re.compile(r"(kaun|kya|kyun?|phir|kiska|kiski|kis|kab|kahan|kitn[aei]|kaise|kisne|kaunsa|bolo?|bata|batao|sunao?)( (hai|hua|tha|thi|sa|kya|bol|bolo|batao|bata|phir)){0,2}|kaun \w+")
@@ -486,6 +487,14 @@ def find_andaaz(text):
 PUKAAR_RE = re.compile(r"^(?:(?:btw|by the way|ek baat bata(?:o)?|sun|suno|arre|are|abe|oye|acha|accha|achha)(?: na| yaar| bhai)? |(?:bhai|yaar) (?=(?:mer[aie]|ter[aie]|tu|tum|tumhar[aie]|tumhe|tujhe|main|mai|mujhe|sun|btw|ek|kya)\b))+")
 
 PEECHE_RE = re.compile(r"(?<=\w)(?: (?:yaar|yar|bhai|bro|please|plz|pls|na|jaldi bata(?:o)?|jaldi bolo?))+$")
+
+
+
+def dohra(text):
+    """User ki baat uske hi shabdon mein, lambi ho to kaat ke."""
+    w = re.sub(r"[{}<>'\"]", "", text).split()
+    chhota = " ".join(w[:7])[:48].strip(" .,!?")
+    return chhota + ("..." if len(chhota) < len(" ".join(w).strip(" .,!?")) else "")
 
 
 def seedha(plain):
@@ -600,6 +609,9 @@ class Session:
             text = plain = chhota
             person = find_person(text)
 
+        if "sad" in {EXACT.get(plain), EXACT.get(" ".join(tokens(text)))}:
+            person = None  # "mera koi dost nahi hai": dost ka joke nahi
+
         punch, self.punch = self.punch, None
         # user ne naya sawaal poochh liya to uska jawaab do, purana punch chhodo
         naya = punch and (find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
@@ -621,7 +633,7 @@ class Session:
     def haalat(self, text, plain, person):
         """Usi situation ke liye likha joke ("phone paani mein gir gaya"), ya None."""
         found = find_haalat(plain)
-        if not found or set(tokens(text)) & TUM or EXACT.get(plain) in BOT_KI_BAAT:
+        if not found or bool(set(tokens(text)) & TUM) and not AAPSE[found[0]] or EXACT.get(plain) in BOT_KI_BAAT:
             return None
         akela = len(HAALAT[found[0]][0]) == 1  # sirf ek shabd mila: tab insaan ya "kab/kahan" zyada zaroori
         if akela and (person or question_type(text) in {"when", "where", "who", "howmany"}) or person and "birthday" in plain:
@@ -639,7 +651,7 @@ class Session:
         if plain in EXACT or " ".join(tokens(text)) in EXACT or find_area(text) in SIRF_AREA:
             return None
         found = find_dhang(plain)
-        if not found or find_intent(text, use_keywords=False, threshold=0.7 if found[0] in {"phool_do", "karoge", "kab_karoge"} else 0.92):
+        if not found or find_intent(text, use_keywords=False, threshold=0.7 if found[0] in {"phool_do", "karoge", "kab_karoge", "roye"} else 0.92):
             return None
         name, lines, cheez = found
         line = self.fresh(lines)
@@ -709,6 +721,9 @@ class Session:
             # us insaan ki khaas lines kaafi hain to wahi, warna sab wali bhi
             data = {"pehla": own if len(own) >= 3 else own + common, "aur": common, "phir": INTENTS["job"]["phir"], "dobara": DOBARA}
             topic_key = key
+            if what == "general" and len(plain.split()) > 3 and question_type(text) == "other" and random.random() < BAAT_CHANCE:
+                data = {**data, "pehla": LOG_BAAT, "aur": data["pehla"]}
+                fixed = {**fixed, "baat": dohra(text)}
         elif key:
             data, topic_key = INTENTS[key], key
         else:
@@ -735,6 +750,12 @@ class Session:
             if kind == "other" and not baat and shape in {None, "main"} and area not in SIRF_AREA and len(plain.split()) > 2:
                 lines = SUNO
             data = {**data, "pehla": lines}
+            if lines is SUNO:
+                apni = random.random() < BAAT_CHANCE
+                data = {**data, "pehla": SUNO_BAAT if apni else SUNO, "aur": SUNO if apni else SUNO_BAAT}
+            elif baat and baat[0] == "kyun" and not set(tokens(text)) & TUM and random.random() < BAAT_CHANCE:
+                data = {**data, "pehla": KYUN_BAAT, "aur": lines}
+            fixed = {**fixed, "baat": dohra(text)}
             if topic:
                 fixed = {**fixed, "topic": topic}
             else:

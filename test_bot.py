@@ -351,3 +351,16 @@ for q in ("mere dada nahi rahe yaar", "bhai meri nani nahi rahi bhai", "papa hos
     assert Session().reply(q) in [m for _, m in DUKH], q
 s = Session(); s.reply("boss ne chhutti cancel kar di"); assert s.raasta != "madad"  # "cancel" ko "cancer" mat padho
 print("Dhang wale test bhi pass:", len(DHANG), "dhang,", len(sab), "jokes.")
+
+# ---------- Gambheer: roz ke shabdon mein kaha dukh bhi pakdo, par aam baat par bhaashan nahi ----------
+MADAD = {m for _, m in CARE + GAMBHEER + DUKH}
+for q in """main zindagi se haar gaya hoon|life se thak gaya hoon|jeene ka mann nahi karta|ab jeene ki koi wajah nahi|main mar jaunga|mujhe koi maar raha hai|mera pati mujhe maarta hai|mujhe ladke peet rahe hain
+mujhe panic attack aa raha hai|bahut ghabrahat ho rahi hai|khoon nikal raha hai bahut|saans lene mein dikkat ho rahi hai|mera dost hamesha ke liye chala gaya|ghar mein roz ladai hoti hai mujhe darr lagta hai
+mujhe current lag gaya|main life khatam karna chahta hoon""".replace("\n", "|").split("|"):
+    assert Session().reply(q) in MADAD, q
+for q in """garmi mujhe maar rahi hai|main match haar gaya|bhookh se mar jaunga|traffic se tang aa gaya hoon|padhai se thak gaya hoon|mujhe line maar raha hai koi|machhar mujhe kaat rahe hain|zindagi mast hai
+kaam se pareshan hoon|chutney gir gayi khoon jaisi|dost ne chutkula maar diya|life boring hai|duniya gol hai""".replace("\n", "|").split("|"):
+    assert Session().reply(q) not in MADAD, q
+y = Yaad(); s = Session(y); s.reply("mera secret password dharampur hai")  # user ki baat yaad mein nahi jaati
+assert not any("dharampur" in str(k) for k in vars(y).values())
+print("Gambheer wale test bhi pass.")

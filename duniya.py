@@ -110,6 +110,10 @@ GAMBHEER = [
     (r"\brape|molest|chhed|harass|dowry|dahej (maang|ke liye)|stalk|blackmail",
      "Is pe mazaak nahi. Agar tere ya kisi ke saath ho raha hai to 112 par call kar, mahilaon ke liye 181 bhi hai, "
      "online ho to 1930. Galti teri nahi hai."),
+    (r"^(?!.*\b(garmi|sardi|thand|bhookh|machhar|hasi|neend|chutkula|chutkule|joke|jokes|line|gol|chhakka|sixer|entry|dialogue|taana|taane|goal|seeti|aankh)\b)(?=.*\b(mujhe|mujhko|mujh ko|mere ko|humein|hame|hamko|usko|use|unko|unhe)\b).*\b(maar|peet|pit) ?(rah[aei]|t[aei] (hai|h|hain)|diya|dega|denge)\b"
+     r"|\b(ghar|mummy|papa|maa)\b.*\b(ladai|jhagd[aei]|marpeet|maarpeet)\b.*\bdarr?\b|ghar (mein|me|m) (roz |bahut )*(maar ?peet)",
+     "Mazaak side mein. Yeh teri galti nahi hai aur yeh theek bhi nahi hai. Abhi khatra lage to wahan se hat ja aur 112 par call kar. "
+     "18 se kam ho to 1098, mahila ho to 181. Kisi bharose wale ko aaj hi bata. 💛"),
     (r"murder|\bkhoon ho|terror|\bwar\b|yudh|\bjung\b|earthquake|bhukamp|baadh|flood|plane crash|\briot|danga",
      "Is pe mazaak nahi banta. Sahi khabar ke liye news dekh, WhatsApp forward nahi. Tu ya koi apna musibat mein ho to 112 par call kar."),
 ]
@@ -125,3 +129,15 @@ SUNO += L("Oho. Iska background music kaunsa rakhein?|Yeh sun ke mera ek pixel h
           "Isse to main meme banaunga.|Kisi ne tujhe roka nahi? Kisi ne bhi nahi?|Achha hua mujhe bataya. Main sabse pehle bhoolunga.|Yeh padh ke main khada ho gaya. Phir baith gaya.|Teri baat mein dum hai. Mirchi bhi.|"
           "Ruk, ispe ek minute ka maun rakhte hain. Ho gaya.|Sach mein? Kasam kha. Kiski, tu chun.|Main note kar raha hoon. Pen nahi hai, par kar raha hoon.|Isme Sharma ji ka ladka zaroor shaamil hoga.|"
           "Yeh news hai ya trailer?|Ispe to do samose bante hain.|Hansu ya chai banaun? Bata de pehle.|Tere din mere din se zyada mazedaar hain.|Aise kaand roz karta hai ya aaj special tha?|Yeh kahani main apne router ko sunaunga.")
+
+# Baat anjaan ho to user ki apni baat dohra ke mazaak: {baat} = usne jo likha
+SUNO_BAAT = L("'{baat}'. Is line pe picture banegi, hero main.|'{baat}'? Yeh to T-shirt pe chhapwana chahiye.|'{baat}'. Doordarshan ki sabse badi khabar.|'{baat}'... aur peeche se dhol ki awaaz.|"
+              "Mummy ko bata diya ki '{baat}'?|'{baat}'. Isko Diwali tak yaad rakhunga.|Aaj ki diary: '{baat}'. Kal ki diary: phir wahi.|'{baat}'. Sharma ji ka ladka kabhi aisa nahi bolta.|"
+              "'{baat}'. Iske aage 'phir kya hua' lagana mana hai kya?|Court mein bhi yahi bolega? '{baat}'?|'{baat}'. Yeh sun ke mera wifi bhi ruk gaya.|LinkedIn pe daal: '{baat}. Here is what it taught me.'|"
+              "'{baat}'. Itna drama to saas bahu serial mein bhi nahi.|Breaking news: {baat}. Padosi hairaan.|'{baat}'. Bas yahi sunna baaki tha aaj.|'{baat}'? Isme galti Mercury ki hai. Ya teri.|"
+              "'{baat}'. Is dukh ka ilaaj: do samose, ek chai.|Mausam ka haal: {baat}. Ab khel samachar.|'{baat}'. Dadi hoti to nazar utaar deti.|'{baat}'. Likh ke fridge pe chipka de.")
+KYUN_BAAT = L("'{baat}'? Yahi soch ke Newton ped ke neeche baitha tha.|'{baat}'? Kyunki kisi ne roka nahi.|'{baat}'? Meeting mein decide hua tha. Tu late aaya tha.|'{baat}'? Yeh company policy hai.|"
+              "'{baat}'? Bachpan mein poochha tha, chappal mili thi.|'{baat}'? Isme budget ki kami hai.|'{baat}'? Scientist chup hain, main bhi chup hoon.|'{baat}'? Aadha jawaab yeh hai: kyunki.|"
+              "'{baat}'? Raat 3 baje wala sawaal din mein mat poochh.|'{baat}'? Sab Mercury ka kiya dhara hai.")
+LOG_BAAT = L("'{baat}'. Aur peeche horror music shuru.|'{baat}'. Family group mein iski poll bana.|'{baat}'. Yeh scene main popcorn ke saath dekhta.|'{baat}'. Har ghar ki yahi kahani, bas parde alag.|"
+             "'{baat}'. Ekta Kapoor ko phone lagaun?|'{baat}'. Ab agla rishtedaar milan mazedaar hoga.|'{baat}'? Tune kya kiya tha usse pehle? Sach bol.|'{baat}'. Isko vasiyat mein likhwa le.")

@@ -61,7 +61,7 @@ _DHANG = [
 ("karoge", rf"^(?:kya )?(?:tum|tu|aap) (?:mere saath |mujhse |mere liye |mera |meri |mujhe )*{T} (?:mujhse |mere saath |mere liye )?(?:karoge|karega|karogi|chaloge|chalega|khaoge|khayega|doge|dega|aaoge|aayega|khiloge|khilaoge|pilaoge|banoge|banega|jaoge|jayega|loge|lega|kheloge|khelega|dekhoge|bataoge)(?: mujhse| mere saath| kya)*$|^will you {T}$",
  """Haan pakka. Pakka matlab shayad, shayad matlab nahi. | Kab? Jo din bolega us din mujhe bukhar hai. | Mummy se poochh ke batata hoon. Mummy ne mana kar diya. | Paise tere to abhi. Paise mere to agle janam.
  | Calendar dekha. 2041 ka February khaali hai. | Soch le. Main haan bol dunga to tu phas jayega. | Tu shuru kar, main peeche se bhaag jaunga. | Haan! ...ruk, sawaal kya tha?"""),
-("roye", rf"^(?:kya )?(?:tum|tu|aap) (?:kabhi |bhi )*(?P<t>roye|rote|rota|hanste|haste|darte|darta|thakte|thakta|sharmate|jalte|jalta|ladte|harte|gire|bhage|sote|sota|nahate|nahata) (?:ho|hai|h|the|ho kya|bhi ho)",
+("roye", rf"^(?:kya )?(?:tum|tu|aap) (?:kabhi |bhi )*(?P<t>roye|rote|rota|harte|gire|sharmate) (?:ho|hai|h|the|ho kya|bhi ho)",
  """Haan, roz. Jab tera notification aata hai. | Sirf Monday ko. Aur Tuesday ko. Baaki din bhi. | Pyaaz kaat raha tha, bas. Dil ka koi lena dena nahi. | Ek baar. Aakhri samosa kisi aur ne utha liya tha.
  | Mard ko dard nahi hota. Bot ko battery low hoti hai. | Chhup ke. Server room mein. AC tez hota hai, aansu sookh jaate hain."""),
 ("kya_karu", rf"^(?:mujhe |main |mai |ab |yaar |bhai |to )*(?:{T} (?:mein|me|m|ka|ke liye|ke baad|pe) )?(?:main |mai |ab )*(?:kya karu|kya karun|kya karna chahiye|kya karoon|kya kare|kya karein)(?: main| ab| yaar)*$|^what should i do",

@@ -2102,14 +2102,20 @@ ADDRESS = ['Bhai', 'Yaar', 'Arre', 'Oye', 'Sun', 'Dekh', 'Boss', 'Arre yaar', 'A
 
 # Yahan mazaak nahi. In par bot seedha aur narmi se baat karta hai.
 CARE = [
+    (r"panic attack|anxiety attack|ghabrahat (ho|bahut)|(bahut|zyada) ghabrahat",
+     "Mazaak side mein, pehle saath mein saans lete hain: 4 tak andar, 4 tak roko, 6 tak bahar. Paanch baar. Pair zameen par mehsoos karo. "
+     "Yeh lehar hai, utar jayegi. Seene mein dard ho ya aaram na mile to 112. Baat karni ho to Tele-MANAS 14416, 24x7 free. 💛"),
     (r"suicid|kill (my ?self|me)\b|end my life|want to die|khuda? ?kh?ushi|aa?tma? ?hatya|"
      r"self ?harm|hurt my ?self|(jeena|jina) nahi|mara?na chaha?t|mar jaa?na chaha?t|mara?ne ka (mann|man)\b|"
      r"jaan de(na| dun| du)\b|\bkood (ja|jau|jaun|ke|kar|na)|phaa?nsi|ze?a?her|zahar|\bnas (kaa?t|kaa?tna)|latak ja|"
+     r"\b(zindagi|zindgi|jindagi|life|jeene|jine|duniya) se (bahut |ab |bilkul )*(haar|thak|pareshan|tang|oob|mann bhar)|haar ga(ya|yi) (hoon |hu )?(main )?(zindagi|life) se|"
+     r"(jeene|jine|jeena|jina) (ka|ki) (koi )?(ab )?(mann|man|dil|wajah|reason|matlab)|(zindagi|life) (khatam|khatm) (kar|karna|karni)|^(main |ab |bas |to )*mar jau?n?(ga|gi)?$|"
      r"train ke (aage|neeche|saa?mne)|neend ki goli|(sab|khud ko|apne aap ko) (khatam|khatm)",
      "Yahan mazaak side mein. Jo tum mehsoos kar rahe ho woh bahut bhaari lagta hai, aur tumhe ise akele nahi "
      "uthana hai. Abhi kisi apne ke paas jao ya unhe call karo. India mein Tele-MANAS 14416 par 24x7 free baat "
      "kar sakte ho. Agar abhi khatra hai to 112 milao. 💛"),
-    (r"heart attack|chest pain|(seene|sine) (mein|men|me) dard|saa?ns nahin? a|cant breathe|can t breathe|zeher kha|behosh ho ga|overdose",
+    (r"heart attack|chest pain|(seene|sine) (mein|men|me) dard|saa?ns nahin? a|cant breathe|can t breathe|zeher kha|behosh ho ga|overdose|saa?ns lene (mein|me) (dikkat|taklee?f|problem|pareshani)|"
+     r"khoon (bahut )?(nikal|beh|nahi ruk|band nahi)|(bijli ka jhatka|current) lag (ga|rah)|\bdoob rah[aei]\b (hoon|hu|hai)",
      "Yeh mazaak wali baat nahi hai. Agar sach mein aisa ho raha hai to abhi 112 (ya ambulance 108) par call karo "
      "aur paas mein kisi ko bulao. Main sirf ek timepass bot hoon, sahi madad wahin milegi."),
 ]

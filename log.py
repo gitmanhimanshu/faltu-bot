@@ -195,13 +195,13 @@ DOBARA = ["Phir {p}? Unko hi message kar de.", "Abhi to bataya {p} ke baare mein
 
 # Yahan mazaak nahi
 DUKH = [
-    (r"guzar ga|nahi rahe$|nahi rahi$|nahi raha$|nahi rahe (hai|ab)|death|dehant|expire|passed away|\bdied\b|\bmar (gay|chuk)",
+    (r"hamesha ke liye (chal|chho?d|so ga)|duniya mein nahi|chal bas|guzar ga|nahi rahe$|nahi rahi$|nahi raha$|nahi rahe (hai|ab)|death|dehant|expire|passed away|\bdied\b|\bmar (gay|chuk)",
      "Yaar, yeh sun ke bahut bura laga. Iske liye koi shabd kaafi nahi hote. Unki yaad aaye to rona theek hai, "
      "aur kisi apne ke paas baith. Baat karni ho to Tele-MANAS 14416 par 24x7 koi sunne wala hai. 💛"),
     (r"hospital|\bicu\b|accident|b(ee|i)maa?r|tabiyat (bahut |thodi )?kharab|operation|cancer",
      "Arre yaar, mazaak side mein. Unke jaldi theek hone ki dua. Unke paas reh, aur tu bhi kuch kha le. "
      "Haalat zyada kharab lage to der mat karna, 112 ya 108 par call kar. 💛"),
-    (r"\bmaar(a|e|i|te|ti|ta|enge|engi)?\b|\bpeet|\bpit(a|ai)\b|\bhit me|beats me",
+    (r"^(?!.*\b(chutkula|chutkule|joke|jokes|line|gol|chhakka|sixer|entry|dialogue|taana|taane|goal|seeti|aankh)\b).*\bmaar(a|e|i|te|ti|ta|enge|engi)?\b|\bpeet|\bpit(a|ai)\b|\bhit me|beats me",
      "Zyada laga to nahi? Agar aisa baar baar hota hai to yeh teri galti nahi hai. Kisi bharose wale bade ko bata. "
      "18 se kam ho to 1098 par free baat kar sakte ho, khatra ho to 112. 💛"),
 ]
