@@ -29,7 +29,7 @@
 
   header { background:var(--bar); color:#fff; padding-top:env(safe-area-inset-top); }
   header .col { display:flex; align-items:center; gap:12px; height:62px; }
-  .face { position:relative; width:42px; height:42px; border-radius:50%; background:#ffc83d; display:grid; place-items:center; font-size:26px; line-height:1; text-decoration:none; }
+  .face { position:relative; width:42px; height:42px; display:grid; place-items:center; text-decoration:none; }
   .face::after { content:""; position:absolute; right:0; bottom:0; width:11px; height:11px; border-radius:50%; background:#4ade80; border:2px solid var(--bar); }
   .who { flex:1; min-width:0; }
   h1 { font-size:17px; font-weight:650; line-height:1.25; }
@@ -89,7 +89,7 @@
 <body>
 <div class="app">
   <header><div class="col">
-    <a class="face" href="/" aria-label="Pehle page par wapas jao" title="Wapas">🤪</a>
+    <a class="face" href="/" aria-label="Pehle page par wapas jao" title="Wapas"><img src="/logo.svg" alt="" width="42" height="42"></a>
     <div class="who"><h1>Faltu Bot</h1><div id="status">online</div></div>
     <button class="round" id="clear" title="Nayi chat" aria-label="Chat saaf karke nayi shuru karo">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>

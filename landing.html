@@ -17,7 +17,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://faltu.mimanasa.online/#site","name":"Faltu Bot","url":"https://faltu.mimanasa.online/","inLanguage":"hi-Latn","author":{"@id":"https://faltu.mimanasa.online/#dev"}},
-{"@type":"WebApplication","name":"Faltu Bot","url":"https://faltu.mimanasa.online/chat","image":"https://faltu.mimanasa.online/og.png","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"hi-Latn","description":"A free, rule-based Hinglish joke chatbot that dodges every question with a funny reply.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
+{"@type":"WebApplication","name":"Faltu Bot","thumbnailUrl":"https://faltu.mimanasa.online/icon-512.png","url":"https://faltu.mimanasa.online/chat","image":"https://faltu.mimanasa.online/og.png","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"hi-Latn","description":"A free, rule-based Hinglish joke chatbot that dodges every question with a funny reply.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
 {"@type":"Person","@id":"https://faltu.mimanasa.online/#dev","name":"Himanshu Yadav","sameAs":["https://www.linkedin.com/in/himanshu-yadav-5ba28921b/","https://github.com/gitmanhimanshu"]}
 ]}
 </script>
@@ -51,6 +51,7 @@
   /* Truck ka peecha */
   .hero { padding-block:clamp(18px, 4vw, 40px) 0; overflow:hidden; }
   .truck { position:relative; max-width:860px; margin:0 auto; }
+  .brow { display:flex; align-items:center; justify-content:center; gap:12px; } .brow img { flex:none; width:clamp(44px, 9vw, 68px); height:auto; }
   .brow { width:86%; margin:0 auto; padding:10px 12px 8px; border-radius:26px 26px 0 0; background:var(--red); color:#fff; font:400 clamp(14px, 3.4vw, 22px)/1.2 var(--sign); text-align:center; }
   .body { position:relative; z-index:1; border:6px solid var(--haldi); border-radius:14px 14px 4px 4px; background:var(--green); color:#fff; text-align:center; }
   .trim { height:18px; background:conic-gradient(from 135deg at 50% 0, var(--red) 90deg, #0000 0) 0 0/24px 14px repeat-x, var(--cream); }
@@ -135,7 +136,7 @@
 <main>
   <div class="hero">
     <div class="wrap"><div class="truck">
-      <div class="brow">Faltu Bot Transport Co.</div>
+      <div class="brow"><img src="/logo.svg" alt="Faltu Bot logo" width="64" height="64">Faltu Bot Transport Co.</div>
       <div class="body">
         <div class="trim"></div>
         <div class="panel">
