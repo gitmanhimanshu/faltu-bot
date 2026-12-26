@@ -15,6 +15,29 @@
 - [Chat](https://faltu.mimanasa.online/chat): the chat itself. A question can be prefilled with `?q=`
 - [Funny replies](https://faltu.mimanasa.online/funny-replies): copy-ready funny Hinglish replies to common messages such as "kya kar rahe ho" and "kaise ho"
 
+## Funny replies by question
+
+- [Kya kar rahe ho?](https://faltu.mimanasa.online/funny-replies/kya-kar-rahe-ho)
+- [Kaise ho?](https://faltu.mimanasa.online/funny-replies/kaise-ho)
+- [Hi / Hello](https://faltu.mimanasa.online/funny-replies/hello-hi)
+- [Khana khaya?](https://faltu.mimanasa.online/funny-replies/khana-khaya)
+- [Shaadi kab kar rahe ho?](https://faltu.mimanasa.online/funny-replies/shaadi-kab-kar-rahe-ho)
+- [Paise udhaar de do](https://faltu.mimanasa.online/funny-replies/paise-udhaar-de-do)
+- [I love you](https://faltu.mimanasa.online/funny-replies/i-love-you)
+- [Tum pagal ho](https://faltu.mimanasa.online/funny-replies/tum-pagal-ho)
+- [Kahan ho?](https://faltu.mimanasa.online/funny-replies/kahan-ho)
+- [Party kab de raha hai?](https://faltu.mimanasa.online/funny-replies/party-kab-de-raha-hai)
+- [Reply kyun nahi karte?](https://faltu.mimanasa.online/funny-replies/reply-kyun-nahi-karte)
+- [Bye / Good night](https://faltu.mimanasa.online/funny-replies/good-night-bye)
+- [Good morning](https://faltu.mimanasa.online/funny-replies/good-morning)
+- [Sorry](https://faltu.mimanasa.online/funny-replies/sorry)
+- [Miss you](https://faltu.mimanasa.online/funny-replies/miss-you)
+- [Hmm / Ok](https://faltu.mimanasa.online/funny-replies/hmm-ok)
+- [Kaun ho tum?](https://faltu.mimanasa.online/funny-replies/kaun-ho-tum)
+- [Block kar dungi / dunga](https://faltu.mimanasa.online/funny-replies/block-kar-dungi)
+- [Bore ho raha hoon](https://faltu.mimanasa.online/funny-replies/bore-ho-raha-hoon)
+- [Kya hua?](https://faltu.mimanasa.online/funny-replies/kya-hua)
+
 ## Example replies
 
 - "kya kar rahe ho" (what are you doing): "Ek game khel raha tha: jo pehle message karega woh gadha." (I was playing a game: whoever messages first is the donkey.)

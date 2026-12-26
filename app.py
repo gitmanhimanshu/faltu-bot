@@ -1,4 +1,5 @@
 """Faltu Bot chalane ke liye:  python app.py   phir http://localhost:8000 kholo."""
+import gzip
 import json
 import os
 import threading
@@ -19,6 +20,10 @@ KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", "
         ".ico": "image/x-icon", ".webmanifest": "application/manifest+json"}
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai
+WEB.update({"/funny-replies/" + f.stem: f for f in Path(__file__).with_name("web").glob("funny-replies/*.html")})
+NAHI_MILA = """<!DOCTYPE html><html lang="hi-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>404: yeh page bhaag gaya | Faltu Bot</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:#0f4c43;color:#fff;font:500 19px/1.5 system-ui,sans-serif}h1{margin:0;font-size:34px;line-height:1.15}p{margin:0;max-width:42ch}a{color:#ffc83d;padding:10px}</style>
+<img src="/logo.svg" alt="" width="88" height="88"><h1>404: yeh page bhaag gaya</h1><p>Udhaar maang liya hoga kisi ne. Ab wapas nahi aayega, humne try kar liya.</p><p><a href="/chat">Bot se chat karo</a> <a href="/funny-replies">Funny replies</a> <a href="/">Ghar chalo</a></p></html>""".encode()
 MAX_SESSIONS = 1000
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 
@@ -51,6 +56,12 @@ class Handler(BaseHTTPRequestHandler):
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", kind if kind.startswith("image/") else kind + "; charset=utf-8")
+        if len(body) > 900 and not kind.startswith("image/") and "gzip" in self.headers.get("Accept-Encoding", ""):
+            body = gzip.compress(body, 6)
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        if self.command != "POST" and status == 200:
+            self.send_header("Cache-Control", "public, max-age=86400" if kind.startswith("image/") else "no-cache")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
@@ -65,8 +76,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, WEB[path].read_bytes(), KIND[WEB[path].suffix])
         elif self.path in REPORTS and REPORTS[self.path].exists():
             self.send(200, REPORTS[self.path].read_bytes(), "text/html")
+        elif len(path) > 1 and path.endswith("/") and (path[:-1] in PAGES or path[:-1] in WEB):
+            self.send_response(301)
+            self.send_header("Location", path[:-1])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
         else:
-            self.send(404, {"error": "not found"})
+            self.send(404, NAHI_MILA, "text/html")
 
     do_HEAD = do_GET  # link preview wale bots pehle yahi poochhte hain
 

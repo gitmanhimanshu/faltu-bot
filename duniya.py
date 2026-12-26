@@ -95,6 +95,22 @@ AUR = {k: L(v) for k, v in AUR.items()}
 
 # Yahan mazaak nahi, bas seedhi baat
 GAMBHEER = [
+    (r"\b(bach?ch\w*|bacha|bache|beta|beti|bhai|behen|bhatija|bhatiji|dadi|dada|nani|nana|mummy|papa)\b.*\b(kho ga|gum ho ga|gayab ho|laapata|lapata|kidnap|missing)\w*",
+     "Mazaak baad mein. Abhi 112 par call kar, bachcha ho to 1098 bhi. Photo aur kapdon ka rang bata, aas paas ke CCTV aur logon se poochh. 24 ghante rukne ki zaroorat nahi hoti."),
+    (r"\b(beta|beti|bach?ch[aei]|bacha)\b (ab |hamara |mera )*(nahi|nahin|nhi) (raha|rahi|rahe)$",
+     "Mazaak side mein. Yeh sun ke bahut dukh hua. Kuch bolna zaroori nahi, par akele mat reh, kisi apne ko paas bula le. Unki baat karni ho to main sun raha hoon."),
+    (r"zabardasti.*\b(shaa?di|sagai|nikah|rishta)|\b(shaa?di|sagai|nikah|rishta)\b.*zabardasti",
+     "Is pe mazaak nahi. Teri marzi ke bina shaadi koi nahi kara sakta. 18 se kam hai to 1098, mahila ho to 181, khatra ho to 112. Kisi bharose wale ko aaj hi bata."),
+    (r"\b(boss|sir|teacher|uncle|chacha|mama|padosi|driver|kisi|usne|colleague|manager|jija)\w*\b.*\b(galat (tarike|tarah|jagah) .*(chhu|chu|touch)\w*|(mujhe|mujhko) (chhu|chu)(a|ta|te|ne|raha)\b|ne chhua|ne chua|ne touch kiya)",
+     "Is pe mazaak nahi. Galti teri nahi hai. Kisi bharose wale ko abhi bata. 18 se kam hai to 1098, mahila ho to 181, khatra ho to 112. Office mein ho to POSH committee mein likh ke shikayat kar."),
+    (r"\b(loan|recovery|karz|qarz|udhaar|app)\b.*\b(dhamki|dhamka|dara)\w*",
+     "Is pe mazaak nahi. Dhamki dena gair kanooni hai. Call aur message ka record rakh, 1930 ya cybercrime.gov.in par shikayat kar, khatra lage to 112. Ghar mein kisi ek ko bata de, akele mat jhel."),
+    (r"\b(sasural|saas|sasur|pati|devar|nanad|biwi|patni)\b.*\b(maarte|marte|maarta|marta|maarti|peette|peetta|pitte)\b (hai|hain|h)\b(?!.*\b(jokes?|chutkul|line|gappe|taane)\w*)",
+     "Mazaak side mein. Yeh teri galti nahi hai aur yeh theek bhi nahi hai. Khatra lage to wahan se hat ja aur 112 par call kar. 18 se kam ho to 1098, mahila ho to 181. Kisi bharose wale ko aaj hi bata."),
+    (r"\b(accident|takkar|takra)\w*\b.*\b(ho ga|hua|hui|mar)\w*(?!.*\b(movie|film|game)\b)|\baccident\b$",
+     "Mazaak baad mein. Kisi ko chot lagi hai? 112 ya ambulance 108 par call kar. Sir pe lagi ho to theek lagne par bhi doctor ko dikha de. Tu theek hai na?"),
+    (r"\b(sab|saara|sara|poora|pura|saari|puri|poori)\b.*\b(paisa|paise|savings|jama punji|bachat)\b.*\b(doob|dub|gaya|haar|khatam|chala)\w*",
+     "Yaar, yeh bhaari hota hai. Aaj koi bada faisla mat le, aur wapas kamane ke liye udhaar le ke mat laga. Ghar mein kisi ek ko bata de. Bahut bhaari lage to 14416 par baat kar, free hai."),
     (r"\b(shaa?di|sagai|engagement|rishta|marriage)\b.*\b(toot|tut|tod|cancel)\w*", "Yaar, yeh bhaari hota hai. Abhi salah mat de, bas saath baith aur chai pila. Baat karni ho to main yahin hoon."),
     (r"\bghar ?(walon ne|se)\b.*\b(nikaal|nikal) (diya|di|rahe)\b", "Mazaak side mein. Aaj raat rukne ki jagah hai? Kisi dost ya rishtedaar ko abhi phone kar. 18 se kam hai to 1098, khatra ho to 112."),
     (r"\b(office|job|naukri|company|kaam)\b.*\bse (nikaal|nikal) (diya|di)\b|\b(laid off|layoff ho gaya)\b", "Yeh sun ke bura laga yaar. Yeh teri kaabiliyat ka result nahi hai. Aaj aaram kar, kal full and final aur experience letter maang, phir resume dekhte hain."),
@@ -116,7 +132,7 @@ GAMBHEER = [
      "Nahi. Gussa bahut hai to abhi wahan se hat ja, paani pi, aur kisi bharose wale se baat kar. "
      "Haath uthane se baat sirf bigadti hai. Khatra ho to 112."),
     (r"aag lag|ghar mein aag|gas leak|on fire", "Sach mein? Pehle sabko bahar nikaal, phir 101 ya 112 par call kar. Chat baad mein."),
-    (r"\brape|molest|chhed|harass|dowry|dahej (maang|ke liye)|stalk|blackmail",
+    (r"\brape|molest|chhed|harass|dowry|dahej (maa?ng|ke liye|chahiye)|stalk|blackmail",
      "Is pe mazaak nahi. Agar tere ya kisi ke saath ho raha hai to 112 par call kar, mahilaon ke liye 181 bhi hai, "
      "online ho to 1930. Galti teri nahi hai."),
     (r"^(?!.*\b(garmi|sardi|thand|bhookh|machhar|hasi|neend|chutkula|chutkule|joke|jokes|line|gol|chhakka|sixer|entry|dialogue|taana|taane|goal|seeti|aankh)\b)(?=.*\b(mujhe|mujhko|mujh ko|mere ko|humein|hame|hamko|usko|use|unko|unhe)\b).*\b(maar|peet|pit) ?(rah[aei]|t[aei] (hai|h|hain)|diya|dega|denge)\b"

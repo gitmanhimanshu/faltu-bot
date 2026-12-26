@@ -427,7 +427,7 @@ STRONG = {"chuno", "khoya", "kharab", "sabse", "matlab", "chahiye", "karke_do", 
 ASLI = Counter(w for ps in SAWAAL.values() for p in ps for w in normalize(p).split())
 # haalat.py ke shabd sahi likhe hain, unhe mat badlo ("cancel" -> "cancer")
 SAHI = {k.lstrip("=") for groups, _ in HAALAT for g in groups for k in g}
-ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna"})
+ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"})
 
 
 def ek_galti(w):
@@ -744,6 +744,11 @@ class Session:
             self.raasta = "scene"
             return punch[0]
 
+        # abhi bot ne kuch poochha tha: "Bartan bhi rakhe?" -> "haan"
+        line = self.poochha and self.poochha not in {"madad", "scene"} and not self.chup > self.count and self.fresh(natural.haan_nahi(plain) or [])
+        if line:
+            self.raasta = "palat"
+            return line
         palat = find_palat(plain)
         if AUR_EK.fullmatch(plain):
             if self.palat and "joke" not in plain:

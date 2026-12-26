@@ -195,7 +195,7 @@ DOBARA = ["Phir {p}? Unko hi message kar de.", "Abhi to bataya {p} ke baare mein
 
 # Yahan mazaak nahi
 DUKH = [
-    (r"hamesha ke liye (chal|chho?d|so ga)|duniya mein nahi|chal bas|guzar ga|nahi rahe$|nahi rahi$|nahi raha$|nahi rahe (hai|ab)|death|dehant|expire|passed away|\bdied\b|\bmar (gay|chuk)",
+    (r"hamesha ke liye (chal|chho?d|so ga)|duniya mein nahi|chal bas|guzar ga|(?<!\bmaan )(?<!\bman )(?<!\bso )(?<!\bsun )(?<!\bkar )(?<!\bde )(?<!\ble )(?<!\bbol )(?<!\baa )(?<!\bja )(?<!\buth )(?<!\bpadh )(?<!\bkha )(?<!\bpi )(?<!\bmil )(?<!\bchhod )(?<!\bdekh )(?<!\butha )(?<!\bbata )(?<!\bsamajh )(?<!\bho )(?<!\blag )(?<!\bchal )nahi rah[aei]( hai| ab)?$|death|dehant|expire|passed away|\bdied\b|\bmar (gay|chuk)",
      "Yaar, yeh sun ke bahut bura laga. Iske liye koi shabd kaafi nahi hote. Unki yaad aaye to rona theek hai, "
      "aur kisi apne ke paas baith. Baat karni ho to Tele-MANAS 14416 par 24x7 koi sunne wala hai. 💛"),
     (r"hospital|\bicu\b|accident|b(ee|i)maa?r|tabiyat (bahut |thodi )?kharab|operation|cancer",

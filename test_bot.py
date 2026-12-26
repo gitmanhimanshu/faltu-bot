@@ -486,3 +486,40 @@ for q, shabd in {"salary nahi aayi": "Badhai", "exam khatam nahi hua": "Azaadi",
 for q in ("bhai ki shaadi toot gayi", "ghar se nikaal diya", "office se nikaal diya", "main roya aaj"):
     s = Session(); s.reply(q); assert s.raasta == "madad", (q, s.raasta)
 print("Ulti baat wale test bhi pass.")
+
+# "haan / nahi" pichhle sawaal ka jawaab hai
+for bola, pool in {"haan": natural.HAAN, "nahi yaar": natural.NAHI, "pata nahi": natural.PATA_NAHI}.items():
+    mila = 0
+    for _ in range(40):
+        s = Session()
+        if s.reply("khana kha liya").endswith("?") and not s.punch:
+            mila += 1; a = s.reply(bola); assert a in pool, (bola, a)
+    assert mila
+s = Session(); s.reply("dahej mang rahe hain"); assert s.raasta == "madad"
+print("Haan nahi wale test bhi pass.")
+
+# gambheer baat par kabhi mazaak nahi; milti julti halki baat par serious bhi nahi
+for q in ("chuha maarne ki dawa kha li", "phenyl pi liya", "uske bina nahi jee sakta", "exam mein fail ho gaya marna hai", "mera bachcha kho gaya", "beta nahi raha",
+          "zabardasti shaadi kara rahe hain", "usse shaadi nahi karni zabardasti ho rahi hai", "office mein boss ne chhua", "loan wale dhamki de rahe hain",
+          "sasural wale maarte hain", "bike se accident ho gaya", "share market mein sab paisa doob gaya"):
+    s = Session(); s.reply(q); assert s.raasta == "madad", (q, s.raasta)
+for q in ("chai ke bina nahi reh sakta", "mera phone kho gaya", "shaadi mein ja raha hoon", "saas se pareshan hoon", "machhar maarna hai", "bhai nahi maan raha",
+          "loan lena hai", "papa joke marte hain", "bachcha ro raha hai", "sir ka dard ho raha hai", "boss chhutti nahi de raha", "mera paisa kaha gaya", "salary khatam ho gayi",
+          "bhai so nahi raha", "papa maan nahi rahe", "mummy sun nahi rahi", "chuha ghus gaya", "sardi se mar raha hoon"):
+    s = Session(); s.reply(q); assert s.raasta != "madad", q
+print("Gambheer wale naye test bhi pass.")
+
+# SEO: har page ka apna title, sahi canonical, sitemap mein naam, aur koi link toota nahi
+import json as _json, re as _re, app as _app
+_B, _titles, _joke = "https://faltu.mimanasa.online", {}, {}
+_sab = {**_app.PAGES, **_app.WEB}
+_map = set(_re.findall(r"<loc>(.*?)</loc>", _app.WEB["/sitemap.xml"].read_text(encoding="utf-8")))
+_html = {p: f.read_text(encoding="utf-8") for p, f in _sab.items() if f.suffix == ".html" and "google" not in p}
+assert _map == {_B + p for p in _html}, _map ^ {_B + p for p in _html}
+for p, h in _html.items():
+    title = _re.search(r"<title>(.*?)</title>", h)[1]; assert title not in _titles, (p, title); _titles[title] = p
+    assert f'rel="canonical" href="{_B}{p}"' in h and len(title) <= 75, (p, title)
+    assert len(_re.findall(r"<h1", h)) == 1 and 50 <= len(_re.search(r'name="description" content="(.*?)"', h)[1]) <= 220, p
+    for ld in _re.findall(r'ld\+json">(.*?)</script>', h, _re.S): _json.loads(ld)
+    for link in _re.findall(r'href="(/[^"#?]*)', h): assert link in _sab, (p, link)
+print("SEO wale test bhi pass.")

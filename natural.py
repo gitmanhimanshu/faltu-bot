@@ -28,6 +28,21 @@ Haan to isme naya kya hai?|Kya zamana aa gaya hai.|Ruk ruk, shuru se bata.|Aur t
 Hasu ya rona hai? Ishaara kar.|Itna serious mat ho, bill thodi aaya hai.|Chhod na, khaana kha.|Achha. Isme mera hissa kitna hai?|Yeh sunke meri chai thandi ho gayi.|Tension mat le. Dusron ko de.|Yeh baat kisi aur ko mat bolna, has denge.|
 Chal, aaj ka gossip mil gaya.|Hota hai, hota hai. Mere saath nahi hota.""")
 
+# bot ne kuch poochha tha, user bola "haan" ya "nahi"
+HAAN = _l("""Dekha! Pata tha mujhe.|Itni jaldi maan gaya? Main to tukka maar raha tha.|Sach bol diya. Pehli baar. Date note kar.|Shakal pe likha tha, bas confirm kar raha tha.|Aur bola bhi kitne garv se.|Haan haan, tujhse yahi umeed thi.|
+Yeh baat mummy tak pahunch gayi to?|Chal, kam se kam jhooth to nahi bola.|Hahaha. Main hota to mana kar deta.|Theek hai, yeh raaz mere paas safe hai. Do ghante.|Bas isi 'haan' ka intezaar tha. Ab chhedunga roz.""")
+NAHI = _l("""Jhooth. Itni jaldi 'nahi' sirf chor bolta hai.|Pakka? Main gawaah bulaun?|Achha, matlab haan.|Nahi? Phir muskura kyun raha hai?|Theek hai, maan liya. Dil se nahi maana.|Yeh 'nahi' thoda kamzor tha. Dobara bol.|
+Chal phir mera poora joke barbaad kar diya tune.|Tu kabhi seedha haan bolega ya court jaana padega?|Hmm. Aankhein kuch aur bol rahi hain.|Nahi bola to nahi. Itna gussa kyun?""")
+PATA_NAHI = _l("""Apni hi baat nahi pata? Kamaal hai.|Tujhe nahi pata, mujhe nahi pata, chal chai peete hain.|Yaad kar. Main ruka hoon. Meter chalu hai.|Yeh jawaab exam mein bhi likhta tha na?""")
+HAAN_RE = re.compile(r"(haan|ha|han|haa|yes|yess|ji|haan ji|ji haan|bilkul|sahi|hmm|hm)( yaar| bhai| na| to| bilkul| sahi)*")
+NAHI_RE = re.compile(r"(nahi|nhi|na|no|nope|kabhi nahi|bilkul nahi)( yaar| bhai| to| re| ji)*")
+PATA_RE = re.compile(r"(pata nahi|nahi pata|mujhe nahi pata|shayad|maybe)( yaar| bhai)*")
+
+
+def haan_nahi(plain):
+    return next((v for p, v in ((HAAN_RE, HAAN), (NAHI_RE, NAHI), (PATA_RE, PATA_NAHI)) if p.fullmatch(plain)), None)
+
+
 TU_SE = re.compile(r"^(tu|tum|aap|tujhe|tumhe|tujhko|tumko|aapko|tera|teri|tere|tumhara|tumhari)\b")
 
 

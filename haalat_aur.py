@@ -52,9 +52,66 @@ exam =nahi khatam/khatm : Kitne bache? Rehne de, main hi sadme mein chala jaunga
 paise/paisa/paisaa =kat/kata/kate =gaye/gaya/gaye : Kisne kaate? Bank ne ya raat do baje wale order ne? Sach mein nahi pata to bank ko phone kar. | Free trial cancel karna bhoola tha na? Woh bhi nahi to bank ko phone kar.
 office =se =nikal/nikla/nikli : Bhaag! Peeche mat dekh, boss 'ek minute' bolne wala hai. | Azaad panchhi! Ab traffic mein do ghante qaid. | Itni jaldi? Kaam khatam hua ya tu?
 online class/lecture/padhai : Camera off, mic off, dimaag off. Attendance on. | Bistar se class kar raha hai na? Takiya dikh raha hai. | 'Mam awaaz nahi aa rahi' bol ke so ja. Purani technique hai.
+wifi padosi/pados use/chala/chalata/password : Speed kam aaye to complaint bhi karega kya? | Uska bill, teri reels. Dosti isi ko kehte hain. | Jis din usne password badla, us din tera asli dukh shuru.
+breakup =karna/=karu/=karun/=karungi/=karunga : Pehle apni hoodie wapas le le. Baad mein nahi milti. | Pakka? Ya kal phir 'khaana khaya?' bhejega? | Saamne baith ke bol. Message pe breakup karne wale ko paneer nahi milta.
+eid/bakrid mubarak : Mubarak! Sewaiyan kahan hain? Khaali haath aaya hai? | Mubarak ho! Eidi de, phir gale mil. | Eid mubarak! Biryani ka time bata, pata main dhoondh lunga.
+roommate gandagi/ganda/gandi/safai : Uske moze ab khud chal ke bathroom jaate honge. | Woh bhi apne ghar pe yahi bol raha hoga tere baare mein. | Bartan uske bistar pe rakh de. Ek hi baar kaafi hai.
+trip/ghoomne/ghumne =nahi =jaa/=ja/=gaya/=jaunga : Paise bache, neend bachi, photo mein aane se bacha. Jeet hai. | Doston ki story dekh ke jal mat. Mute ka button hai. | Boss ne roka ya mummy ne? Dono mein se ek hi hoga.
+golgappe/golgappa/panipuri/panipuri/puchka khaa/kha/khila : Aakhri wala sukha maanga na? Muft ka swaad alag hai. | Kitne? 'Bhaiya bas ek aur' kitni baar bola? | Aankh se paani, naak se paani, phir bhi 'teekha badhao'.
+momo/momos khaa/kha : Laal chutney zyada li na? Kal subah yaad aayegi. | Ek plate boli thi, do kha ke aaya hai. | Mayonnaise bhi? Ghar pe mat batana.
+ice/icecream/kulfi cream/khani/khana/khaani/khaa : Dabba khol ke dekh le pehle. Dhaniya bhi ho sakta hai. | Gala kharab hoga, mummy bolegi 'bola tha'. Phir bhi kha. | Ek scoop bol ke family pack leke aayega tu.
+doston/dosto =ke/=se saath/sath/milne/mila : Aur wahan baith ke bot se baat kar raha hai? Dost bhi phone pe honge. | Bill aane se pehle washroom chala jana. | Photo kaun kheench raha hai? Tu hi na? Isliye tu photo mein nahi hota.
+trip/ghoomne/ghumne =pe/=par/jaa/ja/jaunga/gaya : Teen din ki trip, saat jodi kapde. Pehnega do. | Pahunchte hi charging point dhoondhega. | Photo 400, yaad 4. Maza le pehle.
+like/likes/comment =nahi =kiya/kia/aaye/mila/mile : Mummy ne bhi nahi? Phir to photo delete kar. | Do ghante baad khud ko like karega tu. Pata hai. | Algorithm kharab hai. Shakal to... haan algorithm hi.
+insta/instagram/facebook/snapchat delete/uninstall/deactivate : Kitne ghante ke liye? Sab bhagwan ko pata hai. | Kal phir download karega, 'bas ek cheez dekhni thi' bol ke. | Waah. Ab angoothe ko kaam nahi mil raha hoga.
+haircut/hairstyle/baal kaisa/kaisi/kaise : Do hafte ruk ja, theek ho jayega. | Nai ne kya bola? 'Bahut jach raha hai'? Woh sabko bolta hai. | Topi achhi lagegi tujhpe. Bas yun hi bola.
+bike/bullet/scooty/car/gaadi leni/lena/khareedni/kharidni/lunga : Papa ko bola? Unhone 'padhai pe dhyaan de' bola na? | EMI 5 saal ki, shauk 5 din ka. | Le le. Phir petrol ke paise mujhse mat maangna.
+license/licence/dl =nahi : To kiske bharose nikla hai? Bhagwan ke? Unka bhi expire hai. | Aage police khadi hai. Mazaak kar raha hoon. Ya nahi. | Pehle banwa le. RTO mein ek poora din life experience hai.
+seat =nahi =mili/mil/mila : Kisi ke paas khada ho ke 'agla station kaunsa hai' poochh. Woh uthega. | Khade khade so ja. Mumbai wale sikha denge. | Sab so rahe hain na achanak? Seat dekh ke neend aati hai.
+aunty/uncle/aunti seat : Rumaal rakha tha unhone. Kanoon khatam. | 'Beta thoda khisak ja' bol ke poori seat gayi na? | Unse mat ulajh. Woh sabzi mandi se training le ke aayi hain.
+loan/udhaar lena/leni/lun/chahiye : Lene mein do minute, chukane mein do janam. | Bank wale tab tak pyaare lagte hain jab tak pehli kisht na aaye. | Kis cheez ke liye? Zaroorat hai ya sale lagi hai?
+share/stock/stocks/crypto/mutual/trading paisa/paise/market/lagaya/lagaye/ki/fund : Subah raja, dopahar mein 'long term investor'. | App har do minute mein mat khol. Dekh ke badhta nahi hai woh. | Tip kisne di? Usi dost ne jiska khud 40 percent down hai?
+ameer/amir/rich ladki/ladka/ladke/shaadi : Uske papa bhi yahi soch rahe hain: ameer ladka. | Pehle uske kutte ki salary poochh le, dil toot jayega. | Aur usko kya milega? Tu? Achha.
+pati/husband =nahi/sunta/sunte : Sun liya hota hai unhone. Bas samajhne mein do din lagte hain. | Dheere se bol 'salary'. Kaan khade ho jayenge. | Match chal raha hai na? Ad mein bol.
+long distance : Video call pe khaana, network pe ladai. Poora package. | Pyaar 100 percent, network 2G. | 'Tu phone rakh', 'nahi tu rakh'. Bill kaun bharega, yeh rakh.
+usse/ussi/uski =se/shaadi/shadi shaadi/shadi/karni/karna/karunga : Usko pata hai? Pehle yeh chhoti si baat clear kar le. | Card mein naam likhne se pehle uska reply to aane de. | Achha. Aur uske papa? Woh bhi chahte hain ya bandook saaf kar rahe hain?
+bachcha/baccha/beta/beti =nahi/padhta/padhti : Usko dekh ke apne report card yaad aaye? Chhupa ke rakhna. | Phone tu chhod, woh kitaab pakdega. Dono jhooth hai. | Khaandaani hai. Kis taraf se, yeh ghar mein mat poochhna.
+saas/sasural pareshan/tang/ladai/taana/taane : Unke serial ke time pe baat kar. Aadha gussa TV kha jaata hai. | Bol 'mummy ji aap jaisa koi nahi bana sakta'. Do din shaanti. | Pati ko beech mein mat la. Woh waise bhi 'dono sahi ho' bolega.
+geyser kharab/band/nahi =hai/ho/chal/kaam : Thande paani se naha, sur apne aap nikal aayega. | Nahane ka bahana khud chal ke aaya hai. Enjoy. | Patile mein garam kar. Dadi wali technology.
+chuha/chuhe/chooha/rat ghus/aa/dikha/hai/hain : Kiraya le usse. Kitchen to waise bhi woh hi chalata hai. | Pinjra laga, roti rakh. Subah roti gayab, chuha mota. | Table pe chadh gaya na tu? Woh bhi tujhse darr raha hai. Thoda.
+zoom/meet/teams/video call/meeting : Upar shirt, neeche pajama. Khada mat hona. | 'Am I audible?' Haan. Bas samajh nahi aa raha. | Camera off rakh, muh chalta dikh raha hai.
+office/meeting/class =mein/=me =so gaya/gayi/raha : Aankh khuli rakh ke sona seekh. Senior log wahi karte hain. | Kharrate to nahi liye? Bas phir promotion pakka. | Kisi ne dekha? Bol 'soch raha tha gehraai se'.
+colleague/colleagues/office chugli/chugali/burai/politics : Usko ek jhoothi khabar de. Do ghante mein poore office mein ghoomegi. | Chai pe bula, woh teri chhod ke sabki batayega. | Uska asli kaam wahi hai. Baaki to side business hai.
+cheating/nakal exam/kari/ki/karte =kari/=ki/=karte/=kiya : Bagal wala bhi galat likh raha tha. Dono same galti. Gaye. | Itni mehnat parchi banane mein? Usme to yaad ho jaata. | Teacher ko sab pata hai. Woh bhi kabhi student tha.
+viva/practical kal/hai/aaj/tha : Jo na aaye uspe 'sir woh basically...' bol ke khaans dena. | External ko paani pila, internal ko muskuraahat. | File kisi aur ki hai na? Naam to badal le.
+farewell : Rona aayega. Aur udhaar bhi yaad dilana, last chance hai. | Suit kisse maanga hai? Wapas bhi karna. | 'Touch mein rahenge' bolenge. Do din tak rahenge bhi.
+college/school khatam/khatm/over : Ab asli exam: rishtedaar poochhenge 'aage kya?' | Student discount gaya. Yeh asli dukh hai. | Badhai! Ab subah uthne ki wajah EMI hogi.
+board/boards exam/hai/hain/paper : 'Yeh do mahine padh le, phir aaram hi aaram.' Sabse bada jhooth. | Padosi bhi tension mein hain, tujhse zyada. | Pen do rakhna. Dimaag ek hi hai, sambhal ke.
+jee/neet/ssc/gate/cat =ki/taiyari/tayari/karna/karni/exam : Kitaabein khareed lein? Bas, 40 percent taiyari ho gayi. | Chai, notes, aur 'kal se pakka'. Teen stambh. | Ghar wale abhi se 'sahab' bol rahe honge. Pressure le.
+mba/ca/btech/mtech/phd/engineering karun/karu/bann/ban/karna =kya/=hai/jaun/jau : Kar le. Kam se kam rishtedaaron ka do saal ka jawaab ready. | Dil se poochh, phir fees dekh, phir dobara dil se poochh. | Doston ne kya bola? Uska ulta kar.
+ghar/kamra/kitchen/=safai safai/saaf karni/karna/kar : Purani cheez milegi, uspe do ghante. Safai kal. | Sab almaari mein thoons aur darwaza jaldi band kar. | Mummy ke aane se dus minute pehle shuru kar. Best speed tabhi aati hai.
+naye/new saal/year resolution/ka : Gym, jaldi uthna, paise bachana. Teeno 4 January ko shaheed. | Pichhle saal wala hi copy paste kar de, use to hua nahi. | Resolution yeh rakh ki resolution nahi rakhunga. Pass.
+valentine/valentines : Chocolate 15 February ko aadhe daam mein milegi. Asli premi hum hain. | Jinke paas partner hai unke paas paise nahi hain aaj. Tu ameer hai. | Khud ko phool de. Card pe likh 'EMI free'.
+cricket/football/badminton khelne ja/jaa/jaunga/gaya : Batting pehle maangna, fielding mein 'pet dard' bol dena. | Ball kho gayi to dhoondhne tu hi jayega. Likh ke le le. | Bat kiska hai? Uska hi out nahi hota.
+yoga/yog =kar/karta/karti/kiya : Shavasan pe seedha pahunch gaya na? | Saans andar... saans bahar... samosa andar. | Pair ungli tak pahunchi? Nahi? Jaane de, dono door ke rishtedaar hain.
+biwi/patni/wife naraz/gussa : Galti teri hai. Kaunsi, yeh baad mein pata chalega. | 'Kuch nahi hua' bola hai? Bhai bahut kuch hua hai. | Sorry pehle bol, wajah baad mein dhoondhna. Bartan saath mein dho dena.
+raat/neend jaag/jaga/nahi/soya =reel/reels/series/movie : 'Last episode' chaar episode pehle tha. | Aankhein laal, dimaag khaali, plot yaad nahi. Worth it.
+naya/nayi/new boss/manager/teacher : Pehle hafte sab 'mera darwaza khula hai' bolte hain. Phir band. | Muskura ke dekh. Asli roop appraisal pe dikhega.
+shaadi/shadi =mein/=me ja/jaa/jaunga/gaya/aaya : Lifafa halka, plate bhaari. Yahi niyam hai. | Paneer ke counter pe mil lena mujhe. | Dulha dulhan ko dekha ya seedha khaane pe gaya?
+photo/selfie kaisi/acchi/achhi lag/hai/aayi : Phone achha hai tera. | Tu? Isme? Filter ka naam bata pehle. | Pichhe wala uncle bahut achha aaya hai.
 """
 
 BADHAO = {
+"chai thandi ho gayi": "Chai bana ke phone utha liya na? Chai ne dekha, dil toota. | Phir garam kar. Teesri baar hai? Ab woh kadha hai.",
+"photo achhi nahi aayi": "Photographer kharab hai. Hamesha photographer kharab hota hai. | Light galat thi, angle galat tha, shakal... chal light galat thi.",
+"tattoo banwana hai": "Naam mat likhwana. Naam badal jaate hain. | Dard kam hoga, mummy ko dikhane mein zyada hoga.",
+"parking nahi mil rahi": "Do chakkar aur maar, phir ghar wapas. Ghoomna ho gaya. | Jahan mili wahan 'No Parking' likha hai na?",
+"code nahi chal raha": "Semicolon dekh. Woh bhi nahi? Phir kismat dekh. | Kal chal raha tha, kisi ne chhua bhi nahi. Bhoot hai usme.",
+"client pagal hai": "'Thoda aur pop chahiye.' Pop kya hai, yeh use bhi nahi pata. | 'Final_final_2_asli_final' tak pahuncha ya nahi abhi?",
+"work from home hai": "Bistar se desk tak ka traffic kaisa tha? | Lunch break 1 se 4. Mouse hilate rehna.",
+"interview mein reject ho gaya": "Unka nuksaan. Tera bhi, par unka zyada. | Unko paanch saal ka experience aur bees saal ka ladka chahiye tha.",
+"upsc karna hai": "Newspaper lagwaya? Ab padhna bhi padega. | Mohalle ko mat bata. Paanch saal tak poochhenge.",
+"gas khatam ho gayi": "Aadhi daal pe khatam hui na? Hamesha aadhi daal pe. | Cylinder hila ke dekh. Do roti ki jaan baaki hoti hai.",
 "train late hai": "Station ki chai pi, aur us bench wale uncle ki poori life story sun. | Announcement samajh aaya? Kisi ko nahi aata.",
 "battery khatam ho rahi hai": "Ek percent pe insaan apna asli roop dikhata hai. Bhaag! | Jaldi bol jo bolna hai, phir tu bhi shaant, main bhi.",
 "screen toot gayi": "Ab jo bhi dekhega, thoda thoda dikhega. Artistic hai. | Ungli sambhal ke, warna swipe pe khoon ka rishta ban jayega.",
