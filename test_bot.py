@@ -590,3 +590,38 @@ for q in ("mera kidney kharab hai", "mummy ko bp hai", "papa ko sugar hai", "mer
 for q in ("chai mein sugar kam hai", "dil toot gaya", "haath mein charger toot gaya", "mujhe sugar chahiye"):
     s = Session(); s.reply(q); assert s.raasta != "madad", q
 print("Domain wale test bhi pass:", len(domain.DOMAIN), "domain,", len(DOM), "jokes.")
+
+import awaaz
+if not awaaz.FILES:  # clips git mein nahi hain: jahan folder khaali ho wahan nakli naam se jaancho
+    from pathlib import Path as _P
+    awaaz.FILES.update({n: _P(n + ".mp3") for _, v in awaaz.MEL for n in v}); _app.WEB.update({f"/sounds/{n}.mp3": f for n, f in awaaz.FILES.items()})
+for q in ("meme sound bajao", "koi meme sunao", "ek aur sound", "meme"):
+    assert awaaz.maanga_kya(q), q
+for q in ("awaaz nahi aa rahi", "kya kar rahe ho", "mummy ki awaaz achhi hai"):
+    assert not awaaz.maanga_kya(q), q
+for i in range(20):
+    r = _app.answer("sound-test", "sound-test", "meme sound bajao"); assert r["sound"] and r["sound"]["file"] in _app.WEB, r
+s = Session(); s.count = 1
+assert all(awaaz.awaaz(s, "x", "y", True) for _ in awaaz.FILES)
+for q in ("meri dadi guzar gayi", "mummy ko bp hai", "main bahut udaas hoon", "mera breakup ho gaya", "mujhe bukhar hai"):
+    for _ in range(12):
+        s = Session(); a = s.reply(q); assert awaaz.awaaz(s, q, a, True) is None, q
+        a = s.reply("hello"); assert awaaz.awaaz(s, "hello", a) is None, q
+        a = s.reply("meme sunao"); assert awaaz.awaaz(s, "meme sunao", a, True), q
+for _ in range(30):
+    s = Session(); kab = []
+    for i in range(40):
+        a = s.reply(("kya kar rahe ho", "paise do", "chai pilao", "hello")[i % 4])
+        if awaaz.awaaz(s, "paise do", a): kab.append(s.count)
+    assert kab and kab[0] > 1 and all(b - a >= 2 for a, b in zip(kab, kab[1:])), kab
+assert sorted(sum(awaaz.button_suchi(), [])) == sorted(f"/sounds/{f.name}" for f in awaaz.FILES.values())
+if all(n in awaaz.FILES for p in awaaz.PEHLE for n in p):
+    for _ in range(10):
+        s = Session(); s.count = 1
+        got = [awaaz.awaaz(s, "x", "y", True)["file"][8:-4] for _ in range(60)]
+        khaas = set(sum(awaaz.PEHLE, [])); baaki = [g for g in got if g not in khaas]; n = len(awaaz.FILES) - 4
+        assert set(got[:2]) == {"aag", "anime-ahh"} and got[2:4] == ["fart", "what-a-good-boy"], got
+        assert all(a != b for a, b in zip(got, got[1:])) and khaas & set(got[4:]) and set(got) == set(awaaz.FILES) and len(set(baaki[:n])) == n, got
+s = Session(); awaaz.button_se_baje(s, ["/sounds/aag.mp3", "/etc/passwd"]); assert "/etc/passwd" not in s.baje
+assert _app.answer("g-test", "g-test", "mummy ko bp hai")["gambhir"] and not _app.answer("g-test2", "g-test2", "joke sunao")["gambhir"]
+print("Sound wale test bhi pass:", len(awaaz.FILES), "sounds.")

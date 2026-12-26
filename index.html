@@ -37,6 +37,8 @@
   button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
   .round { width:44px; height:44px; flex:none; border-radius:50%; display:grid; place-items:center; }
   .round svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #mute[hidden] { display:none; }
+  #mute .off, #mute[aria-pressed=true] .on { display:none; } #mute[aria-pressed=true] .off { display:inline; }
   header .round:hover { background:#ffffff22; }
 
   .middle { position:relative; min-height:0; }
@@ -63,10 +65,17 @@
   .chips::-webkit-scrollbar { display:none; }
   .chips button { flex:none; min-height:36px; padding:0 14px; font-size:14px; border:1px solid var(--line); border-radius:18px; background:var(--field); }
   .chips button:hover { border-color:var(--accent); }
-  form { display:flex; align-items:flex-end; gap:8px; }
+  .pop { position:absolute; right:14px; bottom:calc(100% + 10px); z-index:2; background:var(--bar); color:#fff; border-radius:16px; box-shadow:0 6px 20px #0004; }
+  .pop[hidden] { display:none; }
+  .pop::after { content:""; position:absolute; right:90px; bottom:-6px; width:14px; height:14px; background:inherit; transform:rotate(45deg); border-radius:3px; }
+  #hint { padding:9px 14px; max-width:250px; font-size:14px; line-height:1.35; text-align:left; }
+  form { position:relative; display:flex; align-items:flex-end; gap:8px; }
   textarea { flex:1; min-width:0; height:46px; max-height:132px; resize:none; font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:23px; padding:11px 18px; }
   textarea::placeholder { color:var(--mute); }
   form .round { width:46px; height:46px; background:var(--accent); color:var(--on-accent); transition:opacity .15s; }
+  #music { position:relative; flex:none; display:flex; align-items:center; gap:6px; height:46px; padding:0 14px 0 11px; border-radius:23px; font-size:15px; font-weight:650; background:#ffc83d; color:#2b2204; }
+  #music[hidden] { display:none; } #music:hover { background:#ffd45c; }
+  #music svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   form .round:disabled { opacity:.45; cursor:default; }
   .by { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; column-gap:10px; padding-top:6px; font-size:12.5px; line-height:24px; color:var(--mute); }
   .by a { display:inline-flex; align-items:center; gap:4px; color:var(--ink); }
@@ -80,6 +89,9 @@
   @media (max-height:420px) { .chips, .by { display:none; } header .col { height:50px; } }
   @media (prefers-reduced-motion:no-preference) {
     .new { animation:in .2s ease-out; } .me.new { transform-origin:100% 100%; } .bot.new { transform-origin:0 100%; }
+    #music::before { content:""; position:absolute; inset:0; border-radius:inherit; border:2px solid #ffc83d; pointer-events:none; animation:leher 2.4s ease-out infinite; }
+    @keyframes leher { 0% { transform:none; opacity:.9; } 45%,100% { transform:scale(1.18,1.4); opacity:0; } }
+    .hila { animation:hila .45s; } @keyframes hila { 20%,60% { transform:translateX(-5px) rotate(-1.5deg); } 40%,80% { transform:translateX(5px) rotate(1.5deg); } }
     @keyframes in { from { opacity:0; transform:translateY(10px) scale(.96); } }
     .typing i { animation:dot 1.1s infinite; } .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
     @keyframes dot { 0%,60%,100% { transform:none; opacity:.5; } 30% { transform:translateY(-4px); opacity:1; } }
@@ -91,6 +103,8 @@
   <header><div class="col">
     <a class="face" href="/" aria-label="Pehle page par wapas jao" title="Wapas"><img src="/logo.svg" alt="" width="42" height="42"></a>
     <div class="who"><h1>Faltu Bot</h1><div id="status">online</div></div>
+    <button class="round" id="mute" hidden aria-pressed="false" title="Sound band karo" aria-label="Sound band karo">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
     <button class="round" id="clear" title="Nayi chat" aria-label="Chat saaf karke nayi shuru karo">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
   </div></header>
@@ -103,7 +117,9 @@
   <footer>
     <div class="chips col" id="chips"></div>
     <form class="col" id="form">
+      <button type="button" id="hint" class="pop" tabindex="-1" hidden></button>
       <textarea id="input" rows="1" maxlength="500" placeholder="Message likho" aria-label="Message likho" enterkeyhint="send"></textarea>
+      <button type="button" id="music" title="Meme bajao" aria-label="Meme sound bajao" hidden><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Bajao</span></button>
       <button class="round" id="send" aria-label="Bhejo" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </form>
     <div class="by col"><span>Developed and maintained by Himanshu</span><a href="https://www.linkedin.com/in/himanshu-yadav-5ba28921b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg><span>LinkedIn</span></a><a href="https://github.com/gitmanhimanshu" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a></div>
@@ -150,6 +166,100 @@ function put(el, from, isNew) {
   return el;
 }
 
+// Meme sound: pehle click ya Enter ke baad hi browser bajane deta hai
+let ctx, abhi, chup = false;
+try { chup = localStorage.getItem("faltu_chup") === "1"; } catch {}
+const buffers = {};
+function jagao() { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); } catch {} }
+addEventListener("pointerdown", jagao); addEventListener("keydown", jagao);
+function ruko() { try { abhi && abhi.stop(); } catch {} abhi = null; }
+async function bajao(s, el) {
+  if (chup || document.hidden) return;
+  jagao(); if (!ctx) return;
+  try {
+    const b = buffers[s.file] = buffers[s.file] || await fetch(s.file).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(d => new Promise((ok, no) => ctx.decodeAudioData(d, ok, no)));
+    if (chup || ctx.state !== "running") return;
+    ruko();
+    const n = abhi = ctx.createBufferSource(); n.buffer = b;
+    // har clip ka volume barabar, aur 6 second se lambi ho to dheere se band
+    const d = b.getChannelData(0), g = ctx.createGain(), t = ctx.currentTime;
+    let sum = 0, max = .01;
+    for (const x of d) { sum += x * x; max = Math.max(max, Math.abs(x)); }
+    const vol = Math.min(.14 / Math.sqrt(sum / d.length + 1e-9), .95 / max);
+    g.gain.setValueAtTime(vol, t);
+    if (b.duration > 6) { g.gain.setValueAtTime(vol, t + 5.4); g.gain.linearRampToValueAtTime(0, t + 6); }
+    n.connect(g).connect(ctx.destination);
+    n.onended = () => { if (abhi === n) abhi = null; };
+    n.start(0, 0, 6);
+    if (el) { el.classList.add("hila"); setTimeout(() => el.classList.remove("hila"), 500); }
+  } catch {}
+}
+// Music button: shuru mein khaas wale (aag / anime-ahh, fart, good boy), phir baaki random, aur unke beech khaas wale bhi achanak laut-te rahein
+let suchi = [], suna = [], thaili = []; // suna: baj chuke, sabse naya aakhir mein. thaili: baaki walon mein se jo is round mein bache hain
+const batana = []; // button se jo baja, agle message ke saath server ko batao
+try { [suna, thaili] = JSON.parse(sessionStorage.getItem("faltu_baja")) || [[], []]; } catch {}
+function sun_liya(file) {
+  suna = suna.concat(file).slice(-80); thaili = thaili.filter(f => f !== file);
+  try { sessionStorage.setItem("faltu_baja", JSON.stringify([suna, thaili])); } catch {}
+}
+function agla() {
+  const naya = suchi.slice(0, -1).map(g => g.filter(f => !suna.includes(f))).find(g => g.length);
+  if (naya) return pick(naya);
+  const khaas = suchi.slice(0, -1).flat(), baaki = suchi[suchi.length - 1], abhiKe = suna.slice(-4), pichhla = suna[suna.length - 1];
+  const laute = khaas.filter(f => !abhiKe.includes(f)).sort((a, b) => suna.lastIndexOf(a) - suna.lastIndexOf(b)).slice(0, 2); // jo sabse der se nahi baje
+  if (laute.length && !khaas.includes(pichhla) && Math.random() < .6) return pick(laute); // do khaas lagataar nahi
+  thaili = thaili.filter(f => baaki.includes(f));
+  if (!thaili.length) thaili = baaki.length > 1 ? baaki.filter(f => f !== pichhla) : baaki.slice();
+  return pick(thaili);
+}
+fetch("/sounds.json").then(r => r.json()).then(s => { suchi = s; $("music").hidden = $("mute").hidden = !s.length; }).catch(() => {});
+function bajaDo(file) {
+  sun_liya(file); batana.push(file);
+  bajao({ file }, $("music"));
+}
+
+// Yeh do bina warning bajte hain, uske baad bot taana maarta hai. Nayi line jodni ho to bas likh do.
+const KHATRA = /\/(aag|anime-ahh)\.mp3$/;
+const BAAD = ["Itni himmat? Salaam.", "Ab sab dekh rahe honge. Hello bolo.", "Ho gaya. Ab chehra normal rakho.", "Kisi ne poochha to main tumhe nahi jaanta.", "Peeche mud ke mat dekhna. Koi khada hai.",
+  "Mummy ne suna kya? Awaaz aa rahi hai chappal ki.", "Bol dena ad tha. Sab yahi bolte hain.", "Volume full tha na? Pata tha mujhe.", "Izzat thi? Thi.", "Tumne dabaya, maine bajaya. Zimmedar tum.",
+  "Ab khaansne ka natak karo. Jaldi.", "Padosi ne khidki band kar li.", "Earphone laga lete. Ab to der ho gayi.", "Phone ulta rakhne se kuch nahi hoga. Sabne sun liya.", "Papa ne news ka volume kam kar diya. Sambhal ke.",
+  "Dobara dabaoge? Pehle wasiyat likh do.", "Office mein ho to kal se ghar pe hi rehna.", "Yeh awaaz ab tumhare naam se jaani jayegi.", "Ringtone bana lun iski? Tumhare number pe.", "Bagal wala has raha hai ya dar raha hai?",
+  "Family group mein bhej dun? Mazaak tha. Shayad.", "Maine mana nahi kiya tha, kyunki maza aana tha.", "Sharam aayi? Nahi? Tabhi to dost ho.", "Itni jaldi mute dhoondh rahe the, maine dekha.", "Library mein ho to ab naya sheher dhoondho.",
+  "Dil ki dhadkan theek hai? Meri bhi nahi.", "Ab koi poochhe 'yeh kya tha', to bolna 'science'.", "Kutta bhi uth ke doosre kamre mein chala gaya.", "Tumhari ungli pe case hona chahiye.", "Ek second ke liye poora ghar chup ho gaya na?"];
+const thaila = list => { let b = []; return () => { if (!b.length) b = list.slice().sort(() => Math.random() - .5); return b.pop(); }; }; // sab aa jaane tak dohrao mat
+const nayaBaad = thaila(BAAD);
+
+$("music").onclick = () => {
+  hintBand(); hintAb = Date.now() + 150000; // abhi bajaya hai, thodi der hint nahi
+  if (chup) $("mute").click();
+  const file = agla();
+  bajaDo(file);
+  const id = store.id;
+  if (KHATRA.test(file)) setTimeout(() => { if (store.id === id) say(nayaBaad(), "bot"); }, 1500);
+};
+
+// Beech beech mein yaad dilao ki yeh button bhi hai
+const HINTS = ["Isko dabao. Kuch nahi hoga. Shayad.", "Yeh button dekha? Himmat hai to dabao.", "Bore ho rahe ho? Yahan ungli rakho.", "Isme DJ band hai. Bahar nikaalo.", "Mummy door hain? To yeh dabao.",
+  "Isko dabane se paise nahi kat-te. Dabao.", "Volume full karo, phir yeh dabao.", "Yeh button akela hai. Isse baat karo.", "Sannata achha nahi lag raha. Bajao kuch."];
+let hintAb = Date.now() + 6000, hintBache = [], hintTimer;
+function hintBand() { clearTimeout(hintTimer); $("hint").hidden = true; }
+setInterval(() => {
+  if (Date.now() < hintAb || document.hidden || $("music").hidden || input.value.trim() || abhi) return;
+  if (!hintBache.length) hintBache = HINTS.slice().sort(() => Math.random() - .5);
+  $("hint").textContent = hintBache.pop(); $("hint").hidden = false;
+  $("music").classList.add("hila"); setTimeout(() => $("music").classList.remove("hila"), 500);
+  hintAb = Date.now() + 50000 + Math.random() * 40000;
+  hintTimer = setTimeout(hintBand, 6000);
+}, 1000);
+$("hint").onclick = () => $("music").click();
+input.addEventListener("input", hintBand);
+$("music").addEventListener("pointerdown", e => e.preventDefault()); // mobile keyboard jaisa hai waisa rahe
+
+function muteDikhao() {
+  const b = $("mute"), naam = chup ? "Sound chalu karo" : "Sound band karo";
+  b.setAttribute("aria-pressed", chup); b.title = naam; b.setAttribute("aria-label", naam);
+}
+
 function bubble({ text, from, at, read }, isNew) {
   const el = document.createElement("div");
   el.append(text);
@@ -190,21 +300,31 @@ function typing() {
 
 async function ask(text, m, el, id) {
   const request = fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: text, session: id, user }) })
-    .then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.reply)
-    .catch(() => "Server so gaya hai. Do minute baad phir jagao.");
+    body: JSON.stringify({ message: text, session: id, user, baje: batana.splice(0) }) })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => ({ reply: "Server so gaya hai. Do minute baad phir jagao." }));
   await wait(300);
   if (store.id !== id) return;
   m.read = true; el.classList.add("read"); save();
-  const reply = await request;
+  const { reply, sound, gambhir } = await request;
+  if (gambhir) { hintBand(); hintAb = Date.now() + 600000; } // dukh ki baat par music ka hint nahi
   // Do hisse hon to do alag message, jaise log bhejte hain
-  for (const part of reply.split("\n\n")) {
+  const parts = reply.split("\n\n");
+  for (const [i, part] of parts.entries()) {
     if (store.id !== id) return;
     const stop = typing();
     await wait(Math.min(450 + part.length * 14, 1400));
     stop();
     if (store.id !== id) return;
-    say(part, "bot");
+    const s = i === parts.length - 1 ? sound : null;
+    const [, el] = say(part, "bot");
+    if (s) { // pehle jawaab padhne do, phir achanak
+      fetch(s.file).catch(() => {}); // pehle se mangwa lo
+      await wait(Math.min(500 + part.length * 16, 1700));
+      if (store.id !== id) return;
+      sun_liya(s.file);
+      bajao(s, el);
+    }
     await wait(150);
   }
 }
@@ -230,7 +350,9 @@ input.addEventListener("keydown", e => {
 $("send").addEventListener("pointerdown", e => e.preventDefault()); // mobile keyboard khula rahe
 chat.addEventListener("scroll", () => $("down").classList.toggle("show", !atBottom()), { passive: true });
 $("down").onclick = () => toBottom(true);
-$("clear").onclick = () => { store = fresh(); draw(); input.focus(); };
+$("mute").onclick = () => { chup = !chup; if (chup) ruko(); try { localStorage.setItem("faltu_chup", chup ? "1" : "0"); } catch {} muteDikhao(); };
+muteDikhao();
+$("clear").onclick = () => { ruko(); store = fresh(); draw(); input.focus(); };
 let bottom = true;
 chat.addEventListener("scroll", () => { bottom = atBottom(); }, { passive: true });
 new ResizeObserver(() => { if (bottom) toBottom(false); }).observe(chat);

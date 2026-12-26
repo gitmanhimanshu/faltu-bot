@@ -6,7 +6,9 @@ import threading
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
 
+import awaaz
 from engine import Session
 from yaad import Yaad, open_db
 
@@ -21,6 +23,8 @@ KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", "
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai
 WEB.update({"/funny-replies/" + f.stem: f for f in Path(__file__).with_name("web").glob("funny-replies/*.html")})
+KIND[".mp3"] = "audio/mpeg"
+WEB.update({"/sounds/" + f.name: f for f in awaaz.FILES.values()})
 NAHI_MILA = """<!DOCTYPE html><html lang="hi-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>404: yeh page bhaag gaya | Faltu Bot</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:#0f4c43;color:#fff;font:500 19px/1.5 system-ui,sans-serif}h1{margin:0;font-size:34px;line-height:1.15}p{margin:0;max-width:42ch}a{color:#ffc83d;padding:10px}</style>
 <img src="/logo.svg" alt="" width="88" height="88"><h1>404: yeh page bhaag gaya</h1><p>Udhaar maang liya hoga kisi ne. Ab wapas nahi aayega, humne try kar liya.</p><p><a href="/chat">Bot se chat karo</a> <a href="/funny-replies">Funny replies</a> <a href="/">Ghar chalo</a></p></html>""".encode()
@@ -42,12 +46,18 @@ def recent(store, key, make):
     return store[key]
 
 
-def answer(session_id, user, message):
+def answer(session_id, user, message, baje=()):
     with lock:
         yaad = recent(yaadein, user, lambda: Yaad(user, db))
         session = recent(sessions, (user, session_id), lambda: Session(yaad))
         session.yaad = yaad
-        return session.reply(message)
+        reply = session.reply(message)
+        awaaz.button_se_baje(session, baje)
+        maanga = session.raasta != "madad" and awaaz.maanga_kya(message)
+        sound = awaaz.awaaz(session, message, reply, maanga)
+        if maanga and sound:
+            reply = session.fresh(awaaz.LINES) or reply
+        return {"reply": reply, "sound": sound, "gambhir": awaaz.gambhir(session, message)}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -55,23 +65,25 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, bytes):
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header("Content-Type", kind if kind.startswith("image/") else kind + "; charset=utf-8")
-        if len(body) > 900 and not kind.startswith("image/") and "gzip" in self.headers.get("Accept-Encoding", ""):
+        self.send_header("Content-Type", kind if kind.startswith(("image/", "audio/")) else kind + "; charset=utf-8")
+        if len(body) > 900 and not kind.startswith(("image/", "audio/")) and "gzip" in self.headers.get("Accept-Encoding", ""):
             body = gzip.compress(body, 6)
             self.send_header("Content-Encoding", "gzip")
         self.send_header("Vary", "Accept-Encoding")
         if self.command != "POST" and status == 200:
-            self.send_header("Cache-Control", "public, max-age=86400" if kind.startswith("image/") else "no-cache")
+            self.send_header("Cache-Control", "public, max-age=86400" if kind.startswith("image/") else "public, max-age=300" if kind.startswith("audio/") else "no-cache")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
 
     def do_GET(self):
-        path = self.path.split("?")[0]
+        path = unquote(self.path.split("?")[0])
         page = PAGES.get(path)
         if page:
             self.send(200, page.read_bytes(), "text/html")
+        elif path == "/sounds.json":
+            self.send(200, awaaz.button_suchi())
         elif path in WEB:
             self.send(200, WEB[path].read_bytes(), KIND[WEB[path].suffix])
         elif self.path in REPORTS and REPORTS[self.path].exists():
@@ -96,11 +108,14 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             message, session_id = data["message"], data["session"]
             user = data.get("user", session_id)
+            baje = data.get("baje", [])
+            if not (isinstance(baje, list) and all(isinstance(b, str) for b in baje)):
+                raise ValueError
             if not (isinstance(message, str) and message.strip() and isinstance(session_id, str) and isinstance(user, str)):
                 raise ValueError
         except (ValueError, KeyError, TypeError):
             return self.send(400, {"error": "bad request"})
-        self.send(200, {"reply": answer(session_id[:64], user[:64], message)})
+        self.send(200, answer(session_id[:64], user[:64], message, baje[-50:]))
 
     def log_message(self, *args):
         pass
