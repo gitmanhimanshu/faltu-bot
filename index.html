@@ -237,7 +237,9 @@ new ResizeObserver(() => { if (bottom) toBottom(false); }).observe(chat);
 
 const CHIPS = ["Kya kar rahe ho?", "Mummy kya kar rahi hai?", "Papa kahan hai?", "Joke sunao", "I love you", "Meri shaadi kab hogi?", "Paise do", "Mere paas time nahi hai", "Tum sote ho kya?", "Bore ho raha hoon",
   "Kahani sunao", "Chai ya coffee?", "Main tumhe delete kar dunga", "Sabse aalsi kaun hai?", "Kal se gym pakka", "Tum kitna kamate ho?", "Mujhe crorepati banna hai", "Boss bahut chillata hai"];
-for (const q of CHIPS.sort(() => Math.random() - .5).slice(0, 9)) {
+const KHEL = ["Paheli poochho", "Mujhe roast karo", "Shayari sunao", "Aaj ka rashifal", "Filmi dialogue bolo", "Rap sunao", "Cricket commentary karo"];
+const mila = a => a.sort(() => Math.random() - .5);
+for (const q of [...mila(KHEL).slice(0, 4), ...mila(CHIPS).slice(0, 6)]) {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = q; b.onclick = () => send(q);
   $("chips").append(b);

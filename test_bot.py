@@ -523,3 +523,20 @@ for p, h in _html.items():
     for ld in _re.findall(r'ld\+json">(.*?)</script>', h, _re.S): _json.loads(ld)
     for link in _re.findall(r'href="(/[^"#?]*)', h): assert link in _sab, (p, link)
 print("SEO wale test bhi pass.")
+
+# farmaish: maangi hui cheez hi mile, aur paheli ka jawaab agle message par aaye
+import farmaish
+for q, i in (("shayari suna", "shayari"), ("ek mast shayari sunao yaar", "shayari"), ("dialogue bol", "dialogue"), ("mujhe roast kar", "roast"), ("rap suna", "rap"), ("aaj ka rashifal batao", "rashifal"),
+             ("ek gaali de", "gaali"), ("mere baare mein kuch bol", "mere"), ("koi muhavara bolo", "muhavara"), ("commentary kar", "commentary"), ("शायरी सुनाओ", "shayari")):
+    pool = next(l for p, l in farmaish.FARMAISH if i in p.pattern.split("(?:", 3)[3][:60])
+    for _ in range(5):
+        a = Session().reply(q); assert a in pool, (q, a)
+assert all(len(x) <= 110 for _, l in farmaish.FARMAISH for x in l) and all(len(l) == len(set(l)) >= 4 for _, l in farmaish.FARMAISH)
+for jawab in ("pata nahi", "aam", "mummy", "haan", "salary", "12"):
+    s = Session(); q = s.reply("paheli poochh"); assert q in farmaish.PAHELIYAN, q
+    a = s.reply(jawab); assert a.endswith(farmaish.PAHELIYAN[q]), (jawab, a)
+    q2 = s.reply("aur ek"); assert q2 in farmaish.PAHELIYAN and q2 != q, q2
+s = Session(); s.reply("paheli poochh"); s.reply("main marna chahta hoon"); assert s.raasta == "madad" 
+for q in ("mera sawaal ka jawaab do", "gym jana hai", "mummy ne gaali di", "papa ki tareef karo"):
+    s = Session(); a = s.reply(q); assert not s.paheli, (q, a)
+print("Farmaish wale test bhi pass.")

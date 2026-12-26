@@ -16,6 +16,7 @@ from palat import AUR_EK, find_palat
 from answers import ADDRESS, AGAIN, CARE, FALLBACK, INTENTS
 from duniya import AREAS, AUR, DHAANCHA, GAMBHEER, JAWAAB_SUNA, KYUN_BAAT, LOG_BAAT, PYAAR_SUNA, SIRF_AREA, SUNO, SUNO_BAAT
 from haalat import AAPSE, HAALAT, KRIYA, find_haalat
+from farmaish import GALAT, HAAR, MAAN_GAYA, PAHELIYAN, PAHELI_RE, SHABD, find_farmaish
 from log import DOBARA, DUKH, KYA, LINES, LOG, PATTERNS, PUKAAR, m as KOI
 from masala import MAST, MILESTONES, SCENES, WORDS
 from natak import ANDAAZ, CLASS, PADHAO, SCENE, SCENE_LOG, SCENE_SAB, UDHAAR, YAAD_DILA
@@ -427,7 +428,7 @@ STRONG = {"chuno", "khoya", "kharab", "sabse", "matlab", "chahiye", "karke_do", 
 ASLI = Counter(w for ps in SAWAAL.values() for p in ps for w in normalize(p).split())
 # haalat.py ke shabd sahi likhe hain, unhe mat badlo ("cancel" -> "cancer")
 SAHI = {k.lstrip("=") for groups, _ in HAALAT for g in groups for k in g}
-ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"})
+ASLI.update(set(AREA_WORDS) | set(LOG) | set(WORD_LINES) | VOCAB | {"suicide", "khudkushi", "hospital", "accident", "jeena", "marna", "maan", "mana"} | SHABD)
 
 
 def ek_galti(w):
@@ -440,7 +441,7 @@ def ek_galti(w):
 
 def samajh_aaya(text):
     area = find_area(text)
-    return bool(find_person(text) or find_intent(text) or area or find_choice(text) or find_shape(text) or find_baat(text, area)
+    return bool(find_farmaish(" ".join(normalize(text).split())) or find_person(text) or find_intent(text) or area or find_choice(text) or find_shape(text) or find_baat(text, area)
                 or find_word(text) or find_dhang(" ".join(normalize(text).split())) or solve_math(text) or find_name(text))
 
 
@@ -526,6 +527,7 @@ class Session:
     """Ek user ki yaad: kya bol chuke hain, kya kitni baar poochha gaya."""
 
     def __init__(self, yaad=None):
+        self.paheli, self.khel = None, False  # farmaish.py ki paheli
         self.palat, self.agli_shart = None, 0
         self.yaad = yaad if yaad is not None else Yaad()  # bol chuki lines, chat badalne par bhi
         self.seen = set()     # isi chat ke poore jawaab
@@ -736,6 +738,17 @@ class Session:
             person = None  # "mera koi dost nahi hai": dost ka joke nahi
 
         punch, self.punch = self.punch, None
+        # paheli chal rahi hai: yeh message uska jawaab hai
+        paheli, self.paheli = self.paheli, None
+        if paheli and len(plain.split()) < 8 and not self.sad(text) and not find_farmaish(plain) and not PAHELI_RE.fullmatch(plain):
+            self.raasta, self.khel = "palat", True
+            return random.choice(MAAN_GAYA if HAAR.fullmatch(plain) else GALAT) + " " + PAHELIYAN[paheli]
+        khel, self.khel = self.khel, False
+        if PAHELI_RE.fullmatch(plain) or khel and AUR_EK.fullmatch(plain) and "joke" not in plain:
+            self.paheli = self.fresh(list(PAHELIYAN))
+            if self.paheli:
+                self.raasta = "palat"
+                return self.paheli
         # user ne naya sawaal poochh liya to uska jawaab do, purana punch chhodo
         naya = punch and (len(plain.split()) > 2 and (HUKUM_RE.search(plain) or find_area(text)) and not self.kaksha and not SCENE_ME.fullmatch(plain) or find_dhang(plain) or (find_haalat(plain) and not KRIYA[find_haalat(plain)[0]]))
         if punch and not person and not naya and (SCENE_ME.fullmatch(plain) or (find_intent(text) in SCENE_OK or self.kaksha and find_intent(text) in {"study", "language"} and len(plain.split()) < 4) and question_type(text) == "other") and not self.sad(text) and not solve_math(text) and not find_name(text):
@@ -749,7 +762,7 @@ class Session:
         if line:
             self.raasta = "palat"
             return line
-        palat = find_palat(plain)
+        palat = find_farmaish(plain) or find_palat(plain)
         if AUR_EK.fullmatch(plain):
             if self.palat and "joke" not in plain:
                 palat = self.palat
