@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a352f">
+<title>Galat Jagah Laga: funny desi teer nishana game | Faltu Bot</title>
+<meta name="description" content="Teer kheencho, nishana lagao aur sabko uchhalo. Free funny archery game, download nahi karna.">
+<link rel="canonical" href="https://faltu.mimanasa.online/teer">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Faltu Bot"><meta property="og:url" content="https://faltu.mimanasa.online/teer">
+<meta property="og:title" content="Galat Jagah Laga"><meta property="og:description" content="Teer tumhare haath mein hai. Sharam ghar pe chhod do.">
+<meta property="og:image" content="https://faltu.mimanasa.online/teer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/khel.css">
+<style>.stil { display:grid; gap:6px; margin-top:10px; padding:0; list-style:none; } .stil b { color:var(--red); }</style>
+</head>
+<body>
+<canvas id="road" aria-label="Teer ka maidan. Ungli peeche kheencho aur chhodo. Keyboard: upar neeche nishana, daayein baayein raftaar, space se teer."></canvas>
+
+<div class="hud">
+  <div class="tag" id="tCoin"><i></i><span id="coin">0</span></div>
+  <div class="tag" id="tDoor"><span id="door">0 lage</span></div>
+  <div class="gap"></div>
+  <button class="ic" id="chup" aria-pressed="false" aria-label="Sound band karo"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  <button class="ic" id="ruk" aria-label="Game roko" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <a class="ic" id="ghar" href="/"><svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.500h4V20"/></svg><span>Home</span></a>
+</div>
+
+<div class="screen" id="menu"><div class="card">
+  <h1>Galat Jagah Laga</h1>
+  <p>Screen par ungli peeche kheencho, seedhi lakeer se nishana banao, chhod do. Teen teer khaali gaye to game khatam.</p>
+  <ul class="stil"><li><b>Sir par:</b> 3 point, aag lag jaati hai</li><li><b>Pet par:</b> 2 point, hawa nikalti hai</li><li><b>Kamar ke neeche:</b> 5 point, awaaz khud sun lena</li></ul>
+  <p class="q" id="qk">Teer kaun chalayega?</p>
+  <div class="log" id="log" role="group" aria-labelledby="qk"></div>
+  <p class="note">Teer ke aage rabar ka cup hai. Kisi ko chot nahi lagti, bas izzat jaati hai.</p>
+  <button class="big" id="shuru">Teer chalao!</button>
+</div></div>
+
+<div class="screen" id="ruka" hidden><div class="card">
+  <h2>Haath dukh gaya?</h2><p id="rukaLine"></p>
+  <button class="big" id="chalo">Phir nishana lagao</button>
+  <div class="links"><button id="menuJao">Teerandaaz badlo</button><a href="/">Home par jao</a></div>
+</div></div>
+
+<div class="screen" id="khatam" hidden><div class="card">
+  <h2 id="kTitle"></h2><p id="kLine" aria-live="polite"></p>
+  <div class="nums"><div><b id="kDoor"></b>point</div><div><b id="kCoin"></b>nishane</div><div><b id="kBest"></b>record</div></div>
+  <button class="big" id="phir">Phir se teer do</button>
+  <div class="links"><button id="kMenu">Teerandaaz badlo</button><button id="share">Dost ko chidhao</button><a href="/game">Bhaagne wala game</a><a href="/">Home par jao</a></div>
+</div></div>
+
+<script src="/kalakar.js" onerror="setTimeout(() => location.reload(), 1500)"></script>
+<script>
+/* ---------- Lines ---------- */
+const TAANE = { dean:["Attendance zero kar dunga!", "Mere cabin mein aana!", "Fine lagega, poore 500!", "Parents ko bulao apne!"], udhaar:["Pehle paise de, phir teer maar!", "Byaaj badh raha hai!", "Teer bhi udhaar ka hai kya?"], boss:["Yeh KPI mein nahi hai!", "Sunday ko aana padega!", "Isko mail mein likh ke do."],
+  bot:["404: nishana not found.", "Mujhe lagega bhi nahi.", "Main cloud mein hoon, bhai."], didi:["Pehle ek push-up maar ke dikha!", "Haath kaanp rahe hain tere.", "Protein kha, phir aana."], dulha:["Baraat nikal jaane de!", "Main already ghayal hoon.", "Sherwani kiraye ki hai!"],
+  chacha:["Mooch ko haath mat lagana!", "Hamare zamane mein teer bade hote the.", "Beta, padhai kar le."], pehelwan:["Chhota teer hai, bada la!", "Gudgudi mat kar.", "Langot sambhal ke, bhai!"] };
+const LAGA = { sir:["Dimaag pe laga. Khaali tha.", "Headshot! Andar se goonj aayi.", "Ab hisaab barabar, dimaag dono mein nahi.", "Sir pe cup chipak gaya. Naya fashion."],
+  kamar:["Galat jagah, sahi nishana!", "Ab do din khade hokar khayega.", "Kursi se dosti khatam.", "Doctor ko kaise batayega?", "Yeh dard hisaab mein likha jayega.", "Baithne ka plan cancel."],
+  pet:["Subah ke chhole bahar!", "Gas cylinder puncture!", "Khidki kholo koi!", "Pet halka, mahaul bhaari."], pair:["Langdi khelni thi kya?", "Ek joota shaheed.", "Ab ek taang pe attendance."], bike:["Puncture! Ab dhakka lagao.", "Bullet pe dent. Dil pe dent.", "Insurance waale has rahe hain."] };
+const CHOOK = thaila(["Hawa ko laga. Hawa theek hai.", "Arjun ko machhli dikhi thi. Tumhe kya dikha?", "Teer bhi sharma gaya.", "Padosi ki khidki bach gayi.", "Itna door to rishtedaar bhi nahi rehte.", "Teer ne resign kar diya."]);
+const ROKA = thaila(["Beech mein bhi dekho!", "Uski kya galti thi?", "Sir khula tha, wahan maarte."]), HASE = thaila(["Hahaha! Chashma pehen le!", "Itna bura nishana?", "Teri mummy behtar maarti hai chappal.", "Hawa to aayi, shukriya."]);
+const ANT = thaila(["Teer bhi thak gaye tumse.", "Dhanush wapas kar do, kiraye ka tha.", "Olympic wale phone nahi karenge.", "Saamne wala ab bhi has raha hai.", "Nishana aur career, dono chook gaye."]);
+const nayaTaana = Object.fromEntries(Object.entries(TAANE).map(([k, v]) => [k, thaila(v)])), nayaLaga = Object.fromEntries(Object.entries(LAGA).map(([k, v]) => [k, thaila(v)]));
+
+/* ---------- Awaaz: jagah ke hisaab se ---------- */
+const KAB = { sir:["/aag"], kamar:["/anime-ahh"], pet:["/fart"], combo:["/what-a-good-boy"] };
+const APNI = { sir:() => { sur(240, 900, .5, .2, "sawtooth"); sur(900, 260, .6, .2, "sawtooth", .5); }, kamar:() => { sur(420, 1150, .22, .2, "triangle"); sur(1150, 380, .5, .2, "triangle", .22); }, pet:() => { for (let i = 0; i < 7; i++) sur(120 - i * 7, 60, .09, .3, "sawtooth", i * .08); }, combo:() => [523, 659, 784, 1047].forEach((f, i) => sur(f, f, .16, .16, "square", i * .1)) };
+function bajao(kab) { if (chup || !ctx) return; const f = awaazein(kab)[0]; if (f) clip(f, 3.2); else APNI[kab](); }
+
+/* ---------- Haalat ---------- */
+const NISHANE = [...LOG.filter(l => l.id !== "beta"), PEECHE[0], PEECHE[1]]; // Sharma ji ka beta sirf teer chalata hai, nishana nahi banta
+const POINT = { sir:3, kamar:5, pet:2, pair:1, bike:1 };
+const G = { haal:"menu", t:0, scroll:0, y:0, zoom:1, hila:0, bajaye:[], dhool:[], likha:[] };
+let kaun = LOG.find(l => l.id === yaad.get("teerandaaz")) || LOG.find(l => l.id === "beta");
+const khiladiX = () => clamp(VW * .15, 74, 150);
+naap(); { const purana = naap; naap = () => { const v = VW; purana(); if (G.T) { const k = VW / v; G.T.x *= k; G.T.ghar *= k; if (G.rok) G.rok.x *= k; for (const o of G.gade) o.x *= k; } }; } // phone ghumane par sab apni jagah
+const AY = 58; // teer kis unchai se nikalta hai
+function nayaKhel() {
+  Object.assign(G, { haal:"khel", t:0, jaan:3, coin:0, lage:0, lagatar:0, sabse:0, a:.5, p:.45, on:0, teer:null, gade:[], dhool:[], likha:[], bol:null, kaha:null, T:null, rok:null, slow:0, hila:0, baad:0, ant:0, mood:"", moodT:0, bajaye:[], pichhle:[], dT:0 });
+  bolo("Peeche kheencho, chhod do!", 3); nayaNishana();
+}
+function bolo(t, d = 2) { G.bol = { t, k:G.t + d, s:G.t }; }
+function kaho(t, d = 2) { G.kaha = { t, k:G.t + d }; }
+function nayaNishana() {
+  const n = G.lage, log = NISHANE.filter(l => l.id !== kaun.id && !G.pichhle.includes(l.id)), dean = log.find(l => l.id === "dean");
+  const L = dean && (!n || Math.random() < .4) ? dean : pick(log); G.pichhle = [...G.pichhle, L.id].slice(-2);
+  const lo = PX + Math.min(210, VW * .36), hi = VW - 46, x = n < 2 ? lo + (hi - lo) * .35 : rnd(lo + (hi - lo) * Math.min(.45, n * .04), hi);
+  const bike = L.id === "dean" && n > 3 && Math.random() < .5, chaal = bike ? "chal" : n < 3 ? "khada" : pick(n < 6 ? ["khada", "chal"] : ["khada", "chal", "chal", "kood", "kood"]);
+  G.T = { L, x:VW + 70, ghar:x, y:0, vy:0, haal:"aa", t:0, dir:-1, chaal, bike:bike ? 1 : 0, raftaar:bike ? 140 + Math.min(120, n * 7) : 50 + Math.min(150, n * 9), lamba:Math.min(bike ? 170 : 90, (hi - lo) / 2), chipke:[], a:0, kab:1 };
+  G.rok = null; const d = x - PX; // beech mein sirf neechi cheezein: teer seedha jaata hai, isliye sir hamesha khula rahe
+  if (n > 5 && d > 280 && Math.random() < .4) { const kism = pick(["bhains", "cone", "scooter"]); G.rok = { kism, x:PX + d * rnd(.4, .52), w:CHEEZ[kism].w, h:CHEEZ[kism].h, y0:0, rang:pick(RANG), a:0 }; }
+}
+
+/* ---------- Teer ---------- */
+const raftaar = p => 620 + 780 * p; // teer bilkul seedha jaata hai; zyada kheencho to tez
+function chhodo() {
+  if (G.haal !== "khel" || G.teer || G.ant || G.jaan <= 0) return; const v = raftaar(G.p);
+  G.teer = { x:PX + 8 + Math.cos(G.a) * 34, y:AY + Math.sin(G.a) * 34, vx:Math.cos(G.a) * v, vy:Math.sin(G.a) * v, a:G.a }; sur(190, 620, .09, .16, "triangle"); sur(900, 200, .16, .05, "sawtooth", .02); G.taan = 1;
+}
+function kahanLaga(T, x, y) { // x, y: teer ki nok. Jism ke hisse upar se neeche
+  const dx = x - T.x + (T.bike ? 9 * T.dir : 0), h = y - T.y; if (h < -6 || h > 118 || Math.abs(dx) > 60) return null;
+  if (Math.hypot(dx, h - 85) < 27) return "sir";
+  if (Math.abs(dx) < 17 && h >= 43 && h < 68) return "pet";
+  if (Math.abs(dx) < 17 && h >= (T.bike ? 24 : 13) && h < 43) return "kamar"; // kamar ke neeche, pairon ke upar
+  if (T.bike && Math.abs(dx) < 46 && h < 40) return "bike";
+  return Math.abs(dx) < 20 && h < 13 && !T.bike ? "pair" : null;
+}
+function laga(T, jagah) {
+  const o = G.teer; T.chipke.push({ dx:o.x - T.x, h:o.y - T.y, a:o.a }); G.teer = null; T.haal = "laga"; T.t = 0; T.jagah = jagah; G.kaha = null;
+  G.lage++; G.lagatar++; G.sabse = Math.max(G.sabse, G.lagatar); const extra = G.lagatar >= 3 ? G.lagatar - 2 : 0, n = POINT[jagah] + Math.min(5, extra); G.coin += n; likho("+" + n, T.x, T.y + 134);
+  for (let i = 0; i < (calm ? 3 : 10); i++) G.dhool.push({ x:o.x, y:o.y, vx:rnd(-150, 150), vy:rnd(-20, 240), a:0, r:rnd(2, 5), col:pick(["#ffc83d", "#fff6c9", "#f0772b"]) });
+  sur(150, 60, .12, .3, "triangle"); G.slow = calm ? 0 : jagah === "kamar" || jagah === "sir" ? .5 : .2; G.hila = calm ? 0 : .22; bolo(nayaLaga[jagah](), 2.3); G.mood = "khush"; G.moodT = 1.6;
+  if (KAB[jagah]) bajao(jagah); else [330, 262, 330].forEach((f, i) => sur(f, f * 1.5, .09, .14, "square", i * .1));
+  if (jagah === "kamar") T.vy = 560; if (jagah === "pair") T.vy = 260;
+  if (G.lagatar % 3 === 0) { G.baad = 1.9; if (G.jaan < 3 && G.lagatar % 6 === 0) G.jaan++; }
+  if (navigator.vibrate) try { navigator.vibrate(jagah === "kamar" ? [60, 40, 90] : 50); } catch {}
+}
+function chooka(kahan) { // kahan: "zameen", "rok" ya "bahar"
+  const o = G.teer; G.teer = null; if (kahan !== "bahar") { G.gade.push({ x:o.x, y:Math.max(0, o.y), a:o.a, rok:kahan === "rok" }); if (G.gade.length > 14) G.gade.shift(); dhool(o.x, Math.max(2, o.y), 5); sur(130, 70, .1, .2, "triangle"); }
+  G.lagatar = 0; G.jaan--; bolo(kahan === "rok" ? ROKA() : CHOOK(), 2.2); if (G.T.haal === "khada") { kaho(HASE(), 2.2); G.T.hase = 1.6; } G.mood = "hit"; G.moodT = .9; sur(330, 130, .4, .12, "sawtooth", .1);
+  if (G.jaan <= 0) G.ant = 1.7;
+}
+function step(dt) {
+  G.t += dt; if (G.haal === "menu") { G.scroll += 60 * dt; return; }
+  if (G.slow > 0) { G.slow -= dt; dt *= .3; }
+  G.dhool = G.dhool.filter(p => { p.a += dt; p.x += p.vx * dt; p.y = Math.max(0, p.y + p.vy * dt); p.vy -= p.l ? 0 : 700 * dt; return p.a < (p.l || .6); }); G.likha = G.likha.filter(p => (p.a += dt, p.y += 60 * dt, p.a < 1));
+  G.hila = Math.max(0, G.hila - dt); if ((G.moodT -= dt) <= 0) G.mood = ""; G.taan = Math.max(0, (G.taan || 0) - dt * 5);
+  if (G.baad > 0 && (G.baad -= dt) <= 0) { bajao("combo"); bolo(G.lagatar + " lagataar! Shabash, beta.", 2.2); }
+  if (G.ant > 0 && (G.ant -= dt) <= 0) return khatam();
+  if (pakad && G.on) { const k = 1 - Math.exp(-dt * 30); G.a += (G.za - G.a) * k; G.p += (G.zp - G.p) * k; } // lakeer jhatke se nahi, phisal kar ghoomti hai
+  const T = G.T; T.t += dt;
+  if (T.haal === "aa") { T.x -= Math.max(120, (T.x - T.ghar) * 3.4) * dt; if (T.x <= T.ghar) { T.x = T.ghar; T.haal = "khada"; T.t = 0; } }
+  if (T.haal === "khada") {
+    if (T.chaal === "chal") { T.x += T.dir * T.raftaar * dt; const a = Math.max(PX + 150, T.ghar - T.lamba), b = Math.min(VW - 44, T.ghar + T.lamba); if (T.x < a) T.dir = 1; if (T.x > b) T.dir = -1; T.x = clamp(T.x, a - 4, b + 4); }
+    if (T.chaal === "kood" && T.y <= 0 && T.t > T.kab) { T.vy = 560; T.kab = T.t + rnd(1, 1.7); }
+    if ((T.taana = (T.taana == null ? .5 : T.taana) - dt) < 0) { T.taana = rnd(5, 8); kaho(nayaTaana[T.L.id](), 2.4); } T.hase = Math.max(0, (T.hase || 0) - dt);
+  }
+  if (T.haal === "laga") {
+    if (T.jagah === "pet" && T.t < 1.1 && G.dhool.length < 80) G.dhool.push({ x:T.x + 16, y:T.y + 34, vx:rnd(60, 190), vy:rnd(-20, 40), a:0, l:.9, r:rnd(4, 8), col:pick(["#c9d49a", "#dfe5c0", "#a9b57c"]) });
+    if (T.jagah === "kamar" && T.y <= 0 && T.vy <= 0 && T.t < 1.2) T.vy = 330; if (T.jagah === "pair" && T.y <= 0 && T.vy <= 0 && T.t < 1.3) T.vy = 210;
+    if (T.jagah === "sir") T.a = Math.sin(T.t * 9) * .16; if (T.jagah === "bike") T.a = Math.min(.12, T.t);
+    if (T.t > 1.5) { T.haal = "jaa"; T.t = 0; T.a = 0; T.dir = 1; }
+  }
+  if (T.vy || T.y > 0) { T.vy -= 1700 * dt; T.y += T.vy * dt; if (T.y <= 0) { T.y = 0; T.vy = 0; dhool(T.x, 0, 3); } }
+  if (T.haal === "jaa") { const v = Math.min(640, 260 + T.t * 900); T.x += v * dt * .8; const s = 330 * dt; G.scroll += s; for (const o of G.gade) o.x -= s; G.gade = G.gade.filter(o => o.x > -60 && !o.rok); if (G.rok) G.rok.x -= s * 2.4; if (T.x > VW + 90 && T.t > .55 && (!G.rok || G.rok.x < -120 || T.t > 1.1)) nayaNishana(); }
+  if (G.kaha && G.t > G.kaha.k) G.kaha = null;
+  const o = G.teer; if (!o) return;
+  for (let i = 0; i < 4 && G.teer; i++) { const d = dt / 4; o.x += o.vx * d; o.y += o.vy * d;
+    const j = (T.haal === "khada" || T.haal === "aa") && kahanLaga(T, o.x, o.y); if (j) return laga(T, j);
+    if (G.rok && Math.abs(o.x - G.rok.x) < G.rok.w / 2 - 3 && o.y < G.rok.h - 4 && o.y > 0) return chooka("rok");
+    if (o.y <= 0) return chooka("zameen"); if (o.x > VW + 60 || o.x < -60 || o.y > ZY + 70) return chooka("bahar"); }
+}
+
+/* ---------- Drawing ---------- */
+function teerBanao(k, x, y, a, lamba = 46) { // x, y: nok. Aage rabar ka cup
+  k.save(); k.translate(x, y); k.rotate(-a); rekha(k, [[-lamba, 0], [-5, 0]], 3.4, "#7a4a24"); rekha(k, [[-lamba + 1, -.8], [-6, -.8]], 1.1, "#c08a55");
+  k.fillStyle = "#d2301c"; k.beginPath(); k.moveTo(-8, -3); k.quadraticCurveTo(-2, -4, 1, -8); k.lineTo(3, -8); k.lineTo(3, 8); k.lineTo(1, 8); k.quadraticCurveTo(-2, 4, -8, 3); k.fill();
+  for (const u of [-1, 1]) { k.fillStyle = u < 0 ? "#ffc83d" : "#e2822f"; k.beginPath(); k.moveTo(-lamba + 15, 0); k.lineTo(-lamba + 7, 7 * u); k.lineTo(-lamba - 5, 7 * u); k.lineTo(-lamba + 2, 0); k.fill(); } k.restore();
+}
+function teerandaaz() {
+  const chalta = G.T.haal === "jaa", L = kaun, kheench = G.on ? 8 + G.p * 24 : G.teer || G.taan ? 0 : 9, bazu = L.robot ? "#2a2f2d" : L.shirt;
+  saaya(PX, 34, .6); at(PX, 0, () => {
+    insaan(c, L, chalta ? G.scroll / 24 : 0, { mood:G.mood, img:face, haath:0 }); c.translate(8, -AY); c.rotate(-G.a);
+    const thar = G.taan ? Math.sin(G.t * 90) * 3 * G.taan : 0; rekha(c, [[-6, 2], [-kheench * .5 - 8, 9], [-kheench + 4, 1]], 8, shade(bazu, -.25)); gol(c, -kheench + 4, 0, 5, L.skin);
+    c.strokeStyle = "#f3ecdc"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(20, -37); c.lineTo(20 - (kheench ? kheench * .9 + 4 : 0) + thar, 0); c.lineTo(20, 37); c.stroke();
+    if (!G.teer && G.jaan > 0) teerBanao(c, 46 - kheench, 0, 0, 44);
+    c.strokeStyle = "#5a3517"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(20, -38); c.quadraticCurveTo(44, -22, 36, 0); c.quadraticCurveTo(44, 22, 20, 38); c.stroke(); c.strokeStyle = "#a0672f"; c.lineWidth = 2.4; c.stroke();
+    rekha(c, [[-4, 0], [18, 3], [35, 0]], 8, bazu); gol(c, 36, 0, 5.5, L.skin);
+  });
+}
+function nishanaBanao(T) {
+  const chalta = T.haal === "aa" || T.haal === "jaa" || T.haal === "khada" && T.chaal === "chal", hit = T.haal === "laga", mood = hit || T.haal === "jaa" ? "hit" : T.hase > 0 ? "khush" : "";
+  saaya(T.x, (T.bike ? 50 : 32) - Math.min(14, T.y * .1), .6); at(T.x, -T.y, () => { c.rotate(T.a); c.save(); c.scale(T.dir, 1);
+    if (hit && T.jagah === "pet") c.transform(1, 0, .12 * Math.sin(T.t * 14), 1, 0, 0);
+    insaan(c, { ...T.L, haath:0 }, chalta ? T.x / 17 * T.dir : 0, { mood, hawa:T.y > 4, bike:T.bike }); c.restore(); for (const o of T.chipke) teerBanao(c, o.dx + Math.cos(o.a) * 4, -o.h - Math.sin(o.a) * -4, o.a); });
+}
+function lakeer(x, y, a, l, mota, rang, dhundh) { // ek seedhi, chikni lakeer jo aage jaakar ghul jaati hai
+  const X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l, g = c.createLinearGradient(x, -y, X, -Y); g.addColorStop(0, `rgba(${rang},${dhundh})`); g.addColorStop(.6, `rgba(${rang},${dhundh * .8})`); g.addColorStop(1, `rgba(${rang},0)`);
+  c.strokeStyle = g; c.lineWidth = mota; c.lineCap = "round"; c.beginPath(); c.moveTo(x, -y); c.lineTo(X, -Y); c.stroke();
+}
+function rasta() { // nishane ki lakeer: teer theek isi par jaata hai. Jaise jaise aage badho, chhoti hoti jaati hai
+  if (!G.on || G.teer) return; const x = PX + 8 + Math.cos(G.a) * 50, y = AY + Math.sin(G.a) * 50; let l = VW * Math.max(.4, 1.05 - G.lage * .045); if (G.a < 0) l = Math.min(l, y / -Math.sin(G.a));
+  lakeer(x, y, G.a, l, 7, "10,53,47", .5); lakeer(x, y, G.a, l, 3.6, "255,255,255", 1);
+}
+function draw() {
+  if (!bhoomi() || !G.T) { c.restore(); return c.restore(); }
+  const T = G.T, r = G.rok;
+  for (const o of G.gade) if (!o.rok) teerBanao(c, o.x, -o.y, o.a);
+  if (r) { saaya(r.x, r.w * .62, .6); motai(r); at(r.x, 0, () => banaCheez(c, r)); } for (const o of G.gade) if (o.rok) teerBanao(c, o.x, -o.y, o.a);
+  nishanaBanao(T); teerandaaz(); rasta(); if (G.teer) { const o = G.teer, l = Math.min(110, Math.hypot(o.x - PX - 8, o.y - AY) - 80); if (l > 4) lakeer(o.x - Math.cos(o.a) * 46, o.y - Math.sin(o.a) * 46, o.a + Math.PI, l, 5, "255,255,255", .7); teerBanao(c, o.x, -o.y, o.a); if (o.y > ZY - 6) { c.fillStyle = "#b92d1c"; c.beginPath(); c.moveTo(o.x, -ZY + 8); c.lineTo(o.x - 9, -ZY + 24); c.lineTo(o.x + 9, -ZY + 24); c.fill(); } }
+  asar(); c.restore(); c.restore();
+  if (G.kaha && T.haal === "khada") { c.font = '700 20px "Baloo 2", system-ui, sans-serif'; const w = c.measureText(G.kaha.t).width + 26, x = clamp(T.x, w / 2 + 8, VW - w / 2 - 8), y = ZY - T.y - 148; c.fillStyle = "#fff"; c.beginPath(); c.moveTo(T.x - 9, y + 14); c.lineTo(T.x, y + 31); c.lineTo(T.x + 9, y + 14); c.fill(); dabba(c, x - w / 2, y - 18, w, 36, 12, "#fff"); lekh(c, G.kaha.t, x, y + 2, 20, "#1d2b27"); }
+  if (!DEMO) { dil(); }
+  if (G.bol && G.t < G.bol.k) parda(G.bol.t, G.t - G.bol.s);
+}
+function ankDikhao() { if ($("coin").textContent != (G.coin || 0)) $("coin").textContent = G.coin || 0; const d = (G.lage || 0) + " lage"; if ($("door").textContent !== d) $("door").textContent = d; }
+
+/* ---------- Demo: landing page par khud nishana lagata hai ---------- */
+function hal(tx, ty) { return Math.atan2(ty - AY, tx - PX - 8); }
+function kahanHoga(T, t) { let x = T.x, d = T.dir; const a = Math.max(PX + 150, T.ghar - T.lamba), b = Math.min(VW - 44, T.ghar + T.lamba); if (T.chaal === "chal") for (; t > 0; t -= .0125) { x += d * T.raftaar * .0125; if (x < a) d = 1; if (x > b) d = -1; } return x; }
+function demoKhelo() {
+  G.jaan = 3; if (G.t > 150) nayaKhel(); const T = G.T; if (G.teer || T.haal !== "khada") { G.on = 0; G.dT = 0; return; }
+  if (!G.dT) { G.dT = .001; G.dH = pick([84, 84, 54, 29, 29]); } G.dT += aam; const h = { p:.7, a:0 }, k = clamp((G.dT - .35) / .75, 0, 1);
+  for (let i = 0, x = T.x; i < 4; i++) { const y = G.rok ? 84 : G.dH; h.a = hal(x, y); x = kahanHoga(T, Math.max(0, (Math.hypot(x - PX - 8, y - AY) - 34) / raftaar(h.p))); }
+  if (G.dT > .35) { G.on = 1; G.a += (h.a - G.a) * (k < 1 ? .12 : 1); G.p += (h.p - G.p) * (k < 1 ? .12 : 1); } if (G.dT > 1.35 && T.y <= 0) { G.a = h.a; G.p = h.p; chhodo(); G.on = 0; }
+}
+
+/* ---------- Chalana ---------- */
+requestAnimationFrame(frame);
+function dikhao(id) { for (const s of ["menu", "ruka", "khatam"]) $(s).hidden = s !== id; $("ruk").hidden = !!id; $("tCoin").hidden = $("tDoor").hidden = id === "menu"; if (id) { const b = $(id).querySelector(".big"); if (b && matchMedia("(hover:hover)").matches) b.focus({ preventScroll:true }); $(id).scrollTop = 0; } else document.activeElement && document.activeElement.blur(); }
+function shuru() { jagao(); bandKaro(); if (ctx) Object.keys(KAB).flatMap(awaazein).forEach(lao); nayaKhel(); dikhao(null); }
+function roko() { if (DEMO || G.haal !== "khel") return; G.haal = "ruka"; G.on = 0; if (ctx) ctx.suspend(); $("rukaLine").textContent = pick(["Saamne wala bhi chai peene gaya hai.", "Woh wahin khada hai. Bhaagega nahi, ego hai."]); dikhao("ruka"); }
+function chalo() { G.haal = "khel"; jagao(); dikhao(null); }
+function menu() { bandKaro(); G.haal = "menu"; jagao(); dikhao("menu"); }
+function khatam() {
+  G.haal = "khatam"; G.on = 0; const best = +yaad.get("teer_record") || 0, naya = G.coin > best; if (naya) yaad.set("teer_record", G.coin);
+  $("kTitle").textContent = naya && best ? "Naya record!" : "Teer khatam"; $("kLine").textContent = ANT(); $("kDoor").textContent = G.coin; $("kCoin").textContent = G.lage; $("kBest").textContent = Math.max(G.coin, best); dikhao("khatam"); bandKaro();
+  [392, 370, 349, 262].forEach((f, i) => sur(f, f * .96, i == 3 ? .7 : .26, .18, "sawtooth", i * .28));
+}
+let pakad = null;
+cv.addEventListener("pointerdown", e => { e.preventDefault(); jagao(); if (G.haal !== "khel" || pakad) return; try { cv.setPointerCapture(e.pointerId); } catch {} pakad = { id:e.pointerId, x:e.clientX, y:e.clientY, d:0 }; });
+cv.addEventListener("pointermove", e => { if (!pakad || e.pointerId !== pakad.id || G.haal !== "khel") return; const dx = (pakad.x - e.clientX) / S, dy = (e.clientY - pakad.y) / S, d = pakad.d = Math.hypot(dx, dy); G.on = d > 16 ? 1 : 0; if (G.on) { G.za = clamp(dx < 0 && dy < 0 ? -.4 : Math.atan2(dy, dx), -.4, 1.45); G.zp = clamp((d - 16) / 165, 0, 1); } });
+const uthao = e => { if (!pakad || e.pointerId !== pakad.id) return; const chala = G.on && e.type === "pointerup"; pakad = null; G.on = 0; if (chala) { G.a = G.za; G.p = G.zp; chhodo(); } }; cv.addEventListener("pointerup", uthao); cv.addEventListener("pointercancel", uthao);
+addEventListener("pointerdown", jagao);
+addEventListener("keydown", e => {
+  jagao(); if (G.haal === "khel") { const k = { ArrowUp:["a", .035], ArrowDown:["a", -.035], ArrowRight:["p", .025], ArrowLeft:["p", -.025] }[e.key];
+    if (k) { e.preventDefault(); G.on = 1; G[k[0]] = k[0] === "a" ? clamp(G.a + k[1], -.4, 1.45) : clamp(G.p + k[1], 0, 1); } if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) { G.on = 0; chhodo(); } } }
+  if (["p", "P", "Escape"].includes(e.key)) { if (G.haal === "khel") roko(); else if (G.haal === "ruka") chalo(); }
+});
+addEventListener("contextmenu", e => { if (e.target === cv) e.preventDefault(); }); document.addEventListener("visibilitychange", () => { if (document.hidden) roko(); }); addEventListener("blur", roko);
+$("shuru").onclick = $("phir").onclick = shuru; $("ruk").onclick = roko; $("chalo").onclick = chalo; $("menuJao").onclick = $("kMenu").onclick = menu;
+$("share").onclick = async e => {
+  const b = e.currentTarget, text = `Maine ${G.lage} logon ko teer maara, ${G.coin} point. Tumse na ho payega: https://faltu.mimanasa.online/teer`;
+  try { if (navigator.share) return void await navigator.share({ text }); await navigator.clipboard.writeText(text); b.textContent = "Copy ho gaya, bhej do"; } catch (x) { if (x.name !== "AbortError") b.textContent = "Copy nahi hua"; } setTimeout(() => { b.textContent = "Dost ko chidhao"; }, 2500);
+};
+function menuBanao() {
+  $("log").replaceChildren(...[...LOG].sort((a, b) => (b.id === "beta") - (a.id === "beta")).map(L => { const b = document.createElement("button"), k = document.createElement("canvas"), x = k.getContext("2d"); k.width = 156; k.height = 188; b.type = "button"; b.setAttribute("aria-pressed", L === kaun);
+    x.scale(1.36, 1.36); x.translate(56, 133); insaan(x, L, .9, { mood:"", img:face }); b.append(k, L.naam); b.onclick = () => { kaun = L; yaad.set("teerandaaz", L.id); for (const n of $("log").children) n.setAttribute("aria-pressed", n === b); }; return b; }));
+}
+menuBanao(); faceLagao(yaad.get("face")); dikhao("menu"); document.fonts && document.fonts.load('400 20px "Bungee"').catch(() => {});
+if (DEMO) { for (const b of document.querySelectorAll(".hud")) b.hidden = true; nayaKhel(); G.bol = null; dikhao(null); addEventListener("message", e => { if (e.origin === location.origin && e.data && "ruko" in e.data) demoRuka = !!e.data.ruko; }); }
+</script>
+</body>
+</html>

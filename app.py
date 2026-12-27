@@ -14,12 +14,12 @@ from yaad import Yaad, open_db
 
 PORT = int(os.environ.get("PORT", 8000))
 PAGES = {"/": Path(__file__).with_name("landing.html"), "/chat": Path(__file__).with_name("index.html"),
-         "/game": Path(__file__).with_name("game.html")}
+         "/game": Path(__file__).with_name("game.html"), "/teer": Path(__file__).with_name("teer.html")}
 REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_test.py banata hai
            "/lakh": Path(__file__).with_name("lakh_report.html"),    # lakh_test.py banata hai
            "/users": Path(__file__).with_name("user_report.html")}   # user_test.py banata hai
 # Google verification, sitemap, llms.txt, icon: web/ ki har file seedha / par milti hai
-KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".js": "text/javascript", ".css": "text/css",
         ".ico": "image/x-icon", ".webmanifest": "application/manifest+json"}
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai
@@ -30,6 +30,15 @@ NAHI_MILA = """<!DOCTYPE html><html lang="hi-Latn"><meta charset="utf-8"><meta n
 <title>404: yeh page bhaag gaya | Faltu Bot</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:#0f4c43;color:#fff;font:500 19px/1.5 system-ui,sans-serif}h1{margin:0;font-size:34px;line-height:1.15}p{margin:0;max-width:42ch}a{color:#ffc83d;padding:10px}</style>
 <img src="/logo.svg" alt="" width="88" height="88"><h1>404: yeh page bhaag gaya</h1><p>Udhaar maang liya hoga kisi ne. Ab wapas nahi aayega, humne try kar liya.</p><p><a href="/chat">Bot se chat karo</a> <a href="/funny-replies">Funny replies</a> <a href="/">Ghar chalo</a></p></html>""".encode()
 MAX_SESSIONS = 1000
+
+
+def naya_pata(html):
+    """kalakar.js aur khel.css din bhar cache mein rehte hain; badalte hi naya ?v= lag jaata hai, purana kabhi nahi chalta."""
+    for naam in ("/kalakar.js", "/khel.css"):
+        html = html.replace(f'"{naam}"'.encode(), f'"{naam}?v={WEB[naam].stat().st_mtime_ns // 10**6}"'.encode())
+    return html
+
+
 YAAD_FILE = os.environ.get("YAAD", Path(__file__).with_name("yaad.db"))
 
 sessions = OrderedDict()
@@ -72,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Encoding", "gzip")
         self.send_header("Vary", "Accept-Encoding")
         if self.command != "POST" and status == 200:
-            self.send_header("Cache-Control", "public, max-age=86400" if kind.startswith("image/") else "public, max-age=300" if kind.startswith("audio/") else "no-cache")
+            self.send_header("Cache-Control", "public, max-age=86400" if kind.startswith("image/") or kind in ("text/javascript", "text/css") else "public, max-age=300" if kind.startswith("audio/") else "no-cache")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
@@ -82,7 +91,7 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(self.path.split("?")[0])
         page = PAGES.get(path)
         if page:
-            self.send(200, page.read_bytes(), "text/html")
+            self.send(200, naya_pata(page.read_bytes()), "text/html")
         elif path == "/sounds.json":
             self.send(200, awaaz.button_suchi())
         elif path in WEB:
@@ -123,6 +132,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    ThreadingHTTPServer.request_queue_size = 64  # ek page kai file ek saath maangta hai
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Faltu Bot taiyaar hai: http://localhost:{PORT}  (band karne ke liye Ctrl+C)", flush=True)
     try:

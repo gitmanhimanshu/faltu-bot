@@ -82,6 +82,7 @@ CSS = """  :root { --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3
   h2 { font-size:clamp(22px, 4.6vw, 31px); } h2 small { font:500 18px "Baloo 2", system-ui, sans-serif; color:var(--mute); white-space:nowrap; }
   header { background:var(--green); color:#fff; padding:18px 0 36px; }
   .home { display:inline-flex; align-items:center; gap:10px; min-height:48px; margin-bottom:22px; color:#fff; text-decoration:none; font-weight:700; }
+  header .wrap { position:relative; } .ghar { position:absolute; top:2px; right:20px; min-height:44px; display:inline-flex; align-items:center; gap:7px; padding:0 14px 0 11px; border-radius:10px; background:#ffffff1f; color:#fff; font-weight:700; text-decoration:none; } .ghar:hover { background:#ffffff33; } .ghar svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   header p { margin-top:14px; max-width:60ch; }
   nav { display:flex; flex-wrap:wrap; gap:8px; padding-block:24px 0; }
   nav a { display:inline-flex; align-items:center; min-height:44px; padding:2px 16px; border:2px solid var(--line); border-radius:9px; background:var(--paper); color:var(--ink); text-decoration:none; font-size:16px; }
@@ -150,6 +151,7 @@ def page(path, title, desc, h1, intro, body, ld, crumb=""):
 <body>
 <header><div class="wrap">
   <a class="home" href="/"><img src="/logo.svg" alt="" width="44" height="44">Faltu Bot</a>
+  <a class="ghar" href="/"><svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.500h4V20"/></svg>Home</a>
   {crumb}<h1>{h1}</h1>
   <p>{intro}</p>
 </div></header>
@@ -211,7 +213,7 @@ def main():
     for path, text in out.items():
         (WEB / (path[1:] + ".html")).write_text(text, encoding="utf-8", newline="\n")
     aaj = date.today()
-    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod></url>\n" for p in ["/", "/chat", *sorted(out)])
+    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod></url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + urls + "</urlset>\n", encoding="utf-8", newline="\n")
     print(sum(len(jokes(j)) for *_, j in LIST), "jawaab,", len(out), "page")
