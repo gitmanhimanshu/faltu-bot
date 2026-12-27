@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a352f">
-<title>Bhaag, Udhaar Aaya: funny desi running game | Faltu Bot</title>
-<meta name="description" content="Kood ke gaadi se bacho, coin looto aur udhaar wale se bhaago. Cartoon par apna face lagao. Free game, download nahi karna.">
+<title>Bhaag, Udhaar Aaya: free funny running game online</title>
+<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="Free funny running game Hindi mein: gaadi se bacho, coin looto, rocket par udo aur udhaar wale se bhaago. Mobile par chalta hai, download nahi karna.">
 <link rel="canonical" href="https://faltu.mimanasa.online/game">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
@@ -15,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/khel.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "WebApplication"], "name": "Bhaag, Udhaar Aaya", "url": "https://faltu.mimanasa.online/game", "image": "https://faltu.mimanasa.online/game.jpg", "description": "Free funny running game Hindi mein: gaadi se bacho, coin looto, rocket par udo aur udhaar wale se bhaago. Mobile par chalta hai, download nahi karna.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": "Web browser", "genre": "Endless runner", "inLanguage": "hi-Latn", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "@id": "https://faltu.mimanasa.online/#dev", "name": "Himanshu Yadav"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Faltu Bot", "item": "https://faltu.mimanasa.online/"}, {"@type": "ListItem", "position": 2, "name": "Bhaag, Udhaar Aaya", "item": "https://faltu.mimanasa.online/game"}]}]}</script>
 </head>
 <body>
 <canvas id="road" aria-label="Game ka road. Koodne ke liye tap karo ya space dabao."></canvas>
@@ -30,7 +32,7 @@
 
 <div class="screen" id="menu"><div class="card">
   <h1>Bhaag, Udhaar Aaya</h1>
-  <p>Tap karke koodo, hawa mein dobara tap karke aur upar. Rocket par udte waqt saamne se jahaz aaye to tap karke uske upar se niklo. Teen baar thuke to pakde gaye.</p>
+  <p>Tap karke koodo, hawa mein dobara tap karke aur upar. Rocket mile to udo, wahan tap karke upar wale coin lo. Teen baar thuke to pakde gaye.</p>
   <p class="q" id="qk">Kaun bhaagega?</p>
   <div class="log" id="log" role="group" aria-labelledby="qk"></div>
   <p class="q">Cartoon par apna face</p>
@@ -40,6 +42,10 @@
   <p class="q" id="qp">Peeche kaun pada hai?</p>
   <div class="row" id="peeche" role="group" aria-labelledby="qp"></div>
   <button class="big" id="shuru">Bhaago!</button>
+  <div class="baare"><h2>Yeh game kya hai?</h2>
+  <p>Bhaag, Udhaar Aaya ek free funny running game hai. Seedha browser mein chalta hai: phone, tablet, laptop sab par. Download ya login kuch nahi.</p>
+  <p>Raaste mein scooter, auto, bhains, gaddhe aur udti chappal hai. Chumbak coin kheenchta hai, chai taakat deti hai, aur rocket mile to seedha hawa mein. Dean ko chuna to peeche poori class padegi, aur raaste mein laal Bullet bhi milegi.</p>
+  <p>Aur bhi hai: <a href="/teer">teer wala game</a>, <a href="/chat">funny chatbot</a>, <a href="/funny-replies">funny replies</a>.</p></div>
 </div></div>
 
 <div class="screen" id="editor" hidden><div class="card">
@@ -70,8 +76,7 @@
 const THUKA = { cone:["Cone bhi nahi dikha?", "Cone jeet gaya.", "Itna orange tha, phir bhi?"], gaddha:["Gaddhe ne swagat kiya.", "Road tax yahin gaya tha.", "Neeche dekh ke bhaago!"],
   scooter:["Papa ki pari ne thok diya.", "Indicator left ka tha, mudi right.", "Scooty se haar gaye?"], auto:["Meter se nahi chalega.", "Auto wale ne kiraya bhi maanga.", "Bhaiya, zara hat ke!"],
   car:["Nayi gaadi thi uski!", "Bumper pe tumhara face chhap gaya.", "Sheesha saaf kar dete jaate jaate."], truck:["Horn OK Please, tum nahi.", "Truck ko pata bhi nahi chala.", "Buri nazar wale, thuk gaya."],
-  bhains:["Bhains hili bhi nahi.", "Bhains ke aage been bajao, sir nahi.", "Gayi izzat paani mein."], chappal:["Seedha nishaana! Phenkne wala olympic ka hai.", "Chappal 7 number ki thi.", "Chappal wapas bhi karni padegi."],
-  jahaz:["Pilot ne bhi gaali di.", "Seedha jahaz mein ghus gaye? Ticket kahan hai?", "Air hostess boli: seat belt baandh lete.", "Jahaz late tha, phir bhi thuk gaye.", "Upar jaana tha, upar wale ke paas nahi."] };
+  bhains:["Bhains hili bhi nahi.", "Bhains ke aage been bajao, sir nahi.", "Gayi izzat paani mein."], chappal:["Seedha nishaana! Phenkne wala olympic ka hai.", "Chappal 7 number ki thi.", "Chappal wapas bhi karni padegi."] };
 const nayaThuka = Object.fromEntries(Object.entries(THUKA).map(([k, v]) => [k, thaila(v)]));
 const CHHAT = thaila(["Chhat pe kood gaye! +3", "Dent tera, coin mera. +3", "Stuntman ki aulaad. +3", "Muft ki sawari. +3"]);
 const RASTA = thaila(["Itna bhaage ho, pehli baar gym ke bina.", "Padosi video bana rahe hain.", "Ruk jao, mazaak tha. Nahi, bhaago!", "Chappal ka daam bhi wasool hona hai.", "Saans phool rahi hai ya mooh?", "Itna padhai mein bhaagte to?", "Traffic police bhi bhaag gayi.",
@@ -102,8 +107,9 @@ let udaanNo = 0;
 async function udaan() {
   const l = awaazein("rocket"), f = l.length && pick(l), b = f && await Promise.race([lao(f), new Promise(ok => setTimeout(ok, 500))]);
   if (G.haal !== "khel") return;
-  const d = b ? b.duration : 4.2; G.rocket = G.rocketMax = d; G.vy = G.ud = G.uv = 0; bolo(udaanNo++ ? UDA() : "Jahaz aaye to tap karke upar jao!", 2.2); jahazBhejo(d);
+  const d = b ? b.duration : 4.2; G.rocket = G.rocketMax = d; G.vy = G.ud = G.uv = 0; bolo(udaanNo++ ? UDA() : "Tap karo, aur upar jao!", 2.2);
   if (b) clip(f, d); else sur(110, 760, d, .05, "sawtooth");
+  for (let x = 480, n = (d - .5) * G.speed * 1.3; x < n; x += 460) for (let i = -1; i <= 1; i++) G.coins.push({ x:PX + x + i * 42, y:UNCHAI + 136 - i * i * 12, v:0 }); // upar wale coin: tap karke milte hain
   for (let x = 260, n = (d - .5) * G.speed * 1.3; x < n; x += 58) G.coins.push({ x:PX + x, y:UNCHAI + 46 + Math.sin(x / 130) * 38, v:0 });
 }
 // Pakadte hi pakad wali clip ka chhota tukda (5-7 second), uske baad character bolta hai
@@ -136,7 +142,7 @@ function nayaKhel() {
 const doorM = () => Math.floor(G.scroll / 30);
 function koodo() {
   if (G.haal !== "khel") return;
-  if (G.rocket > 0) { if (G.ud < 30) { G.uv = 520; G.koodAbhi = 0; sur(420, 900, .13, .07); } else G.koodAbhi = .13; return; } // udte waqt tap: thoda aur upar
+  if (G.rocket > 0) { if (G.ud < 30) { G.uv = VW > VH ? 420 : 520; G.koodAbhi = 0; sur(420, 900, .13, .07); } else G.koodAbhi = .13; return; } // udte waqt tap: thoda aur upar
   if (G.kood < 2) { G.vy = G.kood ? KOOD * .86 : KOOD; G.kood++; G.koodAbhi = 0; dhool(PX, G.y, 5); sur(G.kood > 1 ? 420 : 300, G.kood > 1 ? 900 : 640, .13, .07); }
   else G.koodAbhi = .13; // zameen chhoone se zara pehle dabaya: chhoote hi koodega
 }
@@ -149,14 +155,6 @@ function cheezBhejo() {
   G.aakhri = pahunch + d.w / (G.speed + v) * .5 + rnd(0, .55); G.lagatar = kism;
   G.cheezein.push({ kism, x, v, w:d.w, h:d.h, y0:d.y0 || 0, rang:pick(RANG) });
   if (kism !== "chappal" && Math.random() < .55) for (let i = -2; i <= 2; i++) G.coins.push({ x:x + i * 42, y:d.h + 92 - i * i * 11, v });
-}
-// Udaan ke beech saamne se jahaz. Do ke beech itna waqt ki neeche aakar phir upar ja sako; der tak khelo to paas paas aate hain
-function jahazBhejo(d) {
-  const v = CHEEZ.jahaz.v, tez = base() * Math.min(1.8, 1 + G.t * .0085) * (G.chai > 0 ? 1.45 : 1.3) + v;
-  for (let a = rnd(1.5, 1.8); a < d - .25; a += rnd(0, .3) + Math.max(.95, 1.25 - G.t * .003)) {
-    const x = PX + a * tez; G.cheezein.push({ kism:"jahaz", x, v, w:112, h:40, y0:UNCHAI + 3, rang:pick(RANG) });
-    for (let i = -1; i <= 1; i++) G.coins.push({ x:x + i * 42, y:UNCHAI + 136 - i * i * 12, v });
-  }
 }
 function bulletGiri() { G.bullet = 0; G.bulletAt = rnd(9, 13); G.giri = { x:PX, y:G.y, vx:-120, vy:480, a:0, m:0 }; }
 function takkar(o) {
@@ -211,16 +209,16 @@ function step(dt) {
   for (const o of G.cheezein) {
     o.x -= (G.speed + o.v) * dt;
     if (o.laga) { if (o.kism !== "gaddha" && o.udd) { o.vy -= 1500 * dt; o.y0 += o.vy * dt; o.x += 620 * dt; o.ghoom = (o.ghoom || 0) + 9 * dt; } continue; }
-    if (G.rocket > 0 !== (o.kism === "jahaz")) continue; // jahaz sirf udte waqt lagta hai, baaki sab sirf zameen par
+    if (G.rocket > 0) continue; // udte waqt kuch nahi lagta
     const dx = Math.abs(o.x - PX);
     if (o.kism === "gaddha") { if (G.y <= 0 && dx < o.w / 2 - 12) { if (G.chai > 0 || G.bacha > 0) continue; takkar(o); } continue; }
     if (dx > o.w / 2 + 10 || n2 < o.y0 + 4 || n1 > o.y0 + o.h) continue;
     if (G.chai > 0) { o.laga = o.udd = 1; o.vy = 640; G.coin += 2; likho("+2", o.x, 120); dhool(o.x, 40, 8); dhadaam(); continue; }
-    if (o.kism !== "chappal" && o.kism !== "cone" && o.kism !== "jahaz" && G.vy < 0 && G.y > o.h * .5) { G.vy = 760; G.kood = 1; G.y = Math.max(G.y, o.h); G.coin += 3; o.laga = 1; o.daba = G.t; bolo(CHHAT(), 1.4); likho("+3", PX, G.y + 110); sur(200, 760, .2, .14); bajao("chhat"); G.mood = "khush"; G.moodT = .8; continue; }
+    if (o.kism !== "chappal" && o.kism !== "cone" && G.vy < 0 && G.y > o.h * .5) { G.vy = 760; G.kood = 1; G.y = Math.max(G.y, o.h); G.coin += 3; o.laga = 1; o.daba = G.t; bolo(CHHAT(), 1.4); likho("+3", PX, G.y + 110); sur(200, 760, .2, .14); bajao("chhat"); G.mood = "khush"; G.moodT = .8; continue; }
     if (G.bacha > 0) continue;
     takkar(o); if (G.haal !== "khel") return;
   }
-  G.cheezein = G.cheezein.filter(o => o.x > -200 && (o.x < VW + 500 || o.kism === "jahaz") && o.y0 > -300);
+  G.cheezein = G.cheezein.filter(o => o.x > -200 && o.x < VW + 500 && o.y0 > -300);
   G.coins = G.coins.filter(o => {
     o.x -= (G.speed + o.v) * dt;
     const dx = PX - o.x, dy = G.y + 46 - o.y, d = Math.hypot(dx, dy);
@@ -247,7 +245,7 @@ function draw() {
   // khel ki cheezein
   for (const o of G.cheezein) if (o.kism === "gaddha") at(o.x, 0, () => banaCheez(c, o));
   const kram = G.cheezein.filter(o => o.kism !== "gaddha").sort((a, b) => Math.abs(b.x - VX) - Math.abs(a.x - VX));
-  for (const o of kram) { if (o.kism === "jahaz" && o.x > VW + 60) { if (G.rocket > 0 && o.x < VW + 420) { const y = -o.y0 - 20, b = 1 + Math.sin(G.t * 16) * .08; at(VW - 62, y, () => { c.scale(b, b); dabba(c, -52, -17, 104, 34, 10, "#b92d1c"); lekh(c, "Upar jao!", 0, 1, 20, "#fff"); }); } continue; }
+  for (const o of kram) {
     if (!o.udd) saaya(o.x, o.w * .62, o.y0 ? .3 : .6); motai(o); at(o.x, -o.y0, () => { if (o.ghoom) c.rotate(o.ghoom); if (o.daba && G.t - o.daba < .3) c.scale(1.08, .82); banaCheez(c, o); });
     if (o.kism === "chappal" && o.x > VW - 90 && !o.laga) lekh(c, "Mat koodo!", VW - 80, -190, 24, "#b92d1c", "Bungee", 400); }
   for (const o of G.coins) { if (o.x > VW + 40) continue; if (o.p === "bullet") { saaya(o.x, 50, .6); at(o.x, 0, () => { c.globalAlpha = .75; c.drawImage(dhundhla("#ffe9a8"), -75, -95, 150, 140); c.globalAlpha = 1; bulletWala(c, { bullet:"#d2301c" }); }); continue; }
@@ -278,9 +276,9 @@ requestAnimationFrame(frame);
 
 function demoKhelo() { // khud koodta hai, kabhi pakda nahi jaata
   G.jaan = 3; if (G.t > 100) nayaKhel();
+  if (G.rocket > 0 && G.ud < 1 && G.coins.some(o => o.y > UNCHAI + 100 && o.x > PX && o.x - PX < G.speed * .28)) koodo();
   for (const o of G.cheezein) { if (o.laga || o.x < PX) continue; const v = G.speed + o.v, t = (o.x - PX) / v;
-    if (G.rocket > 0) { if (o.kism === "jahaz" && t < .25 && G.ud < 1) koodo(); }
-    else if (!G.y && o.kism !== "chappal" && t - o.w / 2 / v < (o.kism === "gaddha" ? .08 : .17)) koodo(); }
+    if (G.rocket <= 0 && !G.y && o.kism !== "chappal" && t - o.w / 2 / v < (o.kism === "gaddha" ? .08 : .17)) koodo(); }
 }
 function dikhao(id) { for (const s of ["menu", "editor", "ruka", "khatam"]) $(s).hidden = s !== id; $("ruk").hidden = !!id; $("tCoin").hidden = $("tDoor").hidden = id === "menu" || id === "editor"; if (id) { const b = $(id).querySelector(".big"); if (b && matchMedia("(hover:hover)").matches) b.focus({ preventScroll:true }); $(id).scrollTop = 0; } else document.activeElement && document.activeElement.blur(); }
 function shuru() { jagao(); bandKaro(); if (ctx) Object.keys(KAB).flatMap(awaazein).forEach(lao); nayaKhel(); dikhao(null); shuruAwaaz(); }

@@ -72,7 +72,7 @@ function likho(t, x, y, col = "#ffc83d") { G.likha.push({ t, x, y, a:0, col }); 
 function dhool(x, y, n, col = "#e9dfc8") { if (calm) n = Math.min(n, 3); for (let i = 0; i < n && G.dhool.length < 90; i++) G.dhool.push({ x, y, vx:rnd(-170, 90), vy:rnd(20, 260), a:0, r:rnd(3, 8), col }); }
 
 /* w,h: takkar ka dabba. v: apni raftaar. k: kitni der baad se aata hai */
-const CHEEZ = { cone:{ w:34, h:44, k:0 }, gaddha:{ w:104, h:0, k:0 }, scooter:{ w:74, h:58, v:90, k:5 }, bhains:{ w:104, h:66, v:0, k:9 }, auto:{ w:98, h:78, v:110, k:14 }, car:{ w:136, h:60, v:150, k:20 }, chappal:{ w:44, h:20, y0:122, v:230, k:26 }, truck:{ w:176, h:98, v:90, k:34 }, jahaz:{ w:112, h:40, v:160, k:Infinity } }; // jahaz sirf rocket ke waqt
+const CHEEZ = { cone:{ w:34, h:44, k:0 }, gaddha:{ w:104, h:0, k:0 }, scooter:{ w:74, h:58, v:90, k:5 }, bhains:{ w:104, h:66, v:0, k:9 }, auto:{ w:98, h:78, v:110, k:14 }, car:{ w:136, h:60, v:150, k:20 }, chappal:{ w:44, h:20, y0:122, v:230, k:26 }, truck:{ w:176, h:98, v:90, k:34 } };
 const RANG = ["#d2301c", "#2f6fb8", "#7a3fa0", "#e2822f", "#1f8a70"];
 /* ---------- Drawing ---------- */
 const TAU = Math.PI * 2;
@@ -216,8 +216,6 @@ function banaCheez(k, o) { // origin: beech mein, zameen par. Sab baayein dekh r
   if (o.kism === "car") { dabba(k, -70, -40, 140, 28, 10, r); k.fillStyle = r; k.beginPath(); k.moveTo(-42, -38); k.lineTo(-22, -64); k.lineTo(32, -64); k.lineTo(52, -38); k.fill(); k.fillStyle = "#cfe9f5"; k.beginPath(); k.moveTo(-34, -40); k.lineTo(-18, -59); k.lineTo(2, -59); k.lineTo(2, -40); k.fill(); k.beginPath(); k.moveTo(8, -40); k.lineTo(8, -59); k.lineTo(29, -59); k.lineTo(42, -40); k.fill(); gol(k, -14, -47, 7, "#c98a5b"); gol(k, -66, -30, 5, "#fff6c9"); lekh(k, "PAPA KI HAI", 4, -32, 11, "#fff"); pahiya(k, -42, 13); pahiya(k, 42, 13); }
   if (o.kism === "truck") { dabba(k, -30, -102, 120, 84, 4, khada(k, "#17695d", -102, -18)); dabba(k, -30, -102, 120, 10, 3, "#ffc83d"); dabba(k, -30, -28, 120, 10, 0, "#b92d1c"); dabba(k, -90, -84, 58, 66, 8, khada(k, "#d2301c", -84, -18)); dabba(k, -90, -90, 58, 10, 4, "#ffc83d"); dabba(k, -86, -74, 32, 24, 4, "#cfe9f5"); gol(k, -66, -60, 8, "#c98a5b"); gol(k, -86, -32, 6, "#fff6c9"); lekh(k, "HORN OK", 30, -68, 17, "#ffc83d"); lekh(k, "phir bhi mat bajana", 30, -48, 11.5, "#fff"); pahiya(k, -60, 15); pahiya(k, 24, 15); pahiya(k, 62, 15); }
   if (o.kism === "bhains") { const s = Math.sin(G.t * 4) * .15; for (const x of [-32, -20, 24, 38]) rekha(k, [[x, -26], [x, -3]], 9, "#262b2b"); gola(k, 6, -42, 47, 24, "#434c4c"); rekha(k, [[50, -48], [56, -22 + s * 20]], 4, "#262b2b"); k.save(); k.translate(-44, -52); k.rotate(s * .5); gola(k, -4, 4, 17, 14, "#434c4c"); k.fillStyle = "#565f5f"; k.beginPath(); k.ellipse(-13, 11, 9, 8, 0, 0, TAU); k.fill(); k.strokeStyle = "#d8ccb2"; k.lineWidth = 5; k.beginPath(); k.arc(8, -12, 12, 2.6, 5.2); k.stroke(); gol(k, -7, -1, 4, "#fff"); gol(k, -8, 0, 2, TARE); k.restore(); }
-  if (o.kism === "jahaz") { k.fillStyle = r; k.beginPath(); k.moveTo(34, -24); k.lineTo(56, -46); k.lineTo(62, -46); k.lineTo(56, -18); k.fill(); dabba(k, -56, -34, 114, 26, 13, khada(k, "#f4f6f2", -34, -8)); k.fillStyle = r; k.fillRect(-46, -15, 94, 4);
-    k.fillStyle = "#7fb6cf"; k.beginPath(); k.moveTo(-52, -25); k.quadraticCurveTo(-46, -34, -34, -34); k.lineTo(-34, -24); k.fill(); lekh(k, "LATE HAI", 8, -23, 13, "#0a352f"); k.fillStyle = shade(o.rang || "#666666", -.25); k.beginPath(); k.moveTo(-14, -14); k.lineTo(14, -14); k.lineTo(34, 2); k.lineTo(18, 2); k.fill(); gola(k, 2, -4, 11, 6, "#8f9793"); }
   if (o.kism === "chappal") { k.save(); k.translate(0, -10); k.rotate(-G.t * 14); k.translate(-3, 9); chappal(k); k.restore(); }
 }
 function lekh(k, t, x, y, px, col, font = "Baloo 2", w = 700) { k.font = `${w} ${px}px "${font}", system-ui, sans-serif`; k.fillStyle = col; k.textAlign = "center"; k.textBaseline = "middle"; k.fillText(t, x, y); }
@@ -237,7 +235,7 @@ function inaam(k, p) {
 /* Din, shaam, raat: har 600 m par agla */
 const WAQT = [["#8fd3ee", "#e9f3dd", "#9cc3b6", 0], ["#f08a4b", "#ffd98a", "#b5745a", 0], ["#101b3d", "#3b3f74", "#1c2650", 1]];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mil = (a, b, t) => { const p = hex(a), q = hex(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t))})`; };
-const GEHRA = { truck:.85, car:.89, auto:.9, jahaz:.95 }; // kitni moti cheez hai
+const GEHRA = { truck:.85, car:.89, auto:.9 }; // kitni moti cheez hai
 const AAGE = { truck:"#17695d", auto:"#d9a020", bhains:"#434c4c" };
 function saancha(o) { // gaadi ka gehra chhapa: ise peeche se aage tak rakhte jao to thos lagti hai
   const key = o.kism + (o.rang || ""); if (saanche[key]) return saanche[key];

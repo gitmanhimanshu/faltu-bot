@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://faltu.mimanasa.online/</loc><lastmod>2026-12-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://faltu.mimanasa.online/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://faltu.mimanasa.online/og.png</image:loc></image:image></url>
   <url><loc>https://faltu.mimanasa.online/chat</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://faltu.mimanasa.online/game</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://faltu.mimanasa.online/teer</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/game</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://faltu.mimanasa.online/game.jpg</image:loc></image:image></url>
+  <url><loc>https://faltu.mimanasa.online/teer</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://faltu.mimanasa.online/teer.jpg</image:loc></image:image></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/block-kar-dungi</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/bore-ho-raha-hoon</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/busy-ho-kya</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/good-morning</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/good-night-bye</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/happy-birthday</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/hello-hi</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/hmm-ok</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/i-love-you</loc><lastmod>2026-12-27</lastmod></url>
@@ -16,13 +18,21 @@
   <url><loc>https://faltu.mimanasa.online/funny-replies/kaise-ho</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/kaun-ho-tum</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/khana-khaya</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/kitna-kamate-ho</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/kya-hua</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/kya-kar-rahe-ho</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/miss-you</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/mote-ho-gaye-ho</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/naam-kya-hai</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/paise-udhaar-de-do</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/party-kab-de-raha-hai</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/photo-bhejo</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/reply-kyun-nahi-karte</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/result-kaisa-aaya</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/shaadi-kab-kar-rahe-ho</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/single-ho-kya</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/so-gaye-kya</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/sorry</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://faltu.mimanasa.online/funny-replies/thank-you</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://faltu.mimanasa.online/funny-replies/tum-pagal-ho</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

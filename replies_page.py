@@ -70,6 +70,36 @@ LIST = [
 ('kya-hua', 'Kya hua?', 'क्या हुआ', 'Chhota sawaal, bada drama.',
  'Jab kuch hua ho aur batana na ho, ya kuch na hua ho aur drama karna ho.',
  """Tune poochha, bas yahi hua.|Bahut lambi kahani hai. Interval mein samose tu layega.|Ladka hua hai. 24 saal pehle. Main.|Kuch nahi. Yeh 'kuch nahi' ladkiyon wala nahi, sach wala hai.|Dimaag gir gaya tha, dhoondh raha hoon. Tere paas to nahi hoga.|Jo hona tha ho gaya, jo hoga uska screenshot bhejunga.|Wahi jo har Monday hota hai.|Bataun? Pehle kasam kha ki teen se zyada logon ko nahi batayega.|Shakal hi aisi hai. Kuch hua nahi hai.|Breaking news tujhse pehle padosi aunty ko milegi, wahin se le lena."""),
+('so-gaye-kya', 'So gaye kya?', 'सो गए क्या', 'Raat ka woh sawaal jiska jawaab dena hi saboot hai.',
+ 'Subah uthkar bhejo to aur mazaa. Saamne wala raat bhar sochta rahega.',
+ """Haan. Yeh message neend mein likh raha hoon.|So gaya tha. Ab tera naam lekar jaaga hoon, achha nahi hua.|Nahi, chhat ka pankha gin raha hoon. Ek hi nikla.|Sone hi wala tha, chaar ghante se.|Haan so gaya. Beep ke baad apna rona record karein.|Neend aayi thi, tera message dekh ke laut gayi.|Aankhein band hain, sharam khuli hai. Bol.|Main so jaunga to tera time kaun barbaad karega?|So gaya tha. Sapne mein bhi tu udhaar maang raha tha.|Nahi. Machhar ke saath meeting chal rahi hai."""),
+('busy-ho-kya', 'Busy ho kya?', 'बिज़ी हो क्या', 'Is sawaal ke peeche hamesha ek kaam chhupa hota hai.',
+ "Boss ko mat bhejna. Wahan 'nahi sir, boliye' hi chalega.",
+ """Kaam bata, phir bataunga busy hoon ya nahi.|Haan, bahut. Letne ka kaam aadha hi hua hai.|Tere liye? Agle budget tak.|Haan, kuch na karne mein. Beech mein mat bol.|Busy tha. Ab bore bhi hoon, tu aa gaya.|Paise chahiye to busy. Khilana hai to free.|Itna busy ki reply bhi khud nahi kar raha. Yeh ungli apne aap chal rahi hai.|Haan, phone charge hote dekh raha hoon. 43 percent. Thrilling hai.|Nahi, par shift karwane ka naam liya to turant ho jaunga.|Calendar dekhna padega. Dekh liya. Haan."""),
+('photo-bhejo', 'Photo bhejo', 'फोटो भेजो', 'Photo ke badle joke bhejo, izzat bachi rahegi.',
+ 'Anjaan insaan photo maange to joke bhi mat bhejo, seedha block karo.',
+ """Aadhaar wali bhej dun? Darr lage to meri zimmedari nahi.|Camera ne mana kar diya. Uski bhi izzat hai.|Bhej di. Nahi dikhi? Dil saaf nahi hai tera.|Pehle ticket le. Museum free nahi hai.|Photo mein main nahi aata. Sharma jaata hoon, camera bhi.|Kal bhejunga. Aaj moonh dhone ka plan nahi hai.|Kisi hero ki dekh le, bas wahi samajh. Thoda kam. Bahut kam.|Storage full hai. Teri screenshots se.|Passport size chalegi? 32 bachi hain, ek bhi achhi nahi.|Aankh band kar. Soch. Bas, waisa hi hoon."""),
+('naam-kya-hai', 'Tumhara naam kya hai?', 'तुम्हारा नाम क्या है', 'Naam poochhna aasaan hai, sach batana zaroori nahi.',
+ 'Pehli baat-cheet shuru karne ke liye mast. Joke ke baad asli naam bata dena.',
+ """Mummy ke hisaab se 'sunta nahi hai kya'.|Truecaller par dekh le, wahan bhi galat likha hai.|Naam mein kya rakha hai? EMI mein sab rakha hai.|School mein roll number 23 tha. Wahi chalega.|Bataunga to rishta le aayega. Rehne de.|Password hai mera, bata nahi sakta.|Doston mein kuch aur hai, yahan likh nahi sakta.|Abhi soch raha hoon. Kaunsa achha lagega mujh par?|Naam bada hai, darshan chhote. Tu chhota wala hi le le.|Pehle tu bata. Phir main tera naam bhool jaunga, hisaab barabar."""),
+('result-kaisa-aaya', 'Result kaisa aaya?', 'रिजल्ट कैसा आया', 'Padosi ka pasandida sawaal, student ka sabse bura.',
+ 'Dost sach mein dukhi ho to joke chhodo, chai pilao.',
+ """Aaya. Dekh ke main chala gaya.|Paper mushkil tha, result aasaan hai: nahi hua.|Pass hoon. Ghar se door jaane ke bahut pass.|Website crash ho gayi. Bhagwan hota hai.|Marks itne kam hain ki data saver on lagta hai.|Uncle, aapke bete ka batao. Phir dono saath mein royenge.|Percentage mat poochho, blood pressure pata chal jayega.|Topper ne poochha hai ya chappal ne? Us hisaab se bataun.|Achha aaya. Kiska, yeh mat poochho.|Mummy ko abhi server down bataya hai. Tu bhi wahi bolna."""),
+('kitna-kamate-ho', 'Kitna kamate ho?', 'कितना कमाते हो', 'Rishtedaar ka income tax department.',
+ 'Jo sach mein paise maangne wala ho, usko kam batana. Hamesha kam.',
+ """Itna ki 5 taareekh tak ameer lagta hoon.|Aap income tax se hain ya rishta laaye hain?|Kamata hoon ya nahi, yeh bank bhi soch raha hai.|Pehli taareekh ko poochhna. Uske baad sannata hai.|Izzat bahut kamayi hai. Dukaan wala leta nahi.|Aapse thoda kam, aapke bete se thoda zyada.|Salary aati hai, mujhse milti hai, chali jaati hai. Long distance hai.|Itna ki offer dekh sakta hoon, le nahi sakta.|Bataunga to aap udhaar maangoge, ya main. Risk hai.|Dua bahut kamata hoon. UPI par nahi aati."""),
+('mote-ho-gaye-ho', 'Mote ho gaye ho', 'मोटे हो गए हो', 'Shaadi mein milte hi pehla waar. Ab jawaab taiyaar hai.',
+ 'Sirf jawaab mein bhejo. Khud kisi ko mota bolke joke mat maaro.',
+ """Mota nahi, HD ho gaya hoon.|Aapki nazar kamzor hai, sab paas aa gaya hai.|Khushi hai. Aap bhi try karo.|Ghar ka khaana hai. Aapke ghar ka to namak bhi kam tha.|Investment hai, akaal mein kaam aayegi.|Kapde sikud gaye hain. Washing machine se baat karo.|Haan, aapki shaadi ke buffet ka asar hai. Lifafa vasool.|Patla tha tab bhi aap khush nahi the.|Gurutvakarshan ko mujhse pyaar hai, main kya karun.|Aap waise ke waise ho. Afsos, dimaag bhi."""),
+('happy-birthday', 'Happy birthday', 'जन्मदिन मुबारक', "Sirf 'HBD' likhne walon ke liye 'thanks' kaafi nahi hai.",
+ 'Dadi ya nani ka message ho to pair chhoo lo, joke baad mein.',
+ """Thank you. Gift courier se aa raha hai ya sharam se?|HBD? Poora likhne mein GST lagta hai kya?|Dhanyavaad. Ek saal aur bekaar gaya, dekhne ke liye shukriya.|Party? Kaunsi party? Main to aaj paida hi nahi hua.|Thanks. Facebook ne yaad dilaya na? Sach bol.|Umar mat poochho. Mombatti waale ne loan offer kiya hai.|Shukriya. Cake ki photo bhej dunga, khaane wala main hoon.|Kal tha. Par bhaavna late chal rahi thi, samajh sakta hoon.|Thank you. Wish mil gayi, ab account number bhejun?|Ek saal bada hua hoon, samajhdaar nahi. Ummeed mat rakhna."""),
+('single-ho-kya', 'Single ho kya?', 'सिंगल हो क्या', 'Dil ka sawaal, dimaag se jawaab.',
+ 'Saamne wala sach mein pasand ho to joke ke baad seedha chai ka pooch lena.',
+ """Nahi. Main, meri neend aur meri EMI, teen log hain.|Single nahi, limited edition.|Haan. Bill bhi aadha nahi karna padta.|Aadhaar card mein bhi akela hi khada hoon.|Tha, hoon, aur recharge ke haalat dekh ke rahunga.|Rishta hai mera. Bistar se. Bahut gehra.|Kyun, tere paas kisi ka number hai ya sirf dukh dene aaya hai?|Single hoon, par taiyaar nahi. Pehle kapde istri karne hain.|Mummy se poochh ke bataunga. Unko bhi nahi pata chalna chahiye.|Pizza akele khata hoon. Isse zyada khushi kaun dega?"""),
+('thank-you', 'Thank you', 'थैंक यू', "'Welcome' ke aage bhi duniya hai.",
+ 'Office mein seedha welcome hi likhna. Salary usi se aati hai.',
+ """Thank you se petrol nahi aata. Samosa bhej.|Welcome. Bill alag se aayega.|Itni izzat? Sab theek to hai na?|Rakh le apne paas, agli baar maangne aayega to kaam aayega.|Koi baat nahi. Sunana zindagi bhar hai yeh ehsaan.|Thank you nahi, screenshot chahiye. Sabko dikhaunga.|Welcome. Ab hum barabar hain. Matlab ab tu mera kaam kar.|Screen par likh diya, dil se kab bolega?|Arre isme kya. Sab mera hi hunar hai.|Welcome. Yeh offer din mein ek baar hi valid hai."""),
 ]
 
 CSS = """  :root { --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3ecdc; --paper:#fffaf0; --ink:#1d2b27; --mute:#57635d; --red:#b92d1c; --line:#d8ccb2; --sign:"Bungee", Impact, "Arial Black", sans-serif; }
@@ -96,7 +126,7 @@ CSS = """  :root { --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3
   .end { margin-top:56px; padding:44px 0; background:var(--deep); color:#fff; text-align:center; }
   .btn { display:inline-flex; align-items:center; min-height:54px; margin-top:18px; padding:8px 24px; border-radius:10px; background:var(--haldi); color:var(--deep); font:400 18px/1.15 var(--sign); text-decoration:none; }
   :focus-visible { outline:3px solid var(--red); outline-offset:3px; } header :focus-visible, .end :focus-visible { outline-color:var(--haldi); }
-  footer { padding:22px 0; text-align:center; font-size:16px; color:var(--mute); }
+  footer a { display:inline-block; padding:9px 10px; color:var(--red); font-weight:700; } footer { padding:22px 0; text-align:center; font-size:16px; color:var(--mute); }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   .path { font-size:16px; } .path a { color:var(--haldi); }
   .tip { margin-top:26px; padding:16px 18px; background:var(--paper); border:2px solid var(--line); border-radius:10px; }
@@ -141,7 +171,7 @@ def page(path, title, desc, h1, intro, body, ld, crumb=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Faltu Bot"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{B}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json">{ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
@@ -160,7 +190,7 @@ def page(path, title, desc, h1, intro, body, ld, crumb=""):
 {body}</div>
 <div class="end"><div class="wrap"><h2>Itne kam pad gaye?</h2><p>Bot ke paas hazaron aur hain. Bas izzat ghar pe chhod ke aana.</p><a class="btn" href="/chat">Bot se chat karo</a></div></div>
 </main>
-<footer><div class="wrap">Developed and maintained by Himanshu Yadav</div></footer>
+<footer><div class="wrap">Bore ho gaye? <a href="/game">Bhaagne wala game</a> <a href="/teer">Teer wala game</a><br>Developed and maintained by Himanshu Yadav</div></footer>
 <script>
 {JS}</script>
 </body>
@@ -184,8 +214,8 @@ def pages():
     out = {}
     for k, (slug, q, dev, baat, tip, j) in enumerate(LIST):
         lines, path = jokes(j), f"{hub}/{slug}"
-        title = f"{naam(q)} ka funny reply: {len(lines)} mazaakiya jawaab"
-        desc = f"{naam(q)} ({dev}) ka funny reply Hinglish mein, jaise: '{lines[0]}' Copy karo aur WhatsApp par bhejo."
+        title = f"{naam(q)} ka funny reply ({dev}): {len(lines)} jawaab"
+        desc = f"{naam(q)} ({dev}) ka funny reply in Hindi, jaise: '{lines[0]}' Copy karo aur WhatsApp par bhejo."
         aage = [LIST[(k + d) % len(LIST)] for d in range(1, 7)]
         body = f"""<section><h2>{len(lines)} jawaab, copy karne ke liye taiyaar</h2>{ul(lines)}
 <p class="tip"><b>Kab bhejna hai:</b> {e(tip)}</p>
@@ -195,8 +225,8 @@ def pages():
         out[path] = page(path, title, desc, f"{e(q)} <span>Yeh lo funny reply.</span>", f'<span lang="hi">{e(dev)}</span>: {e(baat)}', body,
                          [collection(title, desc, path), raasta(("Faltu Bot", "/"), ("Funny replies", hub), (naam(q), path))],
                          f'<p class="path"><a href="{hub}">Funny replies</a> / {e(naam(q))}</p>')
-    title = f"{n} funny replies Hinglish mein: WhatsApp ke liye mazaakiya jawaab"
-    desc = "Dost ke 'kya kar rahe ho', 'kaise ho', 'good morning' aur 'shaadi kab' ke liye funny Hinglish replies. Copy karo, bhejo, phone rakh ke bhaag jao."
+    title = f"{n} funny replies in Hindi: WhatsApp chat ke mazaakiya jawaab"
+    desc = f"Kya kar rahe ho, kaise ho, good morning, shaadi kab: {len(LIST)} roz ke sawaalon ke funny reply Hindi mein. Copy karo aur WhatsApp par bhejo."
     body = f'<nav aria-label="Sawaal chuno">{"".join(f"""<a href="{hub}/{s}">{e(q)}</a>""" for s, q, *_ in LIST)}</nav>\n'
     for slug, q, dev, baat, tip, j in LIST:
         lines = jokes(j)
@@ -213,8 +243,9 @@ def main():
     for path, text in out.items():
         (WEB / (path[1:] + ".html")).write_text(text, encoding="utf-8", newline="\n")
     aaj = date.today()
-    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod></url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
-    (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    foto = {"/": "og.png", "/game": "game.jpg", "/teer": "teer.jpg"}
+    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod>" + (f"<image:image><image:loc>{B}/{foto[p]}</image:loc></image:image>" if p in foto else "") + "</url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
+    (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                      + urls + "</urlset>\n", encoding="utf-8", newline="\n")
     print(sum(len(jokes(j)) for *_, j in LIST), "jawaab,", len(out), "page")
 
