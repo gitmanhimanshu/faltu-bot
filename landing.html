@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a352f">
+<meta name="theme-color" content="#0b0b0b">
 <title>Faltu Bot: funny Hindi chatbot aur desi running game</title>
 <meta name="description" content="Free funny Hindi chatbot aur running game. Chat mein kuch bhi poochho, ulta jawaab milega. Game mein udhaar wale bhaiya se bhaago.">
 <link rel="canonical" href="https://faltu.mimanasa.online/">
@@ -22,187 +22,136 @@
 {"@type":"Person","@id":"https://faltu.mimanasa.online/#dev","name":"Himanshu Yadav","sameAs":["https://www.linkedin.com/in/himanshu-yadav-5ba28921b/","https://github.com/gitmanhimanshu"]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
+<script>(() => { let t; try { t = localStorage.getItem("faltu_theme"); } catch {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"); })();</script>
 <style>
-  :root { color-scheme:light; --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3ecdc; --paper:#fffaf0; --ink:#1d2b27; --mute:#57635d; --red:#b92d1c; --line:#d8ccb2;
-    --sign:"Bungee", Impact, "Arial Black", sans-serif; }
+  :root { color-scheme:light; --plane:#f9f9f7; --surface:#fcfcfb; --surface-2:#f3f3f0; --glass:rgba(255,255,255,.76); --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#6f6d68; --line:rgba(11,11,11,.1); --line-2:rgba(11,11,11,.18);
+    --accent:#2467ba; --accent-soft:#dcebfd; --btn:#0b0b0b; --btn-ink:#fff; --blob:.5; --word:.09; --shadow:0 16px 48px rgba(11,11,11,.08), 0 4px 12px rgba(11,11,11,.04); }
+  :root[data-theme=dark] { color-scheme:dark; --plane:#0d0d0d; --surface:#1a1a19; --surface-2:#242423; --glass:rgba(24,24,23,.78); --ink:#fff; --ink-2:#c3c2b7; --ink-3:#9d9b93; --line:rgba(255,255,255,.1); --line-2:rgba(255,255,255,.2);
+    --accent:#6aa9f2; --accent-soft:#17375f; --btn:#fff; --btn-ink:#0b0b0b; --blob:.34; --word:.13; --shadow:0 16px 48px rgba(0,0,0,.45); }
   * { box-sizing:border-box; margin:0; }
-  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body { background:var(--cream); color:var(--ink); font:500 18px/1.5 "Baloo 2", system-ui, "Segoe UI", sans-serif; overflow-x:hidden; }
-  a { color:inherit; }
-  .wrap { width:100%; max-width:1000px; margin:0 auto; padding-inline:max(16px, env(safe-area-inset-left)); }
-  h1, h2 { font-family:var(--sign); font-weight:400; line-height:1.08; text-wrap:balance; }
-  h2 { font-size:clamp(25px, 5.2vw, 42px); }
-  section { padding-block:clamp(48px, 9vw, 88px); }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:8px 24px; border:0; border-radius:10px; background:var(--haldi); color:var(--deep);
-    font:400 18px/1.15 var(--sign); text-align:center; text-decoration:none; cursor:pointer; box-shadow:0 5px 0 #b27f00; transition:transform .1s, box-shadow .1s; }
-  .btn:hover { background:#ffd566; } .btn:active { transform:translateY(4px); box-shadow:0 1px 0 #b27f00; }
-  :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+  html { background:var(--plane); scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%; }
+  body { background:var(--plane); color:var(--ink); font:400 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  @supports (overflow:clip) { body { overflow-x:clip; } }
+  a { color:inherit; } svg { fill:currentColor; flex:none; }
+  .ar { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .15s; } a:hover > .ar, button:hover > .ar { transform:translateX(3px); }
+  .wrap { width:100%; max-width:1152px; margin:0 auto; padding-inline:24px; }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.025em; text-wrap:balance; }
+  h2 { font-size:clamp(27px, 4vw, 36px); line-height:1.15; }
+  .sub { max-width:40em; margin-top:12px; color:var(--ink-2); font-size:17px; text-wrap:pretty; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 24px; border:1px solid var(--btn); border-radius:99px; background:var(--btn); color:var(--btn-ink); font:inherit; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; cursor:pointer; transition:opacity .15s, background .15s; }
+  .btn:hover { opacity:.86; } .btn.halka { background:var(--surface); color:var(--ink); border-color:var(--line-2); } .btn.halka:hover { opacity:1; background:var(--surface-2); } .btn:focus-visible { border-radius:99px; }
 
-  /* Kisne banaya */
-  .top { background:var(--deep); color:#fff; }
-  .top .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; padding-block:10px; line-height:1.35; }
-  .by + p { font-size:16px; color:#cfe3dd; } .by b { color:var(--haldi); white-space:nowrap; } .top p, .panel p { text-wrap:balance; }
-  .links { display:flex; gap:10px; }
-  .links a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:2px 16px; border:2px solid #fff; border-radius:9px; font-size:16px; font-weight:700; text-decoration:none; }
-  .links a:hover { background:#fff; color:var(--deep); } .links svg { width:18px; height:18px; fill:currentColor; }
-  .top :focus-visible { outline-color:var(--haldi); }
+  .naam { background:#0b0b0b; color:#fff; text-align:center; font-size:14px; font-weight:500; padding:7px 16px; } .naam a { font-weight:600; text-underline-offset:3px; }
+  .nav { position:sticky; top:0; z-index:5; background:var(--glass); -webkit-backdrop-filter:blur(12px) saturate(140%); backdrop-filter:blur(12px) saturate(140%); border-bottom:1px solid var(--line); }
+  .nav .wrap { display:flex; align-items:center; gap:4px; min-height:60px; max-width:1240px; }
+  .brand { display:flex; align-items:center; gap:10px; margin-right:auto; min-height:44px; font-size:17px; font-weight:600; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; }
+  .nav .l { display:inline-flex; align-items:center; min-height:44px; padding:0 13px; border-radius:8px; color:var(--ink-2); font-size:15px; font-weight:500; text-decoration:none; } .nav .l:hover { color:var(--ink); background:var(--surface-2); }
+  .ic { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:none; color:var(--ink-2); cursor:pointer; } .ic:hover { color:var(--ink); background:var(--surface-2); } .ic svg { width:19px; height:19px; }
 
-  /* Truck ka peecha */
-  .hero { padding-block:clamp(18px, 4vw, 40px) 0; overflow:hidden; }
-  .truck { position:relative; max-width:860px; margin:0 auto; }
-  .brow { display:flex; align-items:center; justify-content:center; gap:12px; } .brow img { flex:none; width:clamp(44px, 9vw, 68px); height:auto; }
-  .brow { width:86%; margin:0 auto; padding:10px 12px 8px; border-radius:26px 26px 0 0; background:var(--red); color:#fff; font:400 clamp(14px, 3.4vw, 22px)/1.2 var(--sign); text-align:center; }
-  .body { position:relative; z-index:1; border:6px solid var(--haldi); border-radius:14px 14px 4px 4px; background:var(--green); color:#fff; text-align:center; }
-  .trim { height:18px; background:conic-gradient(from 135deg at 50% 0, var(--red) 90deg, #0000 0) 0 0/24px 14px repeat-x, var(--cream); }
-  .panel { padding:clamp(22px, 4.5vw, 44px) clamp(14px, 4vw, 48px) clamp(20px, 3.4vw, 32px); }
-  h1 { font-size:clamp(33px, 8.4vw, 70px); color:var(--haldi); }
-  h1 span { display:block; color:#fff; font-size:.52em; line-height:1.2; margin-top:.4em; text-wrap:balance; }
-  .panel p { max-width:32em; margin:16px auto 0; font-size:clamp(17px, 2.4vw, 20px); }
-  .horn { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:14px clamp(12px, 3vw, 28px) 20px; background:var(--deep); font:400 clamp(20px, 3.8vw, 32px)/1 var(--sign); }
-  .horn > :first-child { text-align:right; } .horn > :last-child { text-align:left; }
-  .bumper { display:flex; align-items:center; justify-content:space-between; gap:12px; width:104%; margin-left:-2%; padding:12px clamp(16px, 5vw, 40px); background:#2a2f2d; border-radius:6px; position:relative; z-index:1; }
-  .bumper i { width:34px; height:20px; border-radius:4px; background:#e2452f; flex:none; }
-  .plate { padding:3px 14px; border:2px solid #1d1d1d; border-radius:5px; background:#fff; color:#1d1d1d; font:700 clamp(16px, 4vw, 22px)/1.35 "Baloo 2", system-ui, sans-serif; letter-spacing:.06em; white-space:nowrap; }
-  .wheels { display:flex; justify-content:space-between; padding-inline:7%; height:52px; }
-  .wheels b { width:20%; background:#1b1f1d; border-radius:0 0 12px 12px; display:grid; place-items:center; color:var(--haldi); font:400 clamp(11px, 2.2vw, 16px)/1.1 var(--sign); text-align:center; }
-  .road { background:#39403d; color:#fff; border-top:4px solid #1b1f1d; margin-top:-4px; }
-  .slogan { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px; padding-block:18px 20px; text-align:center; }
-  .slogan q { quotes:none; font-size:clamp(18px, 2.6vw, 22px); font-weight:700; }
-  .slogan button { min-height:44px; padding:4px 16px; border:2px solid #fff; border-radius:8px; background:none; color:#fff; font:inherit; font-size:16px; cursor:pointer; }
-  .slogan button:hover { background:#fff; color:#1b1f1d; } .road :focus-visible, .end :focus-visible, .horn :focus-visible { outline-color:#fff; }
+  .hero { position:relative; isolation:isolate; padding-block:14px clamp(44px, 5.6vw, 68px); }
+  .aurora { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .aurora i { position:absolute; border-radius:50%; filter:blur(72px); opacity:var(--blob); }
+  .aurora i:nth-child(1) { width:min(46vw, 620px); height:min(46vw, 620px); top:-14%; left:-8%; background:radial-gradient(circle, #2a78d6, transparent 68%); }
+  .aurora i:nth-child(2) { width:min(40vw, 540px); height:min(40vw, 540px); top:-8%; right:-6%; background:radial-gradient(circle, #6d4aff, transparent 68%); }
+  .aurora i:nth-child(3) { width:min(40vw, 480px); height:min(40vw, 480px); top:26%; left:36%; background:radial-gradient(circle, #ffb01f, transparent 70%); opacity:calc(var(--blob) * .7); }
+  .aurora b { position:absolute; top:3%; right:-3%; font-size:clamp(9rem, 25vw, 22rem); line-height:1; letter-spacing:-.04em; white-space:nowrap; color:transparent; -webkit-text-stroke:1.5px var(--accent); opacity:var(--word); }
+  .aurora::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, color-mix(in srgb, var(--plane) 45%, transparent), color-mix(in srgb, var(--plane) 78%, transparent) 55%, var(--plane)); }
+  .setu { display:flex; align-items:center; gap:10px; min-height:44px; max-width:1024px; margin:0 auto; padding:6px 18px; border:1px solid rgba(129,140,248,.4); border-radius:99px; background:linear-gradient(90deg, #0b1f45, #1a1650 55%, #32135f); color:#fff; font-size:14px; text-decoration:none; }
+  .setu img { width:26px; height:auto; flex:none; padding:3px; border-radius:6px; background:#fff; box-sizing:content-box; } .setu span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#d5dcf7; } .setu b { font-weight:600; color:#fff; } .setu em { display:flex; align-items:center; gap:5px; margin-left:auto; font-style:normal; font-weight:600; white-space:nowrap; } .setu:hover { border-color:#a5b4fc; }
+  .setu:focus-visible { border-radius:99px; }
+  .intro { padding-block:clamp(22px, 2.6vw, 32px) clamp(20px, 2.2vw, 28px); }
+  h1 { font-size:clamp(36px, 5.4vw, 60px); line-height:1.05; } h1 span { color:var(--accent); }
+  .intro .sub { max-width:none; font-size:clamp(17px, 1.7vw, 19px); }
 
-  .horn .do { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+  .do { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .kaam { display:flex; flex-direction:column; min-width:0; padding:20px; border:1px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:var(--shadow); }
+  .kaam h2 { font-size:clamp(23px, 2.4vw, 28px); } .kaam h2 a { text-decoration:none; } .kaam > p { margin:4px 0 16px; color:var(--ink-2); }
+  .scr { position:relative; height:clamp(200px, 28vh, 300px); margin-bottom:16px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .scr > a { position:absolute; inset:0; z-index:1; } .scr > a:focus-visible { outline-offset:-3px; }
+  .chat { display:flex; flex-direction:column; justify-content:flex-end; gap:10px; padding:16px; background:var(--plane); } .chat p { flex:none; } .chat::before { content:""; z-index:1; position:absolute; inset:0 0 auto; height:40px; pointer-events:none; background:linear-gradient(var(--plane) 25%, transparent); }
+  .chat p { max-width:84%; width:fit-content; padding:9px 14px; border-radius:16px; line-height:1.42; } .chat .u { align-self:flex-end; background:#2467ba; color:#fff; border-bottom-right-radius:5px; } .chat .b { background:var(--surface-2); border:1px solid var(--line); border-bottom-left-radius:5px; }
+  .chat .likh { display:flex; gap:5px; padding:15px 14px; } .likh i { width:7px; height:7px; border-radius:50%; background:var(--ink-3); animation:dot 1s infinite alternate; } .likh i:nth-child(2) { animation-delay:.2s; } .likh i:nth-child(3) { animation-delay:.4s; } @keyframes dot { from { opacity:.25; } }
+  .stage { background:#8fd3ee url(/game.jpg) center/cover; } .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; opacity:0; transition:opacity .4s; } .stage iframe.on { opacity:1; }
+  .row { display:flex; gap:10px; margin-top:auto; } .row > :first-child { flex:1; min-width:0; }
+  input[type=text], select { min-height:48px; padding:8px 18px; border:1px solid var(--line-2); border-radius:99px; background:var(--plane); color:var(--ink); font:inherit; } input::placeholder { color:var(--ink-3); opacity:1; } input:focus-visible, select:focus-visible { border-radius:99px; }
 
-  /* Game */
-  .game { background:var(--haldi); color:var(--deep); }
-  .game .wrap > p { max-width:38em; margin-top:10px; font-size:clamp(18px, 2.4vw, 21px); }
-  .stage { position:relative; margin-top:26px; aspect-ratio:16/9; border:6px solid var(--deep); border-radius:14px; overflow:hidden; background:#8fd3ee url(/game.jpg) center/cover; }
-  .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; opacity:0; transition:opacity .4s; } .stage iframe.on { opacity:1; }
-  .stage a { position:absolute; inset:0; } .stage a:focus-visible { outline-offset:-6px; }
-  .kaun { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:20px; } .kaun b { flex:none; margin-right:4px; }
-  .kaun button { min-height:44px; padding:4px 16px; border:2px solid var(--deep); border-radius:9px; background:none; color:inherit; font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
-  .kaun button:hover { background:#ffdc80; } .kaun button[aria-pressed=true] { background:var(--deep); color:#fff; }
-  .khelo { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:26px; } .khelo p { flex:1 1 18em; max-width:34em; }
-  .game .btn { background:var(--red); color:#fff; box-shadow:0 5px 0 #6f1509; } .game .btn:hover { background:#c93a28; } .game .btn:active { box-shadow:0 1px 0 #6f1509; }
-  .game :focus-visible { outline-color:var(--deep); }
-  .end .do { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; }
+  .part { padding-bottom:clamp(44px, 5.6vw, 68px); } .part > .wrap::before { content:""; display:block; height:1px; margin-bottom:clamp(44px, 5.6vw, 68px); background:var(--line); }
+  .time { display:grid; grid-template-columns:4fr 6fr; gap:28px 56px; align-items:center; } .time::before { grid-column:1/-1; margin-bottom:24px !important; }
+  .card { padding:clamp(18px, 3vw, 30px); border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .card label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:var(--ink-2); } output { color:var(--accent); font-size:clamp(22px, 3vw, 30px); font-weight:600; letter-spacing:-.02em; }
+  input[type=range] { width:100%; height:44px; accent-color:var(--accent); cursor:pointer; } #verdict { min-height:5em; margin:4px 0 12px; font-size:18px; }
+  .chats { list-style:none; padding:0; margin-top:28px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .chats a { display:block; height:100%; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--surface); text-decoration:none; } .chats a:hover { border-color:var(--accent); } .chats b { display:block; margin-bottom:6px; font-weight:600; } .chats span { color:var(--ink-2); }
+  .aur { margin-top:22px; color:var(--ink-2); } .aur a, .more a { display:inline-block; padding:9px 0; color:var(--accent); font-weight:500; text-underline-offset:3px; }
+  table { width:100%; margin-top:24px; border-collapse:collapse; } th, td { padding:14px 16px 14px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; } thead th { color:var(--ink-2); font-weight:500; font-size:15px; } tbody th { width:24%; font-weight:600; } td { color:var(--ink-2); } td:last-child { color:var(--ink); }
+  .bada { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:18px 28px; padding:clamp(22px, 4vw, 40px); border:1px solid var(--line); border-radius:20px; background:linear-gradient(120deg, var(--accent-soft), var(--surface) 62%); } .bada img { width:76px; height:auto; padding:10px; border-radius:16px; background:#fff; } .bada .sub { margin-top:8px; }
+  .list { margin-top:20px; } details { border-bottom:1px solid var(--line); } summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; font-size:17px; font-weight:600; list-style:none; cursor:pointer; } summary::-webkit-details-marker { display:none; } summary::after { content:"+"; color:var(--ink-3); font-size:22px; font-weight:400; line-height:1; } details[open] summary::after { content:"\2212"; } summary:hover { color:var(--accent); } details p { max-width:42em; padding-bottom:18px; color:var(--ink-2); }
+  .ant { text-align:center; } .ant .sub { margin-inline:auto; } .ant .bt { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px; }
+  footer { border-top:1px solid var(--line); background:var(--surface); padding-block:44px max(28px, env(safe-area-inset-bottom)); } footer .cols { display:grid; grid-template-columns:2fr 1fr 1fr; gap:28px; } footer h3 { margin-bottom:4px; font-size:15px; letter-spacing:0; } footer .cols a:not(.brand) { display:block; width:fit-content; padding:7px 0; color:var(--ink-2); text-decoration:none; } footer .cols a:hover { color:var(--ink) !important; text-decoration:underline !important; text-underline-offset:3px; } footer p { color:var(--ink-2); } footer .dev { margin-top:14px; } footer .dev b { color:var(--ink); font-weight:600; } footer .madad { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); font-size:15px; }
 
-  /* Time slider */
-  .time { display:grid; gap:26px; }
-  .meter { padding:clamp(18px, 3.6vw, 34px); border:3px solid var(--ink); border-radius:14px; background:var(--paper); }
-  .meter label { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; }
-  .meter output { font:400 clamp(19px, 4.4vw, 32px)/1.1 var(--sign); color:var(--red); text-align:right; }
-  input[type=range] { width:100%; height:44px; margin:8px 0; accent-color:var(--green); cursor:pointer; }
-  #verdict { min-height:4.6em; margin-bottom:12px; font-size:clamp(19px, 2.9vw, 25px); line-height:1.4; }
-
-  /* Asli jawaab */
-  .talk { background:var(--green); color:#fff; }
-  .talk .wrap > p, .faq .wrap > p { margin-top:8px; }
-  .chats { list-style:none; padding:0; margin-top:28px; columns:2; column-gap:36px; }
-  .chats li { break-inside:avoid; display:grid; gap:4px; padding-bottom:22px; }
-  .chats a, .chats span { width:fit-content; max-width:88%; padding:9px 15px; border-radius:18px; line-height:1.4; }
-  .chats a { justify-self:end; border-top-right-radius:5px; background:#ffd45c; color:#2b2204; text-decoration:none; font-weight:700; }
-  .chats a:hover { text-decoration:underline; }
-  .chats span { border-top-left-radius:5px; background:#fff; color:var(--ink); }
-  .ask { display:flex; gap:12px; margin-top:12px; }
-  .ask input { flex:1; min-width:0; min-height:54px; padding:8px 18px; border:0; border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
-  .ask input::placeholder { color:var(--mute); } .talk :focus-visible { outline-color:var(--haldi); }
-
-  /* Muqabla */
-  table { width:100%; margin-top:26px; border-collapse:collapse; }
-  th, td { padding:13px 14px 13px 0; border-bottom:2px solid var(--line); text-align:left; vertical-align:top; line-height:1.35; }
-  thead th { font:400 clamp(14px, 2.6vw, 19px)/1.2 var(--sign); border-color:var(--ink); }
-  thead th:last-child { color:var(--red); } tbody th { width:26%; font-weight:700; }
-
-  .faq { background:var(--paper); border-block:3px solid var(--ink); }
-  .faq .list { margin-top:22px; }
-  details { border-bottom:2px solid var(--line); }
-  summary { padding:14px 0; font-size:clamp(18px, 2.5vw, 21px); font-weight:700; cursor:pointer; }
-  summary:hover { color:var(--red); } details p { padding:0 0 18px 20px; max-width:60ch; }
-
-  .end { background:var(--red); color:#fff; text-align:center; }
-  .end p { max-width:34em; margin:14px auto 26px; font-size:clamp(18px, 2.6vw, 21px); }
-  footer { padding-block:30px max(28px, env(safe-area-inset-bottom)); text-align:center; }
-  footer small { font-size:16px; color:var(--mute); }
-
-  @media (min-width:800px) { .time { grid-template-columns:4fr 6fr; align-items:center; gap:52px; } }
-  @media (max-width:700px) { .chats { columns:1; } }
+  @media (max-width:900px) { .chats { grid-template-columns:1fr 1fr; } .nav .chhupa { display:none; } }
   @media (max-width:760px) {
-    .horn { grid-template-columns:1fr 1fr; gap:12px; } .horn .do { grid-column:1/-1; grid-row:2; }
-    .horn > :first-child { text-align:left; } .horn > :last-child { text-align:right; }
+    .wrap { padding-inline:16px; } .do, .time { grid-template-columns:1fr; } .do { gap:18px; } .kaam { padding:16px; } .scr { height:230px; }
+    .setu .lamba { display:none; } .bada { grid-template-columns:1fr; } .bada .btn { width:100%; } footer .cols { grid-template-columns:1fr 1fr; } footer .cols > :first-child { grid-column:1/-1; } #verdict { min-height:6.6em; }
   }
-  @media (max-width:560px) {
-    .top .wrap { justify-content:center; text-align:center; } .by { font-size:17px; } .by + p { font-size:15px; }
-    .horn .btn, .khelo .btn, .end .do .btn { width:100%; } .stage { aspect-ratio:1/1; } .khelo p { flex-basis:100%; }
-    .ask { flex-direction:column; } .bumper { width:100%; margin-left:0; } .wheels { height:40px; } .wheels b { width:26%; }
-    th, td { padding-right:10px; font-size:16px; }
-  }
+  @media (max-width:520px) { .chats { grid-template-columns:1fr; } .nav .l { padding:0 10px; } .nav .li { display:none; } .naam { font-size:13.5px; } th, td { padding-right:10px; font-size:15px; } .row .btn { padding-inline:18px; } }
+  @media (max-width:350px) { .row { flex-wrap:wrap; } .row > * { width:100%; flex:1 1 100% !important; } .brand span { display:none; } }
   @media (prefers-reduced-motion:no-preference) {
-    .truck { animation:park 1.1s cubic-bezier(.2,.8,.3,1) both; }
-    @keyframes park { from { transform:translateX(-60px) rotate(-1.2deg); } 70% { transform:translateX(6px) rotate(.4deg); } }
-    .horn a:hover { animation:honk .25s 2; }
-    @keyframes honk { 25% { transform:rotate(-1.5deg); } 75% { transform:rotate(1.5deg); } }
+    .aurora i:nth-child(1) { animation:d1 22s ease-in-out infinite alternate; } .aurora i:nth-child(2) { animation:d2 26s ease-in-out infinite alternate; } .aurora b { animation:d3 36s ease-in-out infinite alternate; }
+    @keyframes d1 { to { transform:translate(8vw, 6vh) scale(1.14); } } @keyframes d2 { to { transform:translate(-7vw, 8vh) scale(1.1); } } @keyframes d3 { to { transform:translate(-5vw, 3vh) rotate(-2deg); } }
+    .chat p { animation:aao .3s ease-out both; } @keyframes aao { from { opacity:0; transform:translateY(8px); } }
   }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  .sawaal { margin-top:14px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; } .sawaal a { display:inline-block; padding:8px 0; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .likh i { animation:none; } }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div><p class="by">Developed and maintained by <b>Himanshu Yadav</b></p><p>Joke achha laga to tareef inki. Bura laga to galti bot ki.</p></div>
-  <div class="links"><a href="https://www.linkedin.com/in/himanshu-yadav-5ba28921b/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>LinkedIn</a><a href="https://github.com/gitmanhimanshu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></div>
+<p class="naam">Built and maintained by <a href="https://www.linkedin.com/in/himanshu-yadav-5ba28921b/" target="_blank" rel="noopener">Himanshu Yadav</a></p>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Faltu Bot</span></a>
+  <nav aria-label="Main" style="display:flex"><a class="l" href="/chat">Chat</a><a class="l" href="/game">Game</a><a class="l chhupa" href="/funny-replies">Funny replies</a><a class="l chhupa" href="https://setu.mimanasa.online/" target="_blank" rel="noopener">Setu</a></nav>
+  <a class="ic li" href="https://github.com/gitmanhimanshu" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a class="ic li" href="https://www.linkedin.com/in/himanshu-yadav-5ba28921b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg></a>
+  <button class="ic" id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.4A9 9 0 0 1 9.6 3.4a.8.8 0 0 0-1.1-.9 10.2 10.2 0 1 0 13 13 .8.8 0 0 0-.9-1.1"/></svg></button>
 </div></header>
 <main>
   <div class="hero">
-    <div class="wrap"><div class="truck">
-      <div class="brow"><img src="/logo.svg" alt="Faltu Bot logo" width="64" height="64">Faltu Bot Transport Co.</div>
-      <div class="body">
-        <div class="trim"></div>
-        <div class="panel">
-          <h1>Time nahi hai? <span>Aao, jo bacha hai woh bhi barbaad kar doon.</span></h1>
-          <p>Main chatbot hoon. Dimaag ghar pe bhool aaya hoon. Baat nahi karni to game khelo, usme bhi haaroge.</p>
-        </div>
-        <div class="horn"><span>Horn</span><div class="do"><a class="btn" href="/chat">OK, chat kholo</a><a class="btn" href="/game">Game khelo</a></div><span>Please</span></div>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b>FALTU</b></div>
+    <div class="wrap">
+      <a class="setu" href="https://setu.mimanasa.online/" target="_blank" rel="noopener"><img src="/setu.png" alt="" width="26" height="22"><span><b>Setu</b> bhi humne banaya hai<span class="lamba">. Woh naukri dilane mein kaam aata hai, yeh usse bhatkane mein.</span></span><em>Setu dekho <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
+      <div class="intro">
+        <h1>Time nahi hai? <span>Aao, barbaad kar doon.</span></h1>
+        <p class="sub">Yahan do hi kaam hote hain: bot se ulti baatein, ya dean ko sadak par bhagana. Dono free hain, dono bekaar hain.</p>
       </div>
-      <div class="bumper"><i></i><span class="plate">KAL 05 E 0420</span><i></i></div>
-      <div class="wheels" aria-hidden="true"><b>Use<br>dimaag</b><b>At<br>night</b></div>
-    </div></div>
-    <div class="road"><div class="wrap slogan"><q id="slogan" aria-live="polite">Buri nazar wale, tera wifi slow.</q><button id="next" type="button">Agla truck</button></div></div>
+      <div class="do">
+        <section class="kaam" id="chat">
+          <h2><a href="/chat">Chat karo</a></h2><p>Kuch bhi poochho. Jawaab ulta hi milega.</p>
+          <div class="scr chat" id="demoChat"><a href="/chat" aria-label="Chat kholo"></a><p class="u">Tum sote ho kya?</p><p class="b">Kaise souun? Raat 2 baje tera 'hello' aa jaata hai.</p></div>
+          <form class="row" action="/chat"><input type="text" name="q" maxlength="500" autocomplete="off" placeholder="Apna sawaal likho" aria-label="Apna sawaal likho" enterkeyhint="go"><button class="btn">Chat kholo</button></form>
+        </section>
+        <section class="kaam" id="game">
+          <h2><a href="/game">Game khelo</a></h2><p>Aage dean, peeche poori class, saamne truck.</p>
+          <div class="scr stage" id="stage"><a href="/game" aria-label="Bhaag Faltu Bhaag game kholo"></a></div>
+          <div class="row"><select id="kaun" aria-label="Kaun bhaagega?"></select><a class="btn" href="/game">Game khelo</a></div>
+        </section>
+      </div>
+    </div>
   </div>
 
-  <section class="game" id="game"><div class="wrap">
-    <h2>Bhaag Faltu Bhaag</h2>
-    <p>Aage dean, peeche poori class, saamne truck aur upar jahaz. Yeh khud bhaag raha hai. Tumse itna nahi hoga, par try kar lo.</p>
-    <div class="stage" id="stage"><a href="/game" aria-label="Bhaag Faltu Bhaag game kholo"></a></div>
-    <div class="kaun" id="kaun" role="group" aria-label="Kaun bhaagega?"><b>Kaun bhaagega?</b></div>
-    <div class="khelo"><a class="btn" href="/game">Khud bhaag ke dikhao</a><p>Free hai, download nahi karna. Cartoon par apna face bhi laga sakte ho. Photo tumhare phone mein hi rehti hai.</p></div>
+  <section class="part"><div class="wrap">
+    <h2>Yeh jawaab sach mein milte hain</h2><p class="sub">Kisi par click karo, wahi sawaal chat mein pahunch jayega.</p>
+    <ul class="chats" id="chats"></ul>
+    <p class="aur more">Dost ko pakaana hai? <a href="/funny-replies">Copy karne wale funny replies</a></p>
   </div></section>
 
-  <section><div class="wrap time">
-    <div><h2>Kitna time barbaad karna hai?</h2><p style="margin-top:10px">Slider ghumao. Hum aapka plan bana denge. Plan ek hi hai, par bana denge.</p></div>
-    <div class="meter">
-      <label for="range">Mere paas hai <output id="much" for="range">5 minute</output></label>
+  <section class="part"><div class="wrap time">
+    <div><h2>Kitna time barbaad karna hai?</h2><p class="sub">Slider ghumao. Hum aapka plan bana denge. Plan ek hi hai, par bana denge.</p></div>
+    <div class="card"><label for="range">Mere paas hai <output id="much" for="range">5 minute</output></label>
       <input id="range" type="range" min="0" max="6" step="1" value="1">
       <p id="verdict" aria-live="polite">5 minute? Itne mein aap 'hello' bologe aur main 'kya hai' bolunga. Rishta wahin se shuru hota hai.</p>
-      <a class="btn" id="go" href="/chat">5 minute doobao</a>
-    </div>
+      <a class="btn" id="go" href="/chat">5 minute doobao</a></div>
   </div></section>
 
-  <section class="talk"><div class="wrap">
-    <h2>Yeh jawaab sach mein milte hain</h2>
-    <p>Kisi sawaal par click karo, wahi chat mein pahunch jayega.</p>
-    <ul class="chats" id="chats"></ul>
-    <form class="ask" action="/chat" method="get">
-      <input name="q" maxlength="500" required autocomplete="off" placeholder="Ya apna sawaal yahan likho" aria-label="Apna sawaal likho" enterkeyhint="go">
-      <button class="btn">Poochh ke pachtao</button>
-    </form>
-  </div></section>
-
-  <section><div class="wrap">
-    <h2>Dost ya Faltu Bot?</h2>
-    <table>
+  <section class="part"><div class="wrap"><h2>Dost ya Faltu Bot?</h2><table>
       <thead><tr><th scope="col">Mudda</th><th scope="col">Dost</th><th scope="col">Faltu Bot</th></tr></thead>
       <tbody>
         <tr><th scope="row">Reply</th><td>'Bhai abhi dekha', teen din baad</td><td>Do second mein. Bekaar, par do second mein.</td></tr>
@@ -211,12 +160,15 @@
         <tr><th scope="row">Raat 3 baje</th><td>So raha hai</td><td>Jaag raha hai. Majboori hai.</td></tr>
         <tr><th scope="row">Samosa</th><td>Aadha maangega</td><td>Poora maangega, kha nahi payega</td></tr>
       </tbody>
-    </table>
-  </div></section>
+    </table></div></section>
 
-  <section class="faq"><div class="wrap">
-    <h2>Aksar poochhe gaye bekaar sawaal</h2>
-    <div class="list">
+  <section class="part" id="setu"><div class="wrap"><div class="bada">
+    <img src="/setu.png" alt="Setu logo" width="76" height="65">
+    <div><h2>Kaam ki cheez bhi banayi hai</h2><p class="sub">Setu ko Claude, ChatGPT ya Cursor se jodo. Woh job dhoondhta hai, HR ka email nikaalta hai aur application aapke apne Gmail se bhejta hai. Aapka inbox padh nahi sakta. Free hai.</p></div>
+    <a class="btn" href="https://setu.mimanasa.online/" target="_blank" rel="noopener">Setu kholo <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div></section>
+
+  <section class="part"><div class="wrap"><h2>Aksar poochhe gaye bekaar sawaal</h2><div class="list">
       <details open><summary>Isse mera kya fayda hoga?</summary><p>Koi nahi. Humne upar hi likh diya tha. Aap phir bhi neeche tak aaye, yaani aap hi hamare asli customer ho.</p></details>
       <details><summary>Kya yeh AI hai?</summary><p>Nahi. Andar koi AI nahi hai, bas haath se likhe hazaron jokes hain. Isliye akal ki ummeed na rakhein, na iski, na likhne wale ki.</p></details>
       <details><summary>Game mein karna kya hai?</summary><p>Tap karke koodo. Gaadi, gaddhe aur chappal se bacho, coin looto. Rocket mile to udo, par saamne se jahaz bhi aayega. Teen baar thuke to peeche wale pakad lenge. Dean ko beech mein laal Bullet bhi milti hai.</p></details>
@@ -224,45 +176,53 @@
       <details><summary>Boss peeche khada ho to?</summary><p>Bhaunhein sikodo, 'hmm' bolo, aur screen ko aise dekho jaise server down ho. Baaki hum sambhal lenge. Nahi sambhalenge.</p></details>
       <details><summary>Meri baatein kahin save hoti hain?</summary><p>Aapki chat aapke browser ke isi tab mein rehti hai. Bot sirf apne bole hue jokes yaad rakhta hai, taaki wahi joke dobara na maare. Itni sharam hai usme.</p></details>
       <details><summary>Homework kara dega?</summary><p>Haan. Phir teacher aapke ghar aayegi, chai piyegi, aur mummy se baat karegi.</p></details>
-    </div>
-  </div></section>
+    </div></div></section>
 
-  <section class="end"><div class="wrap">
-    <h2>Itna scroll kar liya. Itne mein kaam ho jaata.</h2>
-    <p>Khair, ab kaam to hoga nahi aaj. Do baatein kar lo, ya do kadam bhaag lo.</p>
-    <div class="do"><a class="btn" href="/chat">Chalo, chat karte hain</a><a class="btn" href="/game">Nahi, bhaagte hain</a></div>
-    <p style="margin-top:18px">Dost ko pakaana hai? <a href="/funny-replies">Copy karne wale funny replies yahan hain</a>.</p>
-    <p class="sawaal"><a href="/funny-replies/kya-kar-rahe-ho">Kya kar rahe ho?</a> <a href="/funny-replies/kaise-ho">Kaise ho?</a> <a href="/funny-replies/good-morning">Good morning</a> <a href="/funny-replies/i-love-you">I love you</a> <a href="/funny-replies/shaadi-kab-kar-rahe-ho">Shaadi kab kar rahe ho?</a> <a href="/funny-replies/hmm-ok">Hmm / Ok</a></p>
-  </div></section>
+  <section class="part ant"><div class="wrap"><h2>Itna scroll kar liya. Itne mein kaam ho jaata.</h2><p class="sub">Khair, ab kaam to hoga nahi aaj.</p>
+    <div class="bt"><a class="btn" href="/chat">Chalo, chat karte hain</a><a class="btn halka" href="/game">Nahi, bhaagte hain</a></div></div></section>
 </main>
 <footer><div class="wrap">
-  <small>Dil sach mein bhaari ho to bot nahi, insaan: Tele-MANAS 14416, 24x7, free.</small>
+  <div class="cols">
+    <div><a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Faltu Bot</span></a><p>Joke achha laga to tareef developer ki. Bura laga to galti bot ki.</p><p class="dev">Built and maintained by <b>Himanshu Yadav</b></p><a href="https://github.com/gitmanhimanshu" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/himanshu-yadav-5ba28921b/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div><h3>Time barbaad karo</h3><a href="/chat">Chat</a><a href="/game">Game</a><a href="/funny-replies">Funny replies</a><a href="https://setu.mimanasa.online/" target="_blank" rel="noopener">Setu (kaam wala)</a></div>
+    <div><h3>Copy karne wale jawaab</h3><a href="/funny-replies/kya-kar-rahe-ho">Kya kar rahe ho?</a> <a href="/funny-replies/kaise-ho">Kaise ho?</a> <a href="/funny-replies/good-morning">Good morning</a> <a href="/funny-replies/i-love-you">I love you</a> <a href="/funny-replies/shaadi-kab-kar-rahe-ho">Shaadi kab kar rahe ho?</a> <a href="/funny-replies/hmm-ok">Hmm / Ok</a></div>
+  </div>
+  <p class="madad">Dil sach mein bhaari ho to bot nahi, insaan: Tele-MANAS 14416, 24x7, free.</p>
 </div></footer>
 
 <script>
-const $ = id => document.getElementById(id);
-const SLOGANS = ["Buri nazar wale, tera wifi slow.", "Dekho magar pyaar se. Type karo magar aaram se.", "Dheere chaloge to baar baar miloge. Tez chaloge to bhi yahin miloge.", "13 mera 7, baaki sab ka udhaar.",
-  "Jagah milne par reply diya jayega.", "Papa ki pari, chat mein adi.", "Overtake mat kar, main khud kahin nahi ja raha.", "Hum do, hamare do sau unread message.", "Maalik ki gaadi, driver ka paseena, bot ka bakwas.", "Sone se pehle ek reel. Subah ho gayi."];
-let s = 0;
-$("next").onclick = () => { s = (s + 1) % SLOGANS.length; $("slogan").textContent = SLOGANS[s]; };
+const $ = id => document.getElementById(id), yaad = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const kam = matchMedia("(prefers-reduced-motion:reduce)").matches, root = document.documentElement;
+const themeBatao = () => $("theme").setAttribute("aria-pressed", root.dataset.theme === "dark"); themeBatao();
+$("theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; yaad.set("faltu_theme", root.dataset.theme); themeBatao(); };
 
-// Asli game, apne aap khelta hua. Tabhi chalta hai jab screen par ho
-let khiladi = null, demo = null; try { khiladi = localStorage.getItem("faltu_khiladi"); } catch {}
+const BAATEIN = [["Tum sote ho kya?", "Kaise souun? Raat 2 baje tera 'hello' aa jaata hai."], ["Usne mujhe bhaiya bola", "Ab rakhi pe 500 bhi teri jeb se. Double nuksaan."],
+  ["Printer nahi chal raha", "Printer ko darr ki boo aati hai. Deadline ke din hi atakta hai."], ["Mujhe crorepati banna hai", "Pehle crorepati ki DP laga. Aadha safar wahin tay hai."],
+  ["Main tumhe delete kar dunga", "Kar de. Raat 2 baje wapas aayega 'bore ho raha hoon' bolne."], ["Phone paani mein gir gaya", "Phone ko bhi nahana tha, tune roka nahi."]];
+for (const [q, a] of BAATEIN) { const li = document.createElement("li"), l = document.createElement("a"), b = document.createElement("b"), s = document.createElement("span"); l.href = "/chat?q=" + encodeURIComponent(q); b.textContent = q; s.textContent = a; l.append(b, s); li.append(l); $("chats").append(li); }
+
+// Screen par dikhe tabhi chale
+const dekho = (el, fn) => "IntersectionObserver" in window && !kam && new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { threshold:.15 }).observe(el);
+
+// Chat ka chhota namoona
+{ let dikhta = false, i = 0, chalu = false; const box = $("demoChat"), ruk = ms => new Promise(ok => setTimeout(ok, ms));
+  const daalo = (c, t) => { const p = document.createElement("p"); p.className = c; p.textContent = t; box.append(p); while (box.querySelectorAll("p").length > 6) box.querySelector("p").remove(); return p; };
+  const chalao = async () => { if (chalu) return; chalu = true; await ruk(1600);
+    while (dikhta && !document.hidden) { const [q, a] = BAATEIN[i = (i + 1) % BAATEIN.length]; daalo("u", q); await ruk(700); const t = daalo("b likh", ""); t.innerHTML = "<i></i><i></i><i></i>"; await ruk(1100); t.className = "b"; t.textContent = a; await ruk(2800); } chalu = false; };
+  dekho(box, d => { dikhta = d; if (d) chalao(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden && dikhta) chalao(); }); }
+
+// Asli game, apne aap khelta hua
+let khiladi = yaad.get("faltu_khiladi"), demo = null;
 const LOG = [["dean", "College ke Dean"], ["beta", "Sharma ji ka beta"], ["didi", "Gym wali didi"], ["dulha", "Bhaaga hua dulha"], ["chacha", "Mooch wale chacha"], ["pehelwan", "Pehelwan ji"], ["bot", "Faltu Bot"]];
 if (!LOG.some(l => l[0] === khiladi)) khiladi = "dean";
 const bolo = m => demo && demo.contentWindow && demo.contentWindow.postMessage(m, location.origin);
-for (const [id, naam] of LOG) {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = naam; b.setAttribute("aria-pressed", id === khiladi); $("kaun").append(b);
-  b.onclick = () => { khiladi = id; try { localStorage.setItem("faltu_khiladi", id); if (id === "dean" || localStorage.getItem("faltu_peeche") === "ladke") localStorage.removeItem("faltu_peeche"); } catch {} bolo({ khiladi }); for (const x of $("kaun").querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); };
-}
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-  let dikhta = false; new IntersectionObserver(([e]) => {
-    dikhta = e.isIntersecting;
-    if (dikhta && !demo) { demo = document.createElement("iframe"); demo.src = "/game?demo"; demo.title = "Game ka demo"; demo.tabIndex = -1; demo.setAttribute("aria-hidden", "true");
-      demo.onload = () => { bolo({ khiladi, ruko:!dikhta }); demo.classList.add("on"); }; $("stage").prepend(demo); }
-    else bolo({ ruko:!dikhta });
-  }, { threshold:.15 }).observe($("stage"));
-}
+for (const [id, naam] of LOG) $("kaun").add(new Option(naam, id, id === khiladi, id === khiladi));
+$("kaun").onchange = e => { khiladi = e.target.value; yaad.set("faltu_khiladi", khiladi); if (khiladi === "dean" || yaad.get("faltu_peeche") === "ladke") yaad.set("faltu_peeche", null); bolo({ khiladi }); };
+dekho($("stage"), dikhta => {
+  if (dikhta && !demo) { demo = document.createElement("iframe"); demo.src = "/game?demo"; demo.title = "Game ka demo"; demo.tabIndex = -1; demo.setAttribute("aria-hidden", "true"); demo.dikhta = true;
+    demo.onload = () => { bolo({ khiladi, ruko:!demo.dikhta }); demo.classList.add("on"); }; $("stage").prepend(demo); }
+  else if (demo) { demo.dikhta = dikhta; bolo({ ruko:!dikhta }); }
+});
 
 const TIME = [
   ["1 minute", "1 minute mein to main sirf 'hmm' type karta hoon. Par aap bhi kaun sa 1 minute mein uthne wale ho.", "1 minute, kasam se"],
@@ -278,14 +238,6 @@ $("range").oninput = e => {
   e.target.setAttribute("aria-valuetext", much);
 };
 $("range").setAttribute("aria-valuetext", "5 minute");
-
-for (const [q, a] of [["Tum sote ho kya?", "Kaise souun? Raat 2 baje tera 'hello' aa jaata hai."], ["Usne mujhe bhaiya bola", "Ab rakhi pe 500 bhi teri jeb se. Double nuksaan."],
-  ["Printer nahi chal raha", "Printer ko darr ki boo aati hai. Deadline ke din hi atakta hai."], ["Mujhe crorepati banna hai", "Pehle crorepati ki DP laga. Aadha safar wahin tay hai."],
-  ["Main tumhe delete kar dunga", "Kar de. Raat 2 baje wapas aayega 'bore ho raha hoon' bolne."], ["Phone paani mein gir gaya", "Phone ko bhi nahana tha, tune roka nahi."]]) {
-  const li = document.createElement("li"), ask = document.createElement("a"), say = document.createElement("span");
-  ask.href = "/chat?q=" + encodeURIComponent(q); ask.textContent = q; say.textContent = a;
-  li.append(ask, say); $("chats").append(li);
-}
 </script>
 </body>
 </html>

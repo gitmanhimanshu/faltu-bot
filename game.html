@@ -238,7 +238,7 @@ const GRAV = 2400, KOOD = 920, UNCHAI = 225;
 const G = { haal:"menu", t:0, scroll:0, speed:300, bajaye:[], dhool:[] };
 let kaun = LOG.find(l => l.id === yaad.get("khiladi")) || LOG[0], kaunPeeche = PEECHE.find(l => l.id === yaad.get("peeche")) || PEECHE[0], face = null;
 if (kaun.id === "dean") kaunPeeche = PEECHE[3]; else if (kaunPeeche.jhund) kaunPeeche = PEECHE[0]; // college ke ladke sirf dean ke peeche
-function chuno(l) { kaun = l; const p = l.id === "dean" ? PEECHE[3] : kaunPeeche.jhund ? PEECHE[0] : kaunPeeche; if (p !== kaunPeeche) { kaunPeeche = p; yaad.set("peeche", p.id); naap(); } } // dean ke peeche poori class
+function chuno(l) { kaun = l; if (!l.bullet) { G.bullet = 0; if (G.coins) G.coins = G.coins.filter(o => o.p !== "bullet"); } const p = l.id === "dean" ? PEECHE[3] : kaunPeeche.jhund ? PEECHE[0] : kaunPeeche; if (p !== kaunPeeche) { kaunPeeche = p; yaad.set("peeche", p.id); naap(); } } // dean ke peeche poori class
 naap();
 const base = () => clamp(VW * .5, 300, 420);
 function nayaKhel() {
