@@ -13,6 +13,7 @@
 
 - [Home](https://faltu.mimanasa.online/): what the bot is, sample replies and a humorous FAQ
 - [Chat](https://faltu.mimanasa.online/chat): the chat itself. A question can be prefilled with `?q=`
+- [Game](https://faltu.mimanasa.online/game): Bhaag Faltu Bhaag, a free cartoon running game. Jump over traffic, collect coins, and optionally put your own photo on the character (the photo stays on the device)
 - [Funny replies](https://faltu.mimanasa.online/funny-replies): copy-ready funny Hinglish replies to common messages such as "kya kar rahe ho" and "kaise ho"
 
 ## Funny replies by question

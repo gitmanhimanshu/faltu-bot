@@ -41,6 +41,14 @@
   #mute .off, #mute[aria-pressed=true] .on { display:none; } #mute[aria-pressed=true] .off { display:inline; }
   header .round:hover { background:#ffffff22; }
 
+  .khel { display:flex; align-items:center; gap:12px; text-decoration:none; background:#ffc83d; color:#2b2204; font-weight:650; }
+  .khel:hover { background:#ffd45c; } .khel img { flex:none; padding:9px; border-radius:50%; background:#0f4c43; }
+  .khel b { margin-left:auto; flex:none; padding:5px 14px; border-radius:8px; background:#0f4c43; color:#fff; font-size:15px; }
+  header .khel { height:46px; font-size:15px; line-height:1.2; }
+  .middle .khel { display:none; }
+  @media (min-width:1120px) { header .khel { display:none; }
+    .middle .khel { position:absolute; z-index:1; top:50%; right:max(20px, calc((100vw - 760px) / 4 - 85px)); width:170px; transform:translateY(-50%); display:grid; justify-items:center; gap:10px; padding:18px 14px; border-radius:18px; text-align:center; font-size:17px; line-height:1.25; }
+    .middle .khel b { margin:0; padding:9px 26px; font-size:18px; } }
   .middle { position:relative; min-height:0; }
   #chat { height:100%; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
   #list { min-height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding-top:16px; padding-bottom:12px; }
@@ -86,7 +94,8 @@
 
   @media (max-width:480px) { .msg { max-width:86%; } .by { column-gap:4px; } .by a { width:32px; height:28px; justify-content:center; } .by a span { display:none; } .by svg { width:17px; height:17px; } }
   @media (max-width:360px) { .by { font-size:11px; column-gap:0; flex-wrap:nowrap; } }
-  @media (max-height:420px) { .chips, .by { display:none; } header .col { height:50px; } }
+  @media (max-height:420px) { .chips, .by, header .khel { display:none; } header .col { height:50px; } }
+  @media (max-height:420px) and (min-width:600px) { header { position:relative; } header .khel { display:flex; position:absolute; top:5px; left:50%; width:auto; height:40px; padding:0; border-radius:8px; } header .khel span { display:none; } header .khel b { margin:0; padding:8px 22px; background:none; color:inherit; } }
   @media (prefers-reduced-motion:no-preference) {
     .new { animation:in .2s ease-out; } .me.new { transform-origin:100% 100%; } .bot.new { transform-origin:0 100%; }
     #music::before { content:""; position:absolute; inset:0; border-radius:inherit; border:2px solid #ffc83d; pointer-events:none; animation:leher 2.4s ease-out infinite; }
@@ -107,10 +116,12 @@
       <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
     <button class="round" id="clear" title="Nayi chat" aria-label="Chat saaf karke nayi shuru karo">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
-  </div></header>
+  </div>
+  <a class="khel col" href="/game"><span>Bore ho? Gaadi se bacho, coin looto.</span><b>Khelo</b></a></header>
 
   <div class="middle">
     <div id="chat" tabindex="-1"><div id="list" class="col" role="log" aria-live="polite"></div></div>
+    <a class="khel" href="/game"><img src="/logo.svg" alt="" width="64" height="64"><span>Gaadi se bacho, coin looto, mummy se bhaago</span><b>Khelo</b></a>
     <button class="round" id="down" aria-label="Neeche jao"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 
