@@ -162,12 +162,18 @@ function dhadaam() { sur(170, 38, .32, .4, "triangle"); }
 const APNI = { takkar:[() => { sur(240, 900, .5, .2, "sawtooth"); sur(900, 260, .6, .2, "sawtooth", .5); }, () => { for (let i = 0; i < 7; i++) sur(120 - i * 7, 60, .09, .3, "sawtooth", i * .08); }],
   ant:[() => [392, 370, 349, 262].forEach((f, i) => sur(f, f * .96, i == 3 ? .7 : .26, .2, "sawtooth", i * .28))], chhat:[() => [523, 659, 784, 1047].forEach((f, i) => sur(f, f, .16, .16, "square", i * .1))] };
 // Kab kaunsi awaaz: takkar par aag aur anime-ahh baari baari, chhat par koodne par are baap re, pakde jaane par reel ka aakhri hissa
-const KAB = { takkar:["/aag", "/anime-ahh"], chhat:["/are-baap-re"], ant:["/reel-end"], rocket:["/reel.", "/reel-end"], majak:["/ss-majak"] }, baari = { takkar:Math.floor(Math.random() * 2), chhat:0, ant:0, rocket:0 };
+const KAB = { takkar:["/aag", "/anime-ahh"], chhat:["/are-baap-re"], ant:["/reel-end"], rocket:["/reel.", "/reel-end"], majak:["/ss-majak"], shuru:["/pakad."], pakda:["/pakad-cut"] }, baari = { takkar:Math.floor(Math.random() * 2), chhat:0, ant:0, rocket:0 };
 const awaazein = kab => KAB[kab].map(n => sab.find(f => f.includes(n))).filter(Boolean);
 function bajao(kab) {
   if (chup || !ctx) return;
   const l = awaazein(kab), no = baari[kab]++;
   if (l.length) clip(l[no % l.length], 4.2); else APNI[kab][no % APNI[kab].length]();
+}
+// Game shuru hote hi pakad wali clip poori bajti hai; takkar, chhat ya rocket ki awaaz aaye to woh iski jagah le leti hai
+async function shuruAwaaz() {
+  const khel = G.bajaye, f = awaazein("shuru")[0]; if (!f || !ctx || chup) return;
+  await Promise.race([Promise.all([lao(f), ctx.resume()]), new Promise(ok => setTimeout(ok, 1500))]);
+  if (G.bajaye === khel && !khel.length && G.haal === "khel") clip(f, 20);
 }
 // Rocket: dono reel mein se koi ek, aur utni hi der hawa mein jitni der woh bajti hai
 async function udaan() {
@@ -177,7 +183,14 @@ async function udaan() {
   if (b) clip(f, d); else sur(110, 760, d, .05, "sawtooth");
   for (let x = 260, n = (d - .5) * G.speed * 1.3; x < n; x += 58) G.coins.push({ x:PX + x, y:UNCHAI + 46 + Math.sin(x / 130) * 38, v:0 });
 }
-// Pakde jaane par character khud bolta hai, phir game khatam hone par reel-end
+// Pakadte hi pakad wali clip ka chhota tukda (5-7 second), uske baad character bolta hai
+async function pakdaAwaaz() {
+  const khel = G.bajaye, f = awaazein("pakda")[0]; G.pakadTak = G.pakdaT + .45;
+  const b = !chup && ctx && f && await Promise.race([lao(f), new Promise(ok => setTimeout(ok, 400))]);
+  if (G.bajaye !== khel || G.haal !== "pakda" || G.bolega) return;
+  if (b) { G.pakadTak = G.pakdaT + b.duration + .1; clip(f, 4.2); } else G.pakadTak = G.pakdaT;
+}
+// Phir character khud bolta hai, phir game khatam hone par reel-end
 async function bolna() {
   G.bolega = 1.7; G.bolT = 0; G.bol = null;
   const f = awaazein("majak")[0], b = f && await Promise.race([lao(f), new Promise(ok => setTimeout(ok, 400))]);
@@ -219,7 +232,7 @@ naap();
 let kaun = LOG.find(l => l.id === yaad.get("khiladi")) || LOG[1], kaunPeeche = PEECHE.find(l => l.id === yaad.get("peeche")) || PEECHE[0], face = null;
 const base = () => clamp(VW * .5, 300, 420);
 function nayaKhel() {
-  Object.assign(G, { haal:"khel", t:0, scroll:0, speed:base(), dheema:0, y:0, vy:0, kood:0, jaan:3, saaf:0, bacha:0, coin:0, chai:0, chumbak:0, rocket:0, rocketMax:1, cheezein:[], coins:[], dhool:[], likha:[], bol:null, aakhri:0, coinAt:1.2, ghadi:0, powerAt:12, rocketAt:5, hila:0, bolega:0, bolT:0, muh:0, zoom:1, mood:"", moodT:0, px:-160, agliLine:200, pakdaT:0, koodAbhi:0, bajaye:[], lagatar:"" });
+  Object.assign(G, { haal:"khel", t:0, scroll:0, speed:base(), dheema:0, y:0, vy:0, kood:0, jaan:3, saaf:0, bacha:0, coin:0, chai:0, chumbak:0, rocket:0, rocketMax:1, cheezein:[], coins:[], dhool:[], likha:[], bol:null, aakhri:0, coinAt:1.2, ghadi:0, powerAt:12, rocketAt:5, hila:0, bolega:0, bolT:0, pakadTak:0, muh:0, zoom:1, mood:"", moodT:0, px:-160, agliLine:200, pakdaT:0, koodAbhi:0, bajaye:[], lagatar:"" });
   bolo("Tap karke koodo!", 2.4);
 }
 const doorM = () => Math.floor(G.scroll / 30);
@@ -270,7 +283,7 @@ function step(dt) {
   else if (G.y > 0 || G.vy > 0) { G.vy -= GRAV * dt; G.y += G.vy * dt; if (G.y <= 0) { G.y = 0; G.vy = 0; G.kood = 0; dhool(PX, 0, 4); if (G.koodAbhi > 0) koodo(); } }
   G.koodAbhi -= dt;
   if (h === "pakda") { G.speed = Math.max(0, G.speed - 700 * dt); G.pakdaT += dt; if (G.pakdaT < .9) dhool(PX - 20, 30, 1);
-    else if (!G.bolega) bolna(); else { G.bolT += dt; G.muh += (muh() - G.muh) * Math.min(1, dt * 28); if (G.bolT > G.bolega + .25) { G.muh = 0; khatam(); } }
+    else if (!G.pakadTak) pakdaAwaaz(); else if (G.pakdaT < G.pakadTak) {} else if (!G.bolega) bolna(); else { G.bolT += dt; G.muh += (muh() - G.muh) * Math.min(1, dt * 28); if (G.bolT > G.bolega + .25) { G.muh = 0; khatam(); } }
     if (G.bolega) G.zoom += (1.55 - G.zoom) * Math.min(1, dt * 7);
     G.scroll += G.speed * dt; for (const o of G.cheezein) o.x -= (G.speed + o.v * .3) * dt; for (const o of G.coins) o.x -= G.speed * dt; return; }
   if (h !== "khel") return;
@@ -580,7 +593,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 function dikhao(id) { for (const s of ["menu", "editor", "ruka", "khatam"]) $(s).hidden = s !== id; $("ruk").hidden = !!id; $("tCoin").hidden = $("tDoor").hidden = id === "menu" || id === "editor"; if (id) { const b = $(id).querySelector(".big"); if (b && matchMedia("(hover:hover)").matches) b.focus({ preventScroll:true }); $(id).scrollTop = 0; } else document.activeElement && document.activeElement.blur(); }
-function shuru() { jagao(); bandKaro(); if (ctx) Object.keys(KAB).flatMap(awaazein).forEach(lao); nayaKhel(); dikhao(null); }
+function shuru() { jagao(); bandKaro(); if (ctx) Object.keys(KAB).flatMap(awaazein).forEach(lao); nayaKhel(); dikhao(null); shuruAwaaz(); }
 function roko() { if (G.haal !== "khel") return; G.haal = "ruka"; if (ctx) ctx.suspend(); // awaaz wahin ruke, wahin se chale
   $("rukaLine").textContent = kaunPeeche.naam + pick([": main bhi yahin hoon, bhaagna mat.", ": paani pee lo, phir pakadna hai."]); dikhao("ruka"); }
 function chalo() { G.haal = "khel"; jagao(); G.bacha = Math.max(G.bacha, 1); dikhao(null); }
