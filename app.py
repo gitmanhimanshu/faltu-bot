@@ -19,7 +19,7 @@ REPORTS = {"/report": Path(__file__).with_name("test_report.html"),  # hazaar_te
            "/lakh": Path(__file__).with_name("lakh_report.html"),    # lakh_test.py banata hai
            "/users": Path(__file__).with_name("user_report.html")}   # user_test.py banata hai
 # Google verification, sitemap, llms.txt, icon: web/ ki har file seedha / par milti hai
-KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png",
+KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
         ".ico": "image/x-icon", ".webmanifest": "application/manifest+json"}
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai

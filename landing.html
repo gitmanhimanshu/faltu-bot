@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a352f">
-<title>Faltu Bot: funny Hindi chatbot, har sawaal ka mazaakiya jawaab</title>
-<meta name="description" content="Time nahi hai? Aao, barbaad kar doon. Free funny chatbot: kuch bhi poochho, jawaab milega. Kaam ka nahi, par milega.">
+<title>Faltu Bot: funny Hindi chatbot aur desi running game</title>
+<meta name="description" content="Free funny Hindi chatbot aur running game. Chat mein kuch bhi poochho, ulta jawaab milega. Game mein udhaar wale bhaiya se bhaago.">
 <link rel="canonical" href="https://faltu.mimanasa.online/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Faltu Bot"><meta property="og:url" content="https://faltu.mimanasa.online/">
-<meta property="og:title" content="Faltu Bot: funny Hindi chatbot, har sawaal ka mazaakiya jawaab"><meta property="og:description" content="Time nahi hai? Aao, barbaad kar doon. Free funny chatbot: kuch bhi poochho, jawaab milega. Kaam ka nahi, par milega.">
+<meta property="og:title" content="Faltu Bot: funny Hindi chatbot aur desi running game"><meta property="og:description" content="Free funny Hindi chatbot aur running game. Chat mein kuch bhi poochho, ulta jawaab milega. Game mein udhaar wale bhaiya se bhaago.">
 <meta property="og:image" content="https://faltu.mimanasa.online/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Faltu Bot: Time nahi hai? Aao, jo bacha hai woh bhi barbaad kar doon.">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://faltu.mimanasa.online/#site","name":"Faltu Bot","url":"https://faltu.mimanasa.online/","inLanguage":"hi-Latn","author":{"@id":"https://faltu.mimanasa.online/#dev"}},
 {"@type":"WebApplication","name":"Faltu Bot","thumbnailUrl":"https://faltu.mimanasa.online/icon-512.png","url":"https://faltu.mimanasa.online/chat","image":"https://faltu.mimanasa.online/og.png","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"hi-Latn","description":"A free, rule-based Hinglish joke chatbot that dodges every question with a funny reply.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
+{"@type":["VideoGame","WebApplication"],"name":"Bhaag Faltu Bhaag","url":"https://faltu.mimanasa.online/game","image":"https://faltu.mimanasa.online/game.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":"Endless runner","inLanguage":"hi-Latn","description":"A free cartoon running game: jump over Indian traffic, ride a rocket, dodge planes and outrun the man you owe money to.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
 {"@type":"Person","@id":"https://faltu.mimanasa.online/#dev","name":"Himanshu Yadav","sameAs":["https://www.linkedin.com/in/himanshu-yadav-5ba28921b/","https://github.com/gitmanhimanshu"]}
 ]}
 </script>
@@ -72,6 +73,22 @@
   .slogan button { min-height:44px; padding:4px 16px; border:2px solid #fff; border-radius:8px; background:none; color:#fff; font:inherit; font-size:16px; cursor:pointer; }
   .slogan button:hover { background:#fff; color:#1b1f1d; } .road :focus-visible, .end :focus-visible, .horn :focus-visible { outline-color:#fff; }
 
+  .horn .do { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+
+  /* Game */
+  .game { background:var(--haldi); color:var(--deep); }
+  .game .wrap > p { max-width:38em; margin-top:10px; font-size:clamp(18px, 2.4vw, 21px); }
+  .stage { position:relative; margin-top:26px; aspect-ratio:16/9; border:6px solid var(--deep); border-radius:14px; overflow:hidden; background:#8fd3ee url(/game.jpg) center/cover; }
+  .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; opacity:0; transition:opacity .4s; } .stage iframe.on { opacity:1; }
+  .stage a { position:absolute; inset:0; } .stage a:focus-visible { outline-offset:-6px; }
+  .kaun { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:20px; } .kaun b { flex:none; margin-right:4px; }
+  .kaun button { min-height:44px; padding:4px 16px; border:2px solid var(--deep); border-radius:9px; background:none; color:inherit; font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+  .kaun button:hover { background:#ffdc80; } .kaun button[aria-pressed=true] { background:var(--deep); color:#fff; }
+  .khelo { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:26px; } .khelo p { flex:1 1 18em; max-width:34em; }
+  .game .btn { background:var(--red); color:#fff; box-shadow:0 5px 0 #6f1509; } .game .btn:hover { background:#c93a28; } .game .btn:active { box-shadow:0 1px 0 #6f1509; }
+  .game :focus-visible { outline-color:var(--deep); }
+  .end .do { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; }
+
   /* Time slider */
   .time { display:grid; gap:26px; }
   .meter { padding:clamp(18px, 3.6vw, 34px); border:3px solid var(--ink); border-radius:14px; background:var(--paper); }
@@ -112,10 +129,13 @@
 
   @media (min-width:800px) { .time { grid-template-columns:4fr 6fr; align-items:center; gap:52px; } }
   @media (max-width:700px) { .chats { columns:1; } }
+  @media (max-width:760px) {
+    .horn { grid-template-columns:1fr 1fr; gap:12px; } .horn .do { grid-column:1/-1; grid-row:2; }
+    .horn > :first-child { text-align:left; } .horn > :last-child { text-align:right; }
+  }
   @media (max-width:560px) {
     .top .wrap { justify-content:center; text-align:center; } .by { font-size:17px; } .by + p { font-size:15px; }
-    .horn { grid-template-columns:1fr 1fr; gap:12px; } .horn a { grid-column:1/-1; grid-row:2; }
-    .horn > :first-child { text-align:left; } .horn > :last-child { text-align:right; }
+    .horn .btn, .khelo .btn, .end .do .btn { width:100%; } .stage { aspect-ratio:1/1; } .khelo p { flex-basis:100%; }
     .ask { flex-direction:column; } .bumper { width:100%; margin-left:0; } .wheels { height:40px; } .wheels b { width:26%; }
     th, td { padding-right:10px; font-size:16px; }
   }
@@ -142,15 +162,23 @@
         <div class="trim"></div>
         <div class="panel">
           <h1>Time nahi hai? <span>Aao, jo bacha hai woh bhi barbaad kar doon.</span></h1>
-          <p>Main chatbot hoon. Dimaag ghar pe bhool aaya hoon.</p>
+          <p>Main chatbot hoon. Dimaag ghar pe bhool aaya hoon. Baat nahi karni to game khelo, usme bhi haaroge.</p>
         </div>
-        <div class="horn"><span>Horn</span><a class="btn" href="/chat">OK, chat kholo</a><span>Please</span></div>
+        <div class="horn"><span>Horn</span><div class="do"><a class="btn" href="/chat">OK, chat kholo</a><a class="btn" href="/game">Game khelo</a></div><span>Please</span></div>
       </div>
       <div class="bumper"><i></i><span class="plate">KAL 05 E 0420</span><i></i></div>
       <div class="wheels" aria-hidden="true"><b>Use<br>dimaag</b><b>At<br>night</b></div>
     </div></div>
-    <div class="road"><div class="wrap slogan"><q id="slogan" aria-live="polite">Buri nazar wale, tera wifi slow.</q><button id="next" type="button">Agla truck</button><a class="btn" href="/game">Game khelo</a></div></div>
+    <div class="road"><div class="wrap slogan"><q id="slogan" aria-live="polite">Buri nazar wale, tera wifi slow.</q><button id="next" type="button">Agla truck</button></div></div>
   </div>
+
+  <section class="game" id="game"><div class="wrap">
+    <h2>Bhaag Faltu Bhaag</h2>
+    <p>Aage dean, peeche poori class, saamne truck aur upar jahaz. Yeh khud bhaag raha hai. Tumse itna nahi hoga, par try kar lo.</p>
+    <div class="stage" id="stage"><a href="/game" aria-label="Bhaag Faltu Bhaag game kholo"></a></div>
+    <div class="kaun" id="kaun" role="group" aria-label="Kaun bhaagega?"><b>Kaun bhaagega?</b></div>
+    <div class="khelo"><a class="btn" href="/game">Khud bhaag ke dikhao</a><p>Free hai, download nahi karna. Cartoon par apna face bhi laga sakte ho. Photo tumhare phone mein hi rehti hai.</p></div>
+  </div></section>
 
   <section><div class="wrap time">
     <div><h2>Kitna time barbaad karna hai?</h2><p style="margin-top:10px">Slider ghumao. Hum aapka plan bana denge. Plan ek hi hai, par bana denge.</p></div>
@@ -191,6 +219,7 @@
     <div class="list">
       <details open><summary>Isse mera kya fayda hoga?</summary><p>Koi nahi. Humne upar hi likh diya tha. Aap phir bhi neeche tak aaye, yaani aap hi hamare asli customer ho.</p></details>
       <details><summary>Kya yeh AI hai?</summary><p>Nahi. Andar koi AI nahi hai, bas haath se likhe hazaron jokes hain. Isliye akal ki ummeed na rakhein, na iski, na likhne wale ki.</p></details>
+      <details><summary>Game mein karna kya hai?</summary><p>Tap karke koodo. Gaadi, gaddhe aur chappal se bacho, coin looto. Rocket mile to udo, par saamne se jahaz bhi aayega. Teen baar thuke to peeche wale pakad lenge. Dean ko beech mein laal Bullet bhi milti hai.</p></details>
       <details><summary>Kitne paise lagenge?</summary><p>Zero. Chat ke beech bot 500 maange to dena mat. Woh sabse maangta hai.</p></details>
       <details><summary>Boss peeche khada ho to?</summary><p>Bhaunhein sikodo, 'hmm' bolo, aur screen ko aise dekho jaise server down ho. Baaki hum sambhal lenge. Nahi sambhalenge.</p></details>
       <details><summary>Meri baatein kahin save hoti hain?</summary><p>Aapki chat aapke browser ke isi tab mein rehti hai. Bot sirf apne bole hue jokes yaad rakhta hai, taaki wahi joke dobara na maare. Itni sharam hai usme.</p></details>
@@ -200,8 +229,8 @@
 
   <section class="end"><div class="wrap">
     <h2>Itna scroll kar liya. Itne mein kaam ho jaata.</h2>
-    <p>Khair, ab kaam to hoga nahi aaj. Aa jao, do baatein kar lete hain.</p>
-    <a class="btn" href="/chat">Chalo, chat karte hain</a>
+    <p>Khair, ab kaam to hoga nahi aaj. Do baatein kar lo, ya do kadam bhaag lo.</p>
+    <div class="do"><a class="btn" href="/chat">Chalo, chat karte hain</a><a class="btn" href="/game">Nahi, bhaagte hain</a></div>
     <p style="margin-top:18px">Dost ko pakaana hai? <a href="/funny-replies">Copy karne wale funny replies yahan hain</a>.</p>
     <p class="sawaal"><a href="/funny-replies/kya-kar-rahe-ho">Kya kar rahe ho?</a> <a href="/funny-replies/kaise-ho">Kaise ho?</a> <a href="/funny-replies/good-morning">Good morning</a> <a href="/funny-replies/i-love-you">I love you</a> <a href="/funny-replies/shaadi-kab-kar-rahe-ho">Shaadi kab kar rahe ho?</a> <a href="/funny-replies/hmm-ok">Hmm / Ok</a></p>
   </div></section>
@@ -216,6 +245,24 @@ const SLOGANS = ["Buri nazar wale, tera wifi slow.", "Dekho magar pyaar se. Type
   "Jagah milne par reply diya jayega.", "Papa ki pari, chat mein adi.", "Overtake mat kar, main khud kahin nahi ja raha.", "Hum do, hamare do sau unread message.", "Maalik ki gaadi, driver ka paseena, bot ka bakwas.", "Sone se pehle ek reel. Subah ho gayi."];
 let s = 0;
 $("next").onclick = () => { s = (s + 1) % SLOGANS.length; $("slogan").textContent = SLOGANS[s]; };
+
+// Asli game, apne aap khelta hua. Tabhi chalta hai jab screen par ho
+let khiladi = null, demo = null; try { khiladi = localStorage.getItem("faltu_khiladi"); } catch {}
+const LOG = [["dean", "College ke Dean"], ["beta", "Sharma ji ka beta"], ["didi", "Gym wali didi"], ["dulha", "Bhaaga hua dulha"], ["chacha", "Mooch wale chacha"], ["pehelwan", "Pehelwan ji"], ["bot", "Faltu Bot"]];
+if (!LOG.some(l => l[0] === khiladi)) khiladi = "dean";
+const bolo = m => demo && demo.contentWindow && demo.contentWindow.postMessage(m, location.origin);
+for (const [id, naam] of LOG) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = naam; b.setAttribute("aria-pressed", id === khiladi); $("kaun").append(b);
+  b.onclick = () => { khiladi = id; try { localStorage.setItem("faltu_khiladi", id); if (id === "dean" || localStorage.getItem("faltu_peeche") === "ladke") localStorage.removeItem("faltu_peeche"); } catch {} bolo({ khiladi }); for (const x of $("kaun").querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); };
+}
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  let dikhta = false; new IntersectionObserver(([e]) => {
+    dikhta = e.isIntersecting;
+    if (dikhta && !demo) { demo = document.createElement("iframe"); demo.src = "/game?demo"; demo.title = "Game ka demo"; demo.tabIndex = -1; demo.setAttribute("aria-hidden", "true");
+      demo.onload = () => { bolo({ khiladi, ruko:!dikhta }); demo.classList.add("on"); }; $("stage").prepend(demo); }
+    else bolo({ ruko:!dikhta });
+  }, { threshold:.15 }).observe($("stage"));
+}
 
 const TIME = [
   ["1 minute", "1 minute mein to main sirf 'hmm' type karta hoon. Par aap bhi kaun sa 1 minute mein uthne wale ho.", "1 minute, kasam se"],
