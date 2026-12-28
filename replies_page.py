@@ -2,6 +2,7 @@
 Ek hub (/funny-replies) aur har sawaal ka apna page (/funny-replies/<slug>). Naye jokes ya sawaal LIST mein jodo."""
 import html
 import json
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -133,8 +134,9 @@ CSS = """  :root { --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3
   .kaam { display:flex; flex-wrap:wrap; gap:6px 24px; } .kaam a { display:inline-block; padding:8px 0; color:var(--red); font-weight:700; }
   .cover { display:block; width:100%; height:auto; margin-top:28px; border-radius:12px; border:2px solid var(--line); }
   .lekh p { margin-top:14px; color:var(--ink); text-wrap:pretty; } .lekh p a { color:var(--red); font-weight:700; } .lekh section { padding-top:32px; } .lekh .kisne { margin-top:32px; color:var(--mute); }
-  .suchi { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:32px 24px; padding-top:36px; } .suchi a { color:var(--ink); text-decoration:none; } .suchi img { display:block; width:100%; height:auto; border-radius:12px; border:2px solid var(--line); }
-  .suchi b { display:block; margin-top:12px; font-size:20px; line-height:1.25; } .suchi a:hover b { color:var(--red); } .suchi span { display:block; margin-top:4px; color:var(--mute); }
+  .suchi { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:16px 24px; align-items:center; margin-top:16px; } .suchi a { color:var(--ink); text-decoration:none; } .suchi img { display:block; width:100%; height:auto; border-radius:12px; border:2px solid var(--line); }
+  .suchi b { display:block; font-size:22px; line-height:1.25; } .suchi a:hover b { color:var(--red); } .suchi span { display:block; margin-top:6px; color:var(--mute); }
+  .kadiyan { margin-top:16px; border-top:1px solid var(--line); } .kadiyan a { display:block; padding:10px 0; border-bottom:1px solid var(--line); color:var(--ink); font-weight:700; text-decoration:none; } .kadiyan a:hover { color:var(--red); }
 """
 JS = """document.querySelectorAll("li button").forEach(b => b.onclick = async () => {
   const t = b.previousElementSibling;
@@ -257,6 +259,9 @@ def main():
     urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod>" + (f"<image:image><image:loc>{B}/{foto[p]}</image:loc></image:image>" if p in foto else "") + "</url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                      + urls + "</urlset>\n", encoding="utf-8", newline="\n")
+    f = WEB / "llms.txt"
+    pehle, baad = re.split(r"## Blog\n.*?(?=## Example replies)", f.read_text(encoding="utf-8"), maxsplit=1, flags=re.S)
+    f.write_text(pehle + blog_page.llms() + baad, encoding="utf-8", newline="\n")
     print(sum(len(jokes(j)) for *_, j in LIST), "jawaab,", len(out), "page")
 
 

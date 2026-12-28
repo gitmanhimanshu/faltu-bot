@@ -21,7 +21,7 @@
 {"@type":"WebApplication","name":"Faltu Bot","thumbnailUrl":"https://faltu.mimanasa.online/icon-512.png","url":"https://faltu.mimanasa.online/chat","image":"https://faltu.mimanasa.online/og.png","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"hi-Latn","description":"A free, rule-based Hinglish joke chatbot that dodges every question with a funny reply.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
 {"@type":["VideoGame","WebApplication"],"name":"Bhaag, Udhaar Aaya","url":"https://faltu.mimanasa.online/game","image":"https://faltu.mimanasa.online/game.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":"Endless runner","inLanguage":"hi-Latn","description":"A free cartoon running game: jump over Indian traffic, ride a rocket, dodge planes and outrun the man you owe money to.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
 {"@type":["VideoGame","WebApplication"],"name":"Galat Jagah Laga","url":"https://faltu.mimanasa.online/teer","image":"https://faltu.mimanasa.online/teer.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":"Archery","inLanguage":"hi-Latn","description":"A free slapstick archery game: pull, aim and stick rubber-cup arrows on cartoon characters.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://faltu.mimanasa.online/#dev"}},
-{"@type":"Person","@id":"https://faltu.mimanasa.online/#dev","name":"Himanshu Yadav","url":"https://setu.mimanasa.online/himanshu-yadav","jobTitle":"Full-Stack & GenAI Engineer","sameAs":["https://setu.mimanasa.online/himanshu-yadav","https://www.linkedin.com/in/himanshu-yadav-5ba28921b/","https://github.com/gitmanhimanshu"]}
+{"@type":"Person","@id":"https://faltu.mimanasa.online/#dev","name":"Himanshu Yadav","url":"https://setu.mimanasa.online/himanshu-yadav","jobTitle":"Full-Stack & GenAI Engineer","image":"https://faltu.mimanasa.online/himanshu-yadav.jpg","sameAs":["https://setu.mimanasa.online/himanshu-yadav","https://www.linkedin.com/in/himanshu-yadav-5ba28921b/","https://github.com/gitmanhimanshu"]}
 ]}
 </script>
 <script>(() => { let t; try { t = localStorage.getItem("faltu_theme"); } catch {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"); })();</script>
@@ -112,6 +112,8 @@
     .chat p { animation:aao .3s ease-out both; } @keyframes aao { from { opacity:0; transform:translateY(8px); } }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .likh i { animation:none; } }
+  .blog { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:24px; margin:28px 0; } .blog a { text-decoration:none; } .blog img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); } .blog b { display:block; margin-top:10px; font-weight:600; } .blog a:hover b { color:var(--accent); }
+  .bada .foto { padding:0; width:112px; height:112px; border-radius:50%; object-fit:cover; }
 </style>
 </head>
 <body>
@@ -191,6 +193,18 @@
     <img src="/setu.png" alt="Setu logo" width="76" height="65">
     <div><h2>Kaam ki cheez bhi banayi hai</h2><p class="sub">Setu ko Claude, ChatGPT ya Cursor se jodo. Woh job dhoondhta hai, HR ka email nikaalta hai aur application aapke apne Gmail se bhejta hai. Aapka inbox padh nahi sakta. Free hai.</p></div>
     <a class="btn" href="https://setu.mimanasa.online/" target="_blank" rel="noopener">Setu kholo <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div></section>
+
+  <section class="part"><div class="wrap">
+    <h2>Padhne ka bhi bekaar saamaan hai</h2><p class="sub">Status, caption, wishes aur chat ke game. 100 se zyada lekh, zero gyaan.</p>
+    <div class="blog"><a href="/blog/whatsapp-status-ke-liye-funny-lines"><img src="/blog/whatsapp-status-ke-liye-funny-lines.jpg" alt="" width="1200" height="675" loading="lazy"><b>WhatsApp status ke liye 15 funny lines</b></a><a href="/blog/dost-ke-birthday-par-funny-wish"><img src="/blog/dost-ke-birthday-par-funny-wish.jpg" alt="" width="1200" height="675" loading="lazy"><b>Dost ke birthday par funny wish</b></a><a href="/blog/funny-pickup-lines-hinglish"><img src="/blog/funny-pickup-lines-hinglish.jpg" alt="" width="1200" height="675" loading="lazy"><b>Funny pickup lines jo hansa dein</b></a></div>
+    <a class="btn" href="/blog">Saare lekh dekho</a>
+  </div></section>
+
+  <section class="part" id="developer"><div class="wrap"><div class="bada">
+    <img class="foto" src="/himanshu-yadav.jpg" alt="Himanshu Yadav, Faltu Bot ke developer" width="600" height="600" loading="lazy">
+    <div><h2>Yeh sab kisne kiya?</h2><p class="sub">Himanshu Yadav ne. Full-Stack aur GenAI Engineer hain, kaam ki cheezein bhi banate hain. Yeh unme se nahi hai.</p></div>
+    <a class="btn" href="https://setu.mimanasa.online/himanshu-yadav" rel="author">Himanshu se milo</a>
   </div></div></section>
 
   <section class="part"><div class="wrap"><h2>Aksar poochhe gaye bekaar sawaal</h2><div class="list">

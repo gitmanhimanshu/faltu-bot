@@ -1,11 +1,14 @@
 """Blog ke lekh. Page, cover aur sitemap banane ke liye:  python blog_cover.py  phir  python replies_page.py
-Naya lekh BLOG mein jodo. Likhne ka tareeka: '## ' heading, '- ' copy karne wali line, [naam](/link) link, baaki sab paragraph."""
+Naya lekh lekh/*.txt mein jodo (file ki pehli line category ka naam hai):
+    === slug | title          agli line: chhoti baat (description), uske baad lekh
+Likhne ka tareeka: '## ' heading, '- ' copy karne wali line, [naam](/link) link, baaki sab paragraph."""
 import re
+from pathlib import Path
 
 from replies_page import B, e, page, raasta, ul
 
 DEV = {"@type": "Person", "@id": "https://setu.mimanasa.online/himanshu-yadav#person", "name": "Himanshu Yadav", "url": "https://setu.mimanasa.online/himanshu-yadav"}
-# (slug, tareekh, title, chhoti baat, lekh)
+# (slug, tareekh, title, chhoti baat, lekh). Yeh 8 'Khaas lekh' hain, baaki lekh/ folder mein
 BLOG = [
 ("whatsapp-par-funny-reply-kaise-de", "2026-12-28", "WhatsApp par funny reply kaise de: 5 aasan tareeke",
  "Funny hona talent nahi, aadat hai. Yeh 5 tareeke yaad rakho, joke khud ban jayega.",
@@ -211,6 +214,25 @@ Himanshu Yadav Full-Stack aur GenAI Engineer hain. Unka kaam wala project [Setu]
 
 Ab khud dekh lo: [bot se chat karo](/chat)."""),
 ]
+KAB = {}  # slug: tareekh, un lekhon ke liye jo 2026-12-28 ke baad jode jaayein
+
+
+def padho():
+    """[(category, [lekh, ...]), ...]"""
+    out = [("Khaas lekh", BLOG)]
+    for f in sorted(Path(__file__).with_name("lekh").glob("*.txt")):
+        naam, *sab = f.read_text(encoding="utf-8").split("\n=== ")
+        lekhs = []
+        for x in sab:
+            sir, baat, text = x.split("\n", 2)
+            slug, title = sir.split(" | ", 1)
+            lekhs.append((slug, KAB.get(slug, "2026-12-28"), title, baat, text))
+        out.append((naam.strip(), lekhs))
+    return out
+
+
+VARG = padho()
+SAB = [x for _, l in VARG for x in l]
 
 
 def andar(t):
@@ -241,23 +263,42 @@ def lekh(text):
     return out + ("</section>" if khula else "")
 
 
+def kona(naam):
+    return naam.lower().replace(",", "").replace(" ", "-")
+
+
+def kadi(x):
+    return f'<a href="/blog/{x[0]}">{e(x[2], False)}</a>'
+
+
 def pages():
     """{path: (html, foto)}"""
     out = {}
-    for k, (slug, din, title, baat, text) in enumerate(BLOG):
-        path, foto = f"/blog/{slug}", f"/blog/{slug}.jpg"
-        aage = [BLOG[(k + d) % len(BLOG)] for d in (1, 2, 3)]
-        body = (f'<article class="lekh"><img class="cover" src="{foto}" alt="{e(title)}" width="1200" height="675">{lekh(text)}'
-                f'<p class="kisne">Likha: <a href="{DEV["url"]}" rel="author">Himanshu Yadav</a>, <time datetime="{din}">{din}</time></p></article>'
-                f'<section><h2>Aur padho</h2><div class="kaam">{"".join(f"""<a href="/blog/{s}">{e(t, False)}</a>""" for s, _, t, *_ in aage)}</div></section>\n')
-        ld = [{"@type": "BlogPosting", "headline": title, "description": baat, "datePublished": din, "dateModified": din, "url": B + path, "mainEntityOfPage": B + path,
-               "image": B + foto, "inLanguage": "hi-Latn", "author": DEV, "publisher": DEV, "isPartOf": {"@id": B + "/#site"}},
-              raasta(("Faltu Bot", "/"), ("Blog", "/blog"), (title, path))]
-        out[path] = page(path, f"{title} | Faltu Bot", baat, e(title, False), e(baat, False), body, ld,
-                         '<p class="path"><a href="/blog">Blog</a></p>', foto, 675), foto
-    title = "Faltu Bot ka blog: funny reply, roast aur chat ke tareeke"
-    baat = f"Hinglish mein {len(BLOG)} chhote lekh: funny reply kaise de, rishtedaar ko kya bole, boring chat kaise bachaye. Padho, copy karo, bhejo."
-    body = '<div class="suchi">' + "".join(f'<a href="/blog/{s}"><img src="/blog/{s}.jpg" alt="" width="1200" height="675" loading="lazy"><b>{e(t, False)}</b><span>{e(b, False)}</span></a>' for s, _, t, b, _ in BLOG) + "</div>\n"
+    for v, (varg, lekhs) in enumerate(VARG):
+        for k, (slug, din, title, baat, text) in enumerate(lekhs):
+            path, foto = f"/blog/{slug}", f"/blog/{slug}.jpg"
+            doosre = [VARG[(v + d) % len(VARG)][1] for d in (1, 2)]  # do lekh doosri category se bhi
+            aage = [lekhs[(k + d) % len(lekhs)] for d in range(1, 5)] + [l[k % len(l)] for l in doosre]
+            body = (f'<article class="lekh"><img class="cover" src="{foto}" alt="{e(title)}" width="1200" height="675">{lekh(text)}'
+                    f'<p class="kisne">Likha: <a href="{DEV["url"]}" rel="author">Himanshu Yadav</a>, <time datetime="{din}">{din}</time></p></article>'
+                    f'<section><h2>Aur padho</h2><div class="kadiyan">{"".join(map(kadi, aage))}</div></section>\n')
+            ld = [{"@type": "BlogPosting", "headline": title, "description": baat, "datePublished": din, "dateModified": din, "url": B + path, "mainEntityOfPage": B + path,
+                   "image": B + foto, "inLanguage": "hi-Latn", "articleSection": varg, "author": DEV, "publisher": DEV, "isPartOf": {"@id": B + "/#site"}},
+                  raasta(("Faltu Bot", "/"), ("Blog", "/blog"), (title, path))]
+            poora = f"{title} | Faltu Bot"
+            out[path] = page(path, poora if len(poora) <= 70 else title, baat, e(title, False), e(baat, False), body, ld,
+                             f'<p class="path"><a href="/blog">Blog</a> / <a href="/blog#{kona(varg)}">{varg}</a></p>', foto, 675), foto
+    title = "Faltu Bot ka blog: funny status, caption, wishes aur jokes"
+    baat = f"Hinglish mein {len(SAB)} lekh: WhatsApp status, caption, birthday wishes, office aur exam ke jokes, chat ke game. Padho, copy karo, bhejo."
+    body = f'<nav aria-label="Category">{"".join(f"""<a href="#{kona(n)}">{n}</a>""" for n, _ in VARG)}</nav>\n'
+    for n, l in VARG:  # har category mein ek hi photo: server ek IP se zyada request nahi leta
+        s, _, t, b, _ = l[0]
+        body += (f'<section id="{kona(n)}"><h2>{n}</h2><div class="suchi"><a href="/blog/{s}"><img src="/blog/{s}.jpg" alt="" width="1200" height="675" loading="lazy"></a>'
+                 f'<a href="/blog/{s}"><b>{e(t, False)}</b><span>{e(b, False)}</span></a></div><div class="kadiyan">{"".join(map(kadi, l[1:]))}</div></section>\n')
     ld = [{"@type": "Blog", "name": title, "description": baat, "url": B + "/blog", "inLanguage": "hi-Latn", "author": DEV, "isPartOf": {"@id": B + "/#site"}}, raasta(("Faltu Bot", "/"), ("Blog", "/blog"))]
     out["/blog"] = page("/blog", title, baat, "Padhne ka mann hai? <span>Galat jagah aaye ho.</span>", e(baat, False), body, ld), None
     return out
+
+
+def llms():
+    return "## Blog\n\n" + "\n".join(f"### {n}\n\n" + "".join(f"- [{t}]({B}/blog/{s})\n" for s, _, t, *_ in l) for n, l in VARG) + "\n"
