@@ -131,6 +131,10 @@ CSS = """  :root { --green:#0f4c43; --deep:#0a352f; --haldi:#ffc83d; --cream:#f3
   .path { font-size:16px; } .path a { color:var(--haldi); }
   .tip { margin-top:26px; padding:16px 18px; background:var(--paper); border:2px solid var(--line); border-radius:10px; }
   .kaam { display:flex; flex-wrap:wrap; gap:6px 24px; } .kaam a { display:inline-block; padding:8px 0; color:var(--red); font-weight:700; }
+  .cover { display:block; width:100%; height:auto; margin-top:28px; border-radius:12px; border:2px solid var(--line); }
+  .lekh p { margin-top:14px; color:var(--ink); text-wrap:pretty; } .lekh p a { color:var(--red); font-weight:700; } .lekh section { padding-top:32px; } .lekh .kisne { margin-top:32px; color:var(--mute); }
+  .suchi { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:32px 24px; padding-top:36px; } .suchi a { color:var(--ink); text-decoration:none; } .suchi img { display:block; width:100%; height:auto; border-radius:12px; border:2px solid var(--line); }
+  .suchi b { display:block; margin-top:12px; font-size:20px; line-height:1.25; } .suchi a:hover b { color:var(--red); } .suchi span { display:block; margin-top:4px; color:var(--mute); }
 """
 JS = """document.querySelectorAll("li button").forEach(b => b.onclick = async () => {
   const t = b.previousElementSibling;
@@ -154,7 +158,7 @@ def naam(q):
     return q.rstrip("?")
 
 
-def page(path, title, desc, h1, intro, body, ld, crumb=""):
+def page(path, title, desc, h1, intro, body, ld, crumb="", foto="/og.png", foto_h=630):
     url = B + path
     ld = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
@@ -170,7 +174,7 @@ def page(path, title, desc, h1, intro, body, ld, crumb=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Faltu Bot"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{B}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{B}{foto}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="{foto_h}">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json">{ld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +194,7 @@ def page(path, title, desc, h1, intro, body, ld, crumb=""):
 {body}</div>
 <div class="end"><div class="wrap"><h2>Itne kam pad gaye?</h2><p>Bot ke paas hazaron aur hain. Bas izzat ghar pe chhod ke aana.</p><a class="btn" href="/chat">Bot se chat karo</a></div></div>
 </main>
-<footer><div class="wrap">Bore ho gaye? <a href="/game">Bhaagne wala game</a> <a href="/teer">Teer wala game</a><br>Developed and maintained by Himanshu Yadav</div></footer>
+<footer><div class="wrap">Bore ho gaye? <a href="/game">Bhaagne wala game</a> <a href="/teer">Teer wala game</a> <a href="/blog">Blog</a><br>Developed and maintained by <a href="https://setu.mimanasa.online/himanshu-yadav" rel="author">Himanshu Yadav</a></div></footer>
 <script>
 {JS}</script>
 </body>
@@ -238,12 +242,18 @@ def pages():
 
 
 def main():
-    (WEB / "funny-replies").mkdir(exist_ok=True)
-    out = pages()
-    for path, text in out.items():
-        (WEB / (path[1:] + ".html")).write_text(text, encoding="utf-8", newline="\n")
-    aaj = date.today()
+    import blog_page
     foto = {"/": "og.png", "/game": "game.jpg", "/teer": "teer.jpg"}
+    out = pages()
+    for path, (text, f) in blog_page.pages().items():
+        out[path] = text
+        if f:
+            foto[path] = f[1:]
+    aaj = date.today()
+    for path, text in out.items():
+        f = WEB / (path[1:] + ".html")
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(text, encoding="utf-8", newline="\n")
     urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod>" + (f"<image:image><image:loc>{B}/{foto[p]}</image:loc></image:image>" if p in foto else "") + "</url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                      + urls + "</urlset>\n", encoding="utf-8", newline="\n")

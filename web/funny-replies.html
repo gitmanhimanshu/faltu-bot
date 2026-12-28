@@ -46,6 +46,10 @@
   .path { font-size:16px; } .path a { color:var(--haldi); }
   .tip { margin-top:26px; padding:16px 18px; background:var(--paper); border:2px solid var(--line); border-radius:10px; }
   .kaam { display:flex; flex-wrap:wrap; gap:6px 24px; } .kaam a { display:inline-block; padding:8px 0; color:var(--red); font-weight:700; }
+  .cover { display:block; width:100%; height:auto; margin-top:28px; border-radius:12px; border:2px solid var(--line); }
+  .lekh p { margin-top:14px; color:var(--ink); text-wrap:pretty; } .lekh p a { color:var(--red); font-weight:700; } .lekh section { padding-top:32px; } .lekh .kisne { margin-top:32px; color:var(--mute); }
+  .suchi { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:32px 24px; padding-top:36px; } .suchi a { color:var(--ink); text-decoration:none; } .suchi img { display:block; width:100%; height:auto; border-radius:12px; border:2px solid var(--line); }
+  .suchi b { display:block; margin-top:12px; font-size:20px; line-height:1.25; } .suchi a:hover b { color:var(--red); } .suchi span { display:block; margin-top:4px; color:var(--mute); }
 </style>
 </head>
 <body>
@@ -91,7 +95,7 @@
 </div>
 <div class="end"><div class="wrap"><h2>Itne kam pad gaye?</h2><p>Bot ke paas hazaron aur hain. Bas izzat ghar pe chhod ke aana.</p><a class="btn" href="/chat">Bot se chat karo</a></div></div>
 </main>
-<footer><div class="wrap">Bore ho gaye? <a href="/game">Bhaagne wala game</a> <a href="/teer">Teer wala game</a><br>Developed and maintained by Himanshu Yadav</div></footer>
+<footer><div class="wrap">Bore ho gaye? <a href="/game">Bhaagne wala game</a> <a href="/teer">Teer wala game</a> <a href="/blog">Blog</a><br>Developed and maintained by <a href="https://setu.mimanasa.online/himanshu-yadav" rel="author">Himanshu Yadav</a></div></footer>
 <script>
 document.querySelectorAll("li button").forEach(b => b.onclick = async () => {
   const t = b.previousElementSibling;

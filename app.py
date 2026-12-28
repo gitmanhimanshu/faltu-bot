@@ -24,6 +24,8 @@ KIND = {".html": "text/html", ".txt": "text/plain", ".xml": "application/xml", "
 WEB = {"/" + f.name: f for f in Path(__file__).with_name("web").glob("*") if f.suffix in KIND}
 WEB["/funny-replies"] = WEB.pop("/funny-replies.html")  # python replies_page.py se banta hai
 WEB.update({"/funny-replies/" + f.stem: f for f in Path(__file__).with_name("web").glob("funny-replies/*.html")})
+WEB["/blog"] = WEB.pop("/blog.html")  # lekh blog_page.py mein hain
+WEB.update({"/blog/" + (f.stem if f.suffix == ".html" else f.name): f for f in Path(__file__).with_name("web").glob("blog/*") if f.suffix in KIND})
 KIND[".mp3"] = "audio/mpeg"
 WEB.update({"/sounds/" + f.name: f for f in awaaz.FILES.values()})
 NAHI_MILA = """<!DOCTYPE html><html lang="hi-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
