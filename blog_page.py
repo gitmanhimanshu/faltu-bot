@@ -1,7 +1,7 @@
 """Blog ke lekh. Page, cover aur sitemap banane ke liye:  python blog_cover.py  phir  python replies_page.py
 Naya lekh lekh/*.txt mein jodo (file ki pehli line category ka naam hai):
     === slug | title          agli line: chhoti baat (description), uske baad lekh
-Likhne ka tareeka: '## ' heading, '- ' copy karne wali line, [naam](/link) link, baaki sab paragraph."""
+Likhne ka tareeka: '## ' heading, '- ' copy karne wali line, [naam](/link) link, '![alt](/photo.jpg)' photo, baaki sab paragraph."""
 import re
 from pathlib import Path
 
@@ -210,6 +210,7 @@ Bot ek chhote se SQLite database mein yaad rakhta hai ki kis user ko kaun si lin
 Server Python ki apni library par bana hai, koi bada framework nahi. Poora bot Oracle Cloud ke ek chhote free server par chalta hai jisme 1 GB RAM hai. Code [GitHub](https://github.com/gitmanhimanshu/faltu-bot) par khula hai.
 
 ## Banane wala aur kya banata hai
+![Faltu Bot ka poster: developer Himanshu Yadav ki photo, chat ke jawaab aur do games](/faltu-bot-poster-himanshu-yadav.jpg)
 Himanshu Yadav Full-Stack aur GenAI Engineer hain. Unka kaam wala project [Setu](https://setu.mimanasa.online/email-mcp-server) hai, ek email MCP server jo Claude, ChatGPT ya Cursor ko aapke apne Gmail se email bhejne deta hai. Ek project kaam karwata hai, doosra time barbaad. Hisaab barabar.
 
 Ab khud dekh lo: [bot se chat karo](/chat)."""),
@@ -258,6 +259,8 @@ def lekh(text):
         if line.startswith("## "):
             out += ("</section>" if khula else "") + f"<section><h2>{e(line[3:], False)}</h2>"
             khula = True
+        elif m := re.fullmatch(r"!\[(.+)\]\((/.+)\)", line):
+            out += f'<img class="cover" src="{m[2]}" alt="{e(m[1])}" loading="lazy">'
         elif line.strip():
             out += f"<p>{andar(line)}</p>"
     return out + ("</section>" if khula else "")

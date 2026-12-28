@@ -113,7 +113,8 @@
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .likh i { animation:none; } }
   .blog { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:24px; margin:28px 0; } .blog a { text-decoration:none; } .blog img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); } .blog b { display:block; margin-top:10px; font-weight:600; } .blog a:hover b { color:var(--accent); }
-  .bada .foto { padding:0; width:112px; height:112px; border-radius:50%; object-fit:cover; }
+  .devel { display:grid; grid-template-columns:minmax(0, 420px) minmax(0, 1fr); gap:28px clamp(28px, 6vw, 72px); align-items:center; } .part > .devel::before { grid-column:1/-1; margin-bottom:clamp(16px, 2.6vw, 40px); } .poster { display:block; width:100%; height:auto; border-radius:18px; box-shadow:var(--shadow); }
+  .devel .foto { width:112px; height:112px; margin-bottom:20px; border-radius:50%; object-fit:cover; } .devel .btn { margin-top:22px; } @media (max-width:760px) { .devel { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -201,11 +202,12 @@
     <a class="btn" href="/blog">Saare lekh dekho</a>
   </div></section>
 
-  <section class="part" id="developer"><div class="wrap"><div class="bada">
-    <img class="foto" src="/himanshu-yadav.jpg" alt="Himanshu Yadav, Faltu Bot ke developer" width="600" height="600" loading="lazy">
-    <div><h2>Yeh sab kisne kiya?</h2><p class="sub">Himanshu Yadav ne. Full-Stack aur GenAI Engineer hain, kaam ki cheezein bhi banate hain. Yeh unme se nahi hai.</p></div>
-    <a class="btn" href="https://setu.mimanasa.online/himanshu-yadav" rel="author">Himanshu se milo</a>
-  </div></div></section>
+  <section class="part" id="developer"><div class="wrap devel">
+    <a href="/faltu-bot-poster-himanshu-yadav.jpg"><img class="poster" src="/faltu-bot-poster-himanshu-yadav.jpg" alt="Faltu Bot ka poster: developer Himanshu Yadav ki photo, chat ke jawaab aur do games" width="1200" height="1500" loading="lazy"></a>
+    <div><img class="foto" src="/himanshu-yadav.jpg" alt="Himanshu Yadav, Faltu Bot ke developer" width="600" height="600" loading="lazy">
+    <h2>Yeh sab kisne kiya?</h2><p class="sub">Himanshu Yadav ne. Full-Stack aur GenAI Engineer hain, kaam ki cheezein bhi banate hain. Yeh unme se nahi hai.</p>
+    <a class="btn" href="https://setu.mimanasa.online/himanshu-yadav" rel="author">Himanshu se milo</a></div>
+  </div></section>
 
   <section class="part"><div class="wrap"><h2>Aksar poochhe gaye bekaar sawaal</h2><div class="list">
       <details open><summary>Isse mera kya fayda hoga?</summary><p>Koi nahi. Humne upar hi likh diya tha. Aap phir bhi neeche tak aaye, yaani aap hi hamare asli customer ho.</p></details>

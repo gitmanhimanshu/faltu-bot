@@ -245,6 +245,7 @@ def pages():
 
 def main():
     import blog_page
+    poster = f"<image:image><image:loc>{B}/faltu-bot-poster-himanshu-yadav.jpg</image:loc></image:image><image:image><image:loc>{B}/himanshu-yadav.jpg</image:loc></image:image>"
     foto = {"/": "og.png", "/game": "game.jpg", "/teer": "teer.jpg"}
     out = pages()
     for path, (text, f) in blog_page.pages().items():
@@ -256,7 +257,7 @@ def main():
         f = WEB / (path[1:] + ".html")
         f.parent.mkdir(exist_ok=True)
         f.write_text(text, encoding="utf-8", newline="\n")
-    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod>" + (f"<image:image><image:loc>{B}/{foto[p]}</image:loc></image:image>" if p in foto else "") + "</url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
+    urls = "".join(f"  <url><loc>{B}{p}</loc><lastmod>{aaj}</lastmod>" + (f"<image:image><image:loc>{B}/{foto[p]}</image:loc></image:image>" if p in foto else "") + (poster if p in ("/", "/blog/faltu-bot-kaise-bana") else "") + "</url>\n" for p in ["/", "/chat", "/game", "/teer", *sorted(out)])
     (WEB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                      + urls + "</urlset>\n", encoding="utf-8", newline="\n")
     f = WEB / "llms.txt"
